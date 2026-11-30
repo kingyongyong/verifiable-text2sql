@@ -1,0 +1,20 @@
+# 原始结果
+
+| 文件 | 用于 | 说明 |
+|---|---|---|
+| `coverage/cov_{bird_dev,bird_train,spider_dev,spider_train,spider_others}_l4.json` | 表 1、表 7、表 8 | `coverage_report.py` 的逐条输出：gold SQL、问题、gold IR、AST 往返与执行等价结果 |
+| `reports/report_{A_sqlsft,B_sqlrep,D_irl4con,E_irl4rep}_s{42,1337,2024}.*` | 表 3、表 4、表 5、表 6、图 4 | BIRD 开发集 4 组主要配置 × 3 个种子 |
+| `reports/report_C_irraw_s42.*` | 5.2 节 C−A、5.3 节 D−C、5.4 节、图 4 | C 组（IR 无约束，种子 42） |
+| `reports/report_A0_prompt.*` | 5.1 节 | A0 组（未微调，仅提示） |
+| `reports/report_SP_{A_sqlsft,B_sqlrep,C_irraw,D_irl4con,E_irl4rep}.*` | 5.3 节、图 3、图 4 | Spider 开发集 5 组（种子 42） |
+| `reports/report_c_l4.*`、`reports/report_d_l4v3.*` | 5.5 节 | 同一批运行中关闭与开启 L4 约束时的延迟对照；这两份未开启静态校验，准确率不作为论文数字 |
+| `governance/gb_{bird,spider}_dev2.json(.txt)` | 6.3 节、图 6 | 治理原语评测（修正基线后的重跑结果） |
+| `dialect/dialect_report.json` | 表 7 | `verify_dialects.py` 的输出（v3 编译器） |
+| `dialect/transpile_report.json` | 表 7、表 8 | `transpile_baseline.py` 的输出（v3 编译器，含各检查项的样例） |
+| `dialect/transpile_report_compiler_v2.json` | 表 8“修正前” | 同上，编译器为 `legacy/compiler_v2.py` |
+
+以上方言结果均在 sqlglot 30.15.0 下得到。
+
+`*.detail.json` 为逐条评测结果，每条包含 `db_id`、`question`、`gold_sql`、`pred`、`pred_sql`、`category`（首个未通过的检查项）、`difficulty`、`out_tokens`、`latency_ms` 等字段；同名 `*.json` 为汇总。
+
+评测口径：BIRD 开发集共 1534 条，2 条 gold 在 SQLite 上执行报错，不计分，分母为 1532；比较时剔除在任一参与比较的报告中 gold 报错的样本。除 `report_c_l4` 与 `report_d_l4v3` 外，所有报告均由 `eval_harness.py --static-check` 评分。

@@ -1,0 +1,15 @@
+{
+ "name": "D-L4-v3",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.4595300261096606,
+ "categories": {
+  "ok": 704,
+  "result_mismatch": 764,
+  "col_wrong_table": 54,
+  "col_not_exist": 2,
+  "exec_error": 7,
+  "order_mismatch": 1
+ }
+}

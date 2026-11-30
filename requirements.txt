@@ -1,0 +1,6 @@
+# 核心依赖 —— SQL <-> IR 管线、覆盖率评测、方言编译、治理评测
+# 覆盖: sql_to_ir.py / compiler.py / coverage_report.py / audit_ir.py / ir_lint.py /
+#       eval_harness.py / verify_dialects.py / transpile_baseline.py / govern*.py
+# 论文数字均在 sqlglot 30.15.0 下得到。AST 往返判定、方言转译的结果与 sqlglot 版本有关，
+# 复现论文数字请使用该版本；代码本身兼容 sqlglot 25 及以上。
+sqlglot==30.15.0

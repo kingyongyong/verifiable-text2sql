@@ -1,0 +1,122 @@
+{
+  "$comment": "由 audit_ir.py 从实测语料自动生成；enum 即为 IR 的闭集词表",
+  "definitions": {
+    "expr_tag": {
+      "enum": [
+        "binop",
+        "case",
+        "cast",
+        "column",
+        "cond",
+        "func",
+        "keyword",
+        "literal",
+        "star",
+        "subquery",
+        "window"
+      ]
+    },
+    "binop_op": {
+      "enum": [
+        "*",
+        "+",
+        "-",
+        "/",
+        "||"
+      ]
+    },
+    "source_tag": {
+      "enum": [
+        "join",
+        "subquery",
+        "table"
+      ]
+    },
+    "cond_tag": {
+      "enum": [
+        "and",
+        "between",
+        "compare",
+        "exists",
+        "in",
+        "is_null",
+        "not",
+        "or",
+        "truthy"
+      ]
+    },
+    "compare_op": {
+      "enum": [
+        "!=",
+        "<",
+        "<=",
+        "=",
+        ">",
+        ">=",
+        "IS NOT",
+        "LIKE"
+      ]
+    },
+    "order_dir": {
+      "enum": [
+        "asc",
+        "desc"
+      ]
+    },
+    "cast_to": {
+      "enum": [
+        "DATE",
+        "INTEGER",
+        "REAL",
+        "REL",
+        "TEXT"
+      ]
+    },
+    "join_type": {
+      "enum": [
+        "inner",
+        "left",
+        "right"
+      ]
+    },
+    "func_name": {
+      "enum": [
+        "ABS",
+        "AVG",
+        "COUNT",
+        "CURRENT_TIMESTAMP",
+        "DATE",
+        "DATEDIFF",
+        "DATETIME",
+        "DENSE_RANK",
+        "GROUP_CONCAT",
+        "INSTR",
+        "JULIANDAY",
+        "LENGTH",
+        "LOWER",
+        "MAX",
+        "MIN",
+        "NOW",
+        "RANK",
+        "REPLACE",
+        "ROUND",
+        "ROW_NUMBER",
+        "STRFTIME",
+        "SUBSTR",
+        "SUM",
+        "TIME",
+        "TIMESTAMPDIFF",
+        "TOTAL",
+        "TRIM"
+      ]
+    },
+    "set_op_op": {
+      "enum": [
+        "except",
+        "intersect",
+        "union",
+        "union_all"
+      ]
+    }
+  }
+}

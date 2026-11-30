@@ -1,0 +1,434 @@
+{
+ "n": 20655,
+ "sqlglot": "30.15.0",
+ "success": {
+  "ir": {
+   "mysql": 20650,
+   "postgres": 20650,
+   "mssql": 20650
+  },
+  "tr": {
+   "mysql": 20655,
+   "postgres": 20655,
+   "mssql": 20655
+  }
+ },
+ "parse_ok": {
+  "ir": {
+   "mysql": 20649,
+   "postgres": 20650,
+   "mssql": 20650
+  },
+  "tr": {
+   "mysql": 20652,
+   "postgres": 20654,
+   "mssql": 20654
+  }
+ },
+ "rewritten_vs_sqlite": {
+  "ir": {
+   "mysql": 5484,
+   "postgres": 2510,
+   "mssql": 8639
+  },
+  "tr": {
+   "mysql": 5741,
+   "postgres": 5589,
+   "mssql": 12359
+  }
+ },
+ "sqlglot_unsupported_raise": {},
+ "route_checks": {
+  "ir": {
+   "order_in_sub": {
+    "mssql": 4
+   },
+   "sqlite_func": {
+    "postgres": 2,
+    "mssql": 1
+   },
+   "bool_value": {},
+   "nonbool_cond": {},
+   "fetch_no_order": {},
+   "time_format": {},
+   "cast_type": {},
+   "pipe_concat": {},
+   "in_limit": {},
+   "agg_arity": {},
+   "single_float": {},
+   "like_case": {},
+   "div_zero": {},
+   "length_bytes": {}
+  },
+  "tr": {
+   "single_float": {
+    "mysql": 949,
+    "postgres": 949
+   },
+   "like_case": {
+    "postgres": 859
+   },
+   "bool_value": {
+    "postgres": 23,
+    "mssql": 29
+   },
+   "sqlite_func": {
+    "mssql": 39,
+    "mysql": 19,
+    "postgres": 19
+   },
+   "order_in_sub": {
+    "mssql": 4
+   },
+   "nonbool_cond": {
+    "postgres": 27,
+    "mssql": 21
+   },
+   "time_format": {
+    "mysql": 22,
+    "postgres": 21,
+    "mssql": 21
+   },
+   "div_zero": {
+    "postgres": 1,
+    "mssql": 1
+   },
+   "in_limit": {
+    "mysql": 7
+   },
+   "fetch_no_order": {},
+   "cast_type": {},
+   "pipe_concat": {},
+   "agg_arity": {},
+   "length_bytes": {}
+  }
+ },
+ "definite_error_union": {
+  "ir": {
+   "mssql": 5,
+   "mysql": 1,
+   "postgres": 2
+  },
+  "tr": {
+   "postgres": 90,
+   "mssql": 113,
+   "mysql": 50
+  }
+ },
+ "risk_union": {
+  "ir": {},
+  "tr": {
+   "mysql": 949,
+   "postgres": 1743,
+   "mssql": 1
+  }
+ },
+ "error_overlap": {
+  "mysql": {
+   "neither": 20602,
+   "only_tr": 47,
+   "both": 3,
+   "only_ir": 3
+  },
+  "postgres": {
+   "neither": 20560,
+   "only_tr": 88,
+   "both": 2,
+   "only_ir": 5
+  },
+  "mssql": {
+   "neither": 20541,
+   "only_tr": 104,
+   "both": 9,
+   "only_ir": 1
+  }
+ },
+ "shared_checks": {
+  "groupby_bare": {
+   "postgres": 913,
+   "mssql": 913
+  },
+  "dq_string": {
+   "mysql": 3064,
+   "postgres": 3064,
+   "mssql": 3064
+  }
+ },
+ "failures": {
+  "ir": {
+   "mysql": {
+    "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, 'lo": 2,
+    "SQLCompileError: 方言 mysql 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+    "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATE(CONCAT(T4.years, '-01-01')": 1,
+    "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATE(days, CONCAT(CONCAT('-', r": 1
+   },
+   "postgres": {
+    "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, ": 2,
+    "SQLCompileError: 方言 postgres 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+    "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATE((T4.years || '-01-01'),": 1,
+    "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATE(days, (('-' || rn) || '": 1
+   },
+   "mssql": {
+    "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, 'lo": 2,
+    "SQLCompileError: 方言 mssql 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+    "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATE((CAST(T4.years AS NVARCHAR": 1,
+    "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATE(days, (CAST((CAST('-' AS N": 1
+   }
+  },
+  "tr": {}
+ },
+ "examples": {
+  "tr|single_float|mysql": [
+   {
+    "gold": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+    "out": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS FLOAT) / `Enrollment (K-12)`) DESC LIMIT 1"
+   },
+   {
+    "gold": "SELECT MAX(CAST(T1.`Free Meal Count (Ages 5-17)` AS REAL) / T1.`Enrollment (Ages 5-17)`) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS REAL) / T2.NumTstT",
+    "out": "SELECT MAX(CAST(T1.`Free Meal Count (Ages 5-17)` AS FLOAT) / T1.`Enrollment (Ages 5-17)`) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS FLOAT) / T2.NumTstTakr > 0.3"
+   },
+   {
+    "gold": "SELECT T1.Phone FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds ORDER BY CAST(T2.NumGE1500 AS REAL) / T2.NumTstTakr DESC LIMIT 3",
+    "out": "SELECT T1.Phone FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds ORDER BY CAST(T2.NumGE1500 AS FLOAT) / T2.NumTstTakr DESC LIMIT 3"
+   }
+  ],
+  "tr|single_float|postgres": [
+   {
+    "gold": "SELECT `Free Meal Count (K-12)` / `Enrollment (K-12)` FROM frpm WHERE `County Name` = 'Alameda' ORDER BY (CAST(`Free Meal Count (K-12)` AS REAL) / `Enrollment (K-12)`) DESC LIMIT 1",
+    "out": "SELECT \"Free Meal Count (K-12)\" / NULLIF(\"Enrollment (K-12)\", 0) FROM frpm WHERE \"County Name\" = 'Alameda' ORDER BY (CAST(\"Free Meal Count (K-12)\" AS REAL) / NULLIF(\"Enrollment (K-12)\", 0)) DESC NULLS LAST LIMIT 1"
+   },
+   {
+    "gold": "SELECT MAX(CAST(T1.`Free Meal Count (Ages 5-17)` AS REAL) / T1.`Enrollment (Ages 5-17)`) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS REAL) / T2.NumTstT",
+    "out": "SELECT MAX(CAST(T1.\"Free Meal Count (Ages 5-17)\" AS REAL) / NULLIF(T1.\"Enrollment (Ages 5-17)\", 0)) FROM frpm AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE CAST(T2.NumGE1500 AS REAL) / NULLIF(T2.NumTstTakr, 0) > 0.3"
+   },
+   {
+    "gold": "SELECT T1.Phone FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds ORDER BY CAST(T2.NumGE1500 AS REAL) / T2.NumTstTakr DESC LIMIT 3",
+    "out": "SELECT T1.Phone FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds ORDER BY CAST(T2.NumGE1500 AS REAL) / NULLIF(T2.NumTstTakr, 0) DESC NULLS LAST LIMIT 3"
+   }
+  ],
+  "tr|like_case|postgres": [
+   {
+    "gold": "SELECT T1.sname, T2.`Charter Funding Type` FROM satscores AS T1 INNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode WHERE T2.`District Name` LIKE 'Riverside%' GROUP BY T1.sname, T2.`Charter Funding Type` HAV",
+    "out": "SELECT T1.sname, T2.\"Charter Funding Type\" FROM satscores AS T1 INNER JOIN frpm AS T2 ON T1.cds = T2.CDSCode WHERE T2.\"District Name\" LIKE 'Riverside%' GROUP BY T1.sname, T2.\"Charter Funding Type\" HAVING CAST(SUM(T1.AvgScrMath) AS REAL) / NULLIF(COUNT(T1.cds),"
+   },
+   {
+    "gold": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ' AND T3.date LIKE '",
+    "out": "SELECT DISTINCT T1.A2 FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE T3.type = 'VYDAJ' AND T3.date LIKE '1996-01%' ORDER BY A2 ASC NULLS FIRST LIMIT 10"
+   },
+   {
+    "gold": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power = '*') AND T2.text LIKE '%triggered ability%'",
+    "out": "SELECT T2.text FROM cards AS T1 INNER JOIN rulings AS T2 ON T1.uuid = T2.uuid WHERE (T1.power IS NULL OR T1.power = '*') AND T2.text LIKE '%triggered ability%'"
+   }
+  ],
+  "tr|bool_value|postgres": [
+   {
+    "gold": "SELECT CAST(SUM(T1.gender = 'M') AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'south Bohemia' GROUP BY T2.A4 ORDER ",
+    "out": "SELECT CAST(SUM(T1.gender = 'M') AS REAL) * 100 / NULLIF(COUNT(T1.client_id), 0) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'south Bohemia' GROUP BY T2.A4 ORDER BY T2.A4 DESC NULLS LAST LIMIT 1"
+   },
+   {
+    "gold": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount < 100000",
+    "out": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / NULLIF(COUNT(account_id), 0) FROM loan WHERE amount < 100000"
+   },
+   {
+    "gold": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'",
+    "out": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / NULLIF(COUNT(account_id), 0) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE TO_CHAR(CAST(T2.date AS TIMESTAMP), 'YYYY') = '1993'"
+   }
+  ],
+  "tr|bool_value|mssql": [
+   {
+    "gold": "SELECT CAST(SUM(T1.gender = 'M') AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'south Bohemia' GROUP BY T2.A4 ORDER ",
+    "out": "SELECT TOP 1 CAST(SUM(T1.gender = 'M') AS FLOAT) * 100 / NULLIF(COUNT_BIG(T1.client_id), 0) FROM client AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'south Bohemia' GROUP BY T2.A4 ORDER BY T2.A4 DESC"
+   },
+   {
+    "gold": "SELECT CAST(SUM(status = 'C') AS REAL) * 100 / COUNT(account_id) FROM loan WHERE amount < 100000",
+    "out": "SELECT CAST(SUM(status = 'C') AS FLOAT) * 100 / NULLIF(COUNT_BIG(account_id), 0) FROM loan WHERE amount < 100000"
+   },
+   {
+    "gold": "SELECT CAST(SUM(T1.A2 = 'Decin') AS REAL) * 100 / COUNT(account_id) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE STRFTIME('%Y', T2.date) = '1993'",
+    "out": "SELECT CAST(SUM(T1.A2 = 'Decin') AS FLOAT) * 100 / NULLIF(COUNT_BIG(account_id), 0) FROM district AS T1 INNER JOIN account AS T2 ON T1.district_id = T2.district_id WHERE FORMAT(CAST(T2.date AS DATETIME2), 'yyyy') = '1993'"
+   }
+  ],
+  "tr|sqlite_func|mssql": [
+   {
+    "gold": "SELECT COUNT(Id) FROM users WHERE date(LastAccessDate) > '2014-09-01'",
+    "out": "SELECT COUNT_BIG(Id) FROM users WHERE DATE(LastAccessDate) > '2014-09-01'"
+   },
+   {
+    "gold": "SELECT COUNT(id) FROM postHistory WHERE date(CreationDate) = '2010-07-21'",
+    "out": "SELECT COUNT_BIG(id) FROM postHistory WHERE DATE(CreationDate) = '2010-07-21'"
+   },
+   {
+    "gold": "SELECT COUNT(*) FROM ( SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'",
+    "out": "SELECT COUNT_BIG(*) FROM (SELECT TOP 3 T1.nationality AS nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC) AS T3 WHERE T3.nationality = 'Dutch'"
+   }
+  ],
+  "tr|sqlite_func|mysql": [
+   {
+    "gold": "SELECT COUNT(*) FROM ( SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'",
+    "out": "SELECT COUNT(*) FROM (SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'"
+   },
+   {
+    "gold": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1",
+    "out": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1"
+   },
+   {
+    "gold": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T2.raceId = T3.raceId ORDER BY JULIAN",
+    "out": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T2.raceId = T3.raceId ORDER BY JULIANDAY(T1.dob) DESC LIMIT 1"
+   }
+  ],
+  "tr|sqlite_func|postgres": [
+   {
+    "gold": "SELECT COUNT(*) FROM ( SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'",
+    "out": "SELECT COUNT(*) FROM (SELECT T1.nationality FROM drivers AS T1 ORDER BY JULIANDAY(T1.dob) DESC NULLS LAST LIMIT 3) AS T3 WHERE T3.nationality = 'Dutch'"
+   },
+   {
+    "gold": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC LIMIT 1",
+    "out": "SELECT driverRef FROM drivers WHERE nationality = 'German' ORDER BY JULIANDAY(dob) ASC NULLS FIRST LIMIT 1"
+   },
+   {
+    "gold": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T2.raceId = T3.raceId ORDER BY JULIAN",
+    "out": "SELECT T1.forename, T1.surname, T1.nationality, T3.name FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T2.raceId = T3.raceId ORDER BY JULIANDAY(T1.dob) DESC NULLS LAST LIMIT 1"
+   }
+  ],
+  "ir|order_in_sub|mssql": [
+   {
+    "gold": "SELECT `date` FROM ( SELECT t2.crossing, t2.`date` FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Kevin Constant' ORDER B",
+    "out": "SELECT [date] FROM (   SELECT t2.crossing, t2.[date]   FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id   WHERE t1.player_name = 'Kevin Constant'   ORDER BY t2.crossing DESC ) ORDER BY date DESC OFFSET 0 ROW"
+   },
+   {
+    "gold": "SELECT DISTINCT T3.load_shape FROM ( SELECT load_shape, train_id FROM cars WHERE position = 1 ORDER BY train_id DESC ) AS T3 UNION ALL SELECT T4.load_shape FROM ( SELECT load_shape, train_id FROM cars",
+    "out": "SELECT DISTINCT T3.load_shape FROM (   SELECT cars.load_shape, cars.train_id   FROM cars   WHERE cars.position = 1   ORDER BY cars.train_id DESC ) AS T3 UNION ALL SELECT T4.load_shape FROM (   SELECT cars.load_shape, cars.train_id   FROM cars   WHERE cars.posi"
+   },
+   {
+    "gold": "SELECT T.PlayerName FROM ( SELECT T1.PlayerName, T3.height_in_cm FROM PlayerInfo AS T1 INNER JOIN SeasonStatus AS T2 ON T1.ELITEID = T2.ELITEID INNER JOIN height_info AS T3 ON T1.height = T3.height_id",
+    "out": "SELECT T.PlayerName FROM (   SELECT T1.PlayerName, T3.height_in_cm   FROM PlayerInfo AS T1 INNER JOIN SeasonStatus AS T2 ON T1.ELITEID = T2.ELITEID INNER JOIN height_info AS T3 ON T1.height = T3.height_id   WHERE T2.TEAM = 'USA U20'   ORDER BY T3.height_in_cm "
+   }
+  ],
+  "tr|order_in_sub|mssql": [
+   {
+    "gold": "SELECT `date` FROM ( SELECT t2.crossing, t2.`date` FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Kevin Constant' ORDER B",
+    "out": "SELECT TOP 1 [date] FROM (SELECT t2.crossing, t2.[date] FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_fifa_api_id = t2.player_fifa_api_id WHERE t1.player_name = 'Kevin Constant' ORDER BY t2.crossing DESC) ORDER BY date DESC"
+   },
+   {
+    "gold": "SELECT DISTINCT T3.load_shape FROM ( SELECT load_shape, train_id FROM cars WHERE position = 1 ORDER BY train_id DESC ) AS T3 UNION ALL SELECT T4.load_shape FROM ( SELECT load_shape, train_id FROM cars",
+    "out": "SELECT DISTINCT T3.load_shape FROM (SELECT load_shape AS load_shape, train_id AS train_id FROM cars WHERE position = 1 ORDER BY train_id DESC) AS T3 UNION ALL SELECT T4.load_shape FROM (SELECT TOP 1 load_shape AS load_shape, train_id AS train_id FROM cars WHER"
+   },
+   {
+    "gold": "SELECT T.PlayerName FROM ( SELECT T1.PlayerName, T3.height_in_cm FROM PlayerInfo AS T1 INNER JOIN SeasonStatus AS T2 ON T1.ELITEID = T2.ELITEID INNER JOIN height_info AS T3 ON T1.height = T3.height_id",
+    "out": "SELECT T.PlayerName FROM (SELECT T1.PlayerName AS PlayerName, T3.height_in_cm AS height_in_cm FROM PlayerInfo AS T1 INNER JOIN SeasonStatus AS T2 ON T1.ELITEID = T2.ELITEID INNER JOIN height_info AS T3 ON T1.height = T3.height_id WHERE T2.TEAM = 'USA U20' ORDE"
+   }
+  ],
+  "tr|nonbool_cond|postgres": [
+   {
+    "gold": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP != '-' OR '+-' ORDER BY T1.Birthday DESC LIMIT 1",
+    "out": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP <> '-' OR '+-' ORDER BY T1.Birthday DESC NULLS LAST LIMIT 1"
+   },
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Diagnosis = 'SLE'",
+    "out": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Diagnosis = 'SLE'"
+   },
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.ID) FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Symptoms IS NOT NULL",
+    "out": "SELECT COUNT(DISTINCT T1.ID) FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND NOT T1.Symptoms IS NULL"
+   }
+  ],
+  "tr|nonbool_cond|mssql": [
+   {
+    "gold": "SELECT T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP != '-' OR '+-' ORDER BY T1.Birthday DESC LIMIT 1",
+    "out": "SELECT TOP 1 T1.Birthday FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.RNP <> '-' OR '+-' ORDER BY T1.Birthday DESC"
+   },
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Diagnosis = 'SLE'",
+    "out": "SELECT COUNT_BIG(DISTINCT T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Diagnosis = 'SLE'"
+   },
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.ID) FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND T1.Symptoms IS NOT NULL",
+    "out": "SELECT COUNT_BIG(DISTINCT T1.ID) FROM Examination AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.SSB = 'negative' OR '0' AND NOT T1.Symptoms IS NULL"
+   }
+  ],
+  "tr|time_format|mysql": [
+   {
+    "gold": "SELECT `Complaint ID` FROM events WHERE strftime('%J', `Date sent to company`) - strftime('%J', `Date received`) = ( SELECT MAX(strftime('%J', `Date sent to company`) - strftime('%J', `Date received`)",
+    "out": "SELECT `Complaint ID` FROM events WHERE DATE_FORMAT(`Date sent to company`, '%J') - DATE_FORMAT(`Date received`, '%J') = (SELECT MAX(DATE_FORMAT(`Date sent to company`, '%J') - DATE_FORMAT(`Date received`, '%J')) FROM events WHERE `Date sent to company` = '201"
+   },
+   {
+    "gold": "SELECT CAST(SUM(CASE WHEN T1.age > 13 AND T1.age <= 19 THEN 60 * strftime('%H', ser_time) + strftime('%M', ser_time) + strftime('%S', ser_time) / 60 ELSE 0 END) AS REAL) / SUM(CASE WHEN T1.age > 13 AN",
+    "out": "SELECT CAST(SUM(CASE WHEN T1.age > 13 AND T1.age <= 19 THEN 60 * DATE_FORMAT(ser_time, '%H') + DATE_FORMAT(ser_time, '%i') + DATE_FORMAT(ser_time, '%s') / 60 ELSE 0 END) AS FLOAT) / SUM(CASE WHEN T1.age > 13 AND T1.age <= 19 THEN 1 ELSE 0 END) AS teenagerAvera"
+   },
+   {
+    "gold": "SELECT CAST((SUM(CASE WHEN strftime('%J', T2.`Date sent to company`) - strftime('%J', T2.`Date received`) > 5 THEN 1 ELSE 0 END)) AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN even",
+    "out": "SELECT CAST((SUM(CASE WHEN DATE_FORMAT(T2.`Date sent to company`, '%J') - DATE_FORMAT(T2.`Date received`, '%J') > 5 THEN 1 ELSE 0 END)) AS FLOAT) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN events AS T2 ON T1.client_id = T2.Client_ID WHERE T1.city"
+   }
+  ],
+  "tr|time_format|postgres": [
+   {
+    "gold": "SELECT `Complaint ID` FROM events WHERE strftime('%J', `Date sent to company`) - strftime('%J', `Date received`) = ( SELECT MAX(strftime('%J', `Date sent to company`) - strftime('%J', `Date received`)",
+    "out": "SELECT \"Complaint ID\" FROM events WHERE TO_CHAR(CAST(\"Date sent to company\" AS TIMESTAMP), '%J') - TO_CHAR(CAST(\"Date received\" AS TIMESTAMP), '%J') = (SELECT MAX(TO_CHAR(CAST(\"Date sent to company\" AS TIMESTAMP), '%J') - TO_CHAR(CAST(\"Date received\" AS TIMEST"
+   },
+   {
+    "gold": "SELECT CAST((SUM(CASE WHEN strftime('%J', T2.`Date sent to company`) - strftime('%J', T2.`Date received`) > 5 THEN 1 ELSE 0 END)) AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN even",
+    "out": "SELECT CAST((SUM(CASE WHEN TO_CHAR(CAST(T2.\"Date sent to company\" AS TIMESTAMP), '%J') - TO_CHAR(CAST(T2.\"Date received\" AS TIMESTAMP), '%J') > 5 THEN 1 ELSE 0 END)) AS REAL) * 100 / NULLIF(COUNT(T1.client_id), 0) FROM client AS T1 INNER JOIN events AS T2 ON T"
+   },
+   {
+    "gold": "SELECT strftime('%J', T2.STOP) - strftime('%J', T2.START) AS days FROM patients AS T1 INNER JOIN medications AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND T1.last = 'Koss' AND T2.descri",
+    "out": "SELECT TO_CHAR(CAST(T2.STOP AS TIMESTAMP), '%J') - TO_CHAR(CAST(T2.START AS TIMESTAMP), '%J') AS days FROM patients AS T1 INNER JOIN medications AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND T1.last = 'Koss' AND T2.description LIKE 'Acetaminophe"
+   }
+  ],
+  "tr|time_format|mssql": [
+   {
+    "gold": "SELECT `Complaint ID` FROM events WHERE strftime('%J', `Date sent to company`) - strftime('%J', `Date received`) = ( SELECT MAX(strftime('%J', `Date sent to company`) - strftime('%J', `Date received`)",
+    "out": "SELECT [Complaint ID] FROM events WHERE FORMAT(CAST([Date sent to company] AS DATETIME2), '%J') - FORMAT(CAST([Date received] AS DATETIME2), '%J') = (SELECT MAX(FORMAT(CAST([Date sent to company] AS DATETIME2), '%J') - FORMAT(CAST([Date received] AS DATETIME2)"
+   },
+   {
+    "gold": "SELECT CAST((SUM(CASE WHEN strftime('%J', T2.`Date sent to company`) - strftime('%J', T2.`Date received`) > 5 THEN 1 ELSE 0 END)) AS REAL) * 100 / COUNT(T1.client_id) FROM client AS T1 INNER JOIN even",
+    "out": "SELECT CAST((SUM(CASE WHEN FORMAT(CAST(T2.[Date sent to company] AS DATETIME2), '%J') - FORMAT(CAST(T2.[Date received] AS DATETIME2), '%J') > 5 THEN 1 ELSE 0 END)) AS FLOAT) * 100 / NULLIF(COUNT_BIG(T1.client_id), 0) FROM client AS T1 INNER JOIN events AS T2 O"
+   },
+   {
+    "gold": "SELECT strftime('%J', T2.STOP) - strftime('%J', T2.START) AS days FROM patients AS T1 INNER JOIN medications AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND T1.last = 'Koss' AND T2.descri",
+    "out": "SELECT FORMAT(CAST(T2.STOP AS DATETIME2), '%J') - FORMAT(CAST(T2.START AS DATETIME2), '%J') AS days FROM patients AS T1 INNER JOIN medications AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND T1.last = 'Koss' AND T2.description LIKE 'Acetaminophen%"
+   }
+  ],
+  "tr|div_zero|postgres": [
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.TweetID) / COUNT(DISTINCT T1.UserID) / 7 AS avg FROM twitter AS T1 INNER JOIN user AS T2 ON T1.UserID = T2.UserID WHERE T2.Gender = 'Male' AND T1.Day BETWEEN 1 AND 31",
+    "out": "SELECT COUNT(DISTINCT T1.TweetID) / COUNT(DISTINCT T1.UserID) / NULLIF(7, 0) AS avg FROM twitter AS T1 INNER JOIN user AS T2 ON T1.UserID = T2.UserID WHERE T2.Gender = 'Male' AND T1.Day BETWEEN 1 AND 31"
+   }
+  ],
+  "tr|div_zero|mssql": [
+   {
+    "gold": "SELECT COUNT(DISTINCT T1.TweetID) / COUNT(DISTINCT T1.UserID) / 7 AS avg FROM twitter AS T1 INNER JOIN user AS T2 ON T1.UserID = T2.UserID WHERE T2.Gender = 'Male' AND T1.Day BETWEEN 1 AND 31",
+    "out": "SELECT COUNT_BIG(DISTINCT T1.TweetID) / COUNT_BIG(DISTINCT T1.UserID) / NULLIF(7, 0) AS avg FROM twitter AS T1 INNER JOIN user AS T2 ON T1.UserID = T2.UserID WHERE T2.Gender = 'Male' AND T1.Day BETWEEN 1 AND 31"
+   }
+  ],
+  "tr|in_limit|mysql": [
+   {
+    "gold": "SELECT Genres FROM playstore WHERE App IN ( SELECT App FROM user_reviews WHERE Sentiment = 'Positive' AND Sentiment_Polarity > 0.5 ORDER BY Sentiment_Polarity DESC LIMIT 3 )",
+    "out": "SELECT Genres FROM playstore WHERE App IN (SELECT App FROM user_reviews WHERE Sentiment = 'Positive' AND Sentiment_Polarity > 0.5 ORDER BY Sentiment_Polarity DESC LIMIT 3)"
+   },
+   {
+    "gold": "SELECT date_from ,  date_to FROM Project_Staff WHERE project_id IN( SELECT project_id FROM Project_Staff GROUP BY project_id ORDER BY count(*) DESC LIMIT 1 ) UNION SELECT date_from ,  date_to FROM Pro",
+    "out": "SELECT date_from, date_to FROM Project_Staff WHERE project_id IN (SELECT project_id FROM Project_Staff GROUP BY project_id ORDER BY COUNT(*) DESC LIMIT 1) UNION SELECT date_from, date_to FROM Project_Staff WHERE role_code = 'leader'"
+   },
+   {
+    "gold": "SELECT date_from ,  date_to FROM Project_Staff WHERE project_id IN( SELECT project_id FROM Project_Staff GROUP BY project_id ORDER BY count(*) DESC LIMIT 1 ) UNION SELECT date_from ,  date_to FROM Pro",
+    "out": "SELECT date_from, date_to FROM Project_Staff WHERE project_id IN (SELECT project_id FROM Project_Staff GROUP BY project_id ORDER BY COUNT(*) DESC LIMIT 1) UNION SELECT date_from, date_to FROM Project_Staff WHERE role_code = 'leader'"
+   }
+  ],
+  "ir|sqlite_func|postgres": [
+   {
+    "gold": "SELECT datediff(T2.ShippedDate, T2.OrderDate) FROM Customers AS T1 INNER JOIN Orders AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.CompanyName = 'Berglunds snabbkp' ORDER BY datediff(T2.ShippedDate,",
+    "out": "SELECT DATEDIFF(T2.ShippedDate, T2.OrderDate) FROM Customers AS T1 INNER JOIN Orders AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.CompanyName = 'Berglunds snabbkp' ORDER BY DATEDIFF(T2.ShippedDate, T2.OrderDate) ASC LIMIT 1"
+   },
+   {
+    "gold": "SELECT DISTINCT T3.ProductName FROM Orders AS T1 INNER JOIN `Order Details` AS T2 ON T1.OrderID = T2.OrderID INNER JOIN Products AS T3 ON T2.ProductID = T3.ProductID WHERE DATEDIFF(T1.ShippedDate, T1.",
+    "out": "SELECT DISTINCT T3.ProductName FROM Orders AS T1 INNER JOIN \"Order Details\" AS T2 ON T1.OrderID = T2.OrderID INNER JOIN Products AS T3 ON T2.ProductID = T3.ProductID WHERE DATEDIFF(T1.ShippedDate, T1.RequiredDate) < 0"
+   }
+  ],
+  "ir|sqlite_func|mssql": [
+   {
+    "gold": "SELECT TitleOfCourtesy, FirstName, LastName , TIMESTAMPDIFF(YEAR, BirthDate, NOW()) AS ages FROM Employees WHERE City = 'London'",
+    "out": "SELECT TitleOfCourtesy, Employees.FirstName, Employees.LastName, TIMESTAMPDIFF(YEAR, Employees.BirthDate, NOW()) AS ages FROM Employees WHERE City = 'London'"
+   }
+  ]
+ }
+}

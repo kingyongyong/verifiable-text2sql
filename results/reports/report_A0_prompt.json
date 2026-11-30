@@ -1,0 +1,16 @@
+{
+ "name": "A0_prompt",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.4301566579634465,
+ "categories": {
+  "ok": 659,
+  "col_not_exist": 94,
+  "result_mismatch": 587,
+  "col_wrong_table": 150,
+  "parse_error": 3,
+  "exec_error": 16,
+  "static_invalid": 23
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "expr.tag": {
+  "binop": 2992,
+  "column": 101056,
+  "literal": 25458,
+  "cast": 1113,
+  "func": 13184,
+  "subquery": 1141,
+  "window": 11,
+  "case": 1461,
+  "star": 3041,
+  "cond": 60,
+  "keyword": 2
+ },
+ "binop.op": {
+  "/": 1175,
+  "+": 193,
+  "-": 647,
+  "*": 969,
+  "||": 8
+ },
+ "source.tag": {
+  "table": 40671,
+  "join": 17681,
+  "subquery": 316
+ },
+ "cond.tag": {
+  "compare": 42154,
+  "and": 5573,
+  "is_null": 400,
+  "or": 402,
+  "between": 471,
+  "in": 685,
+  "not": 13,
+  "exists": 3,
+  "truthy": 119
+ },
+ "compare.op": {
+  "=": 37544,
+  ">": 1900,
+  "<": 792,
+  "<=": 146,
+  "LIKE": 1045,
+  ">=": 447,
+  "!=": 279,
+  "IS NOT": 1
+ },
+ "order.dir": {
+  "desc": 3043,
+  "asc": 1111
+ },
+ "cast.to": {
+  "REAL": 1043,
+  "INTEGER": 32,
+  "REL": 1,
+  "DATE": 9,
+  "TEXT": 28
+ },
+ "join.type": {
+  "inner": 17629,
+  "left": 48,
+  "right": 4
+ },
+ "func.name": {
+  "COUNT": 7531,
+  "MAX": 778,
+  "RANK": 4,
+  "SUM": 2130,
+  "STRFTIME": 598,
+  "AVG": 996,
+  "MIN": 389,
+  "ABS": 1,
+  "CURRENT_TIMESTAMP": 21,
+  "SUBSTR": 322,
+  "ROUND": 14,
+  "LENGTH": 47,
+  "DATE": 20,
+  "INSTR": 102,
+  "JULIANDAY": 19,
+  "DATETIME": 6,
+  "DENSE_RANK": 1,
+  "REPLACE": 141,
+  "ROW_NUMBER": 4,
+  "LOWER": 14,
+  "TOTAL": 5,
+  "TRIM": 28,
+  "GROUP_CONCAT": 3,
+  "TIMESTAMPDIFF": 5,
+  "DATEDIFF": 3,
+  "NOW": 1,
+  "TIME": 1
+ },
+ "set_op.op": {
+  "union": 91,
+  "except": 242,
+  "union_all": 11,
+  "intersect": 290
+ },
+ "order.nulls": {},
+ "frame.kind": {},
+ "frame.raw": {}
+}

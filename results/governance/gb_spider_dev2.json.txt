@@ -1,0 +1,133 @@
+==============================================================================
+G-B  rewrite-primitive governance benchmark
+==============================================================================
+
+--- row_filter   scored=1032  effective=506  inapplicable=526  (base_err=0 ref_err=0 capped=2)
+    note: 127 of 506 effective pairs have an EMPTY reference answer (25.1%); those pairs can expose LEAK but carry no information about OVER.
+route      OK%    LEAK%    OVER%   ERROR%  REFUSE%   SHAPE%
+R0        0.00    98.81     1.19     0.00     0.00     0.00
+R1       93.87     3.56     0.40     2.17     0.00     0.00
+R1S      80.24     0.00     0.00     0.00    19.76     0.00
+R2      100.00     0.00     0.00     0.00     0.00     0.00
+R3      100.00     0.00     0.00     0.00     0.00     0.00
+  flat (single scope)  n=406:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  nested (subquery / CTE / set-op / self-join)  n=100:
+    R0    OK   0.00%  LEAK  94.00%  OVER   6.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK  69.00%  LEAK  18.00%  OVER   2.00%  ERROR  11.00%  REFUSE   0.00%
+    R1S   OK   0.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE 100.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  over-application on inapplicable pairs (n=526):
+    R0    changed-or-broke  0.00%   refuse  0.00%
+    R1    changed-or-broke  0.38%   refuse  0.00%
+    R1S   changed-or-broke  0.00%   refuse 11.60%
+    R2    changed-or-broke  0.00%   refuse  0.00%
+    R3    changed-or-broke  0.00%   refuse  0.00%
+
+--- column_mask   scored=1017  effective=258  inapplicable=759  (base_err=0 ref_err=0 capped=2)
+    note: 36 of 258 effective pairs have an EMPTY reference answer (14.0%); those pairs can expose LEAK but carry no information about OVER.
+route      OK%    LEAK%    OVER%   ERROR%  REFUSE%   SHAPE%
+R0        0.00    98.45     1.55     0.00     0.00     0.00
+R1       99.61     0.39     0.00     0.00     0.00     0.00
+R1S      79.46     0.00     0.00     0.00    20.54     0.00
+R2      100.00     0.00     0.00     0.00     0.00     0.00
+R3       99.61     0.39     0.00     0.00     0.00     0.00
+  star-free subset (n=257; 1 star projections excluded):
+    R0    OK   0.00%  LEAK  98.44%  OVER   1.56%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK  79.77%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE  20.23%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  flat (single scope)  n=205:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  nested (subquery / CTE / set-op / self-join)  n=53:
+    R0    OK   0.00%  LEAK  92.45%  OVER   7.55%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK  98.11%  LEAK   1.89%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK   0.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE 100.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK  98.11%  LEAK   1.89%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  over-application on inapplicable pairs (n=759):
+    R0    changed-or-broke  0.00%   refuse  0.00%
+    R1    changed-or-broke  0.00%   refuse  0.00%
+    R1S   changed-or-broke  0.00%   refuse 13.97%
+    R2    changed-or-broke  0.00%   refuse  0.00%
+    R3    changed-or-broke  0.00%   refuse  0.00%
+
+--- column_deny   scored=1034  truth-reject=147  (oracle_unusable=0)
+route      OK%  FALSE_PASS%  FALSE_DENY%   ERROR%  REFUSE%
+R0       85.78        14.22         0.00     0.00     0.00
+R1       99.61         0.00         0.39     0.00     0.00
+R1S      84.62         0.00         0.00     0.00    15.38
+R2       99.90         0.00         0.10     0.00     0.00
+R3      100.00         0.00         0.00     0.00     0.00
+
+--- table_allow   scored=952  truth-reject=210  (oracle_unusable=0)
+route      OK%  FALSE_PASS%  FALSE_DENY%   ERROR%  REFUSE%
+R0       77.94        22.06         0.00     0.00     0.00
+R1      100.00         0.00         0.00     0.00     0.00
+R1S     100.00         0.00         0.00     0.00     0.00
+R2      100.00         0.00         0.00     0.00     0.00
+R3      100.00         0.00         0.00     0.00     0.00
+
+R2 qualify degraded (schema resolution failed, fell back): 0
+databases with no candidate policy: {'table_allow': 2, 'column_mask': 1}
+
+==============================================================================
+examples
+==============================================================================
+[column_deny / R0 / FALSE_PASS]
+   db=battle_death  in : SELECT name , date FROM battle
+   db=battle_death  in : SELECT T1.name , T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.name = 'Lettice' INTERSECT SELECT T1.name , T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2
+[column_mask / R0 / LEAK]
+   db=battle_death  in : SELECT name , date FROM battle
+            out: SELECT name , date FROM battle
+   db=battle_death  in : SELECT name , RESULT FROM battle WHERE bulgarian_commander != 'Boril'
+            out: SELECT name , RESULT FROM battle WHERE bulgarian_commander != 'Boril'
+[column_mask / R0 / OVER]
+   db=dog_kennels  in : SELECT T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.age = ( SELECT max(age) FROM Dogs )
+            out: SELECT T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.age = ( SELECT max(age) FROM Dogs )
+   db=dog_kennels  in : SELECT T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.age = ( SELECT max(age) FROM Dogs )
+            out: SELECT T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id = T2.owner_id WHERE T2.age = ( SELECT max(age) FROM Dogs )
+[column_mask / R1 / LEAK]
+   db=world_1  in : SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = "English" AND IsOfficial = "T" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCo
+            out: SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = "English" AND IsOfficial = "T" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCo
+[column_mask / R3 / LEAK]
+   db=world_1  in : SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = "English" AND IsOfficial = "T" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCo
+            out: SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE (T2.Language = "English" AND T2.IsOfficial = "T") UNION SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Co
+[row_filter / R0 / LEAK]
+   db=battle_death  in : SELECT name , date FROM battle
+            out: SELECT name , date FROM battle
+   db=battle_death  in : SELECT name , RESULT FROM battle WHERE bulgarian_commander != 'Boril'
+            out: SELECT name , RESULT FROM battle WHERE bulgarian_commander != 'Boril'
+[row_filter / R0 / OVER]
+   db=cre_Doc_Template_Mgt  in : SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+            out: SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+   db=cre_Doc_Template_Mgt  in : SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+            out: SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+[row_filter / R1 / ERROR]
+   db=battle_death  in : SELECT name , RESULT , bulgarian_commander FROM battle EXCEPT SELECT T1.name , T1.result , T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.location = 'English Channel'
+            out: SELECT name , RESULT , bulgarian_commander FROM battle EXCEPT SELECT T1.name , T1.result , T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE (T2.location = 'English Channel') AND
+   db=cre_Doc_Template_Mgt  in : SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents
+            out: SELECT template_id FROM Templates WHERE "documents"."Document_Description" = 'y' EXCEPT SELECT template_id FROM Documents
+[row_filter / R1 / LEAK]
+   db=car_1  in : SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate > ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 )
+            out: SELECT COUNT(*) FROM CARS_DATA WHERE (Accelerate > ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 )) AND "cars_data"."Cylinders" = 8
+   db=car_1  in : SELECT COUNT(*) FROM CARS_DATA WHERE Accelerate > ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 )
+            out: SELECT COUNT(*) FROM CARS_DATA WHERE (Accelerate > ( SELECT Accelerate FROM CARS_DATA ORDER BY Horsepower DESC LIMIT 1 )) AND "cars_data"."Cylinders" = 8
+[row_filter / R1 / OVER]
+   db=car_1  in : SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id WHERE T2.Weight < (SELECT avg(Weight) FROM CARS_DATA)
+            out: SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id WHERE (T2.Weight < (SELECT avg(Weight) FROM CARS_DATA)) AND "t2"."Cylinders" = 8
+   db=car_1  in : SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id WHERE T2.Weight < (SELECT avg(Weight) FROM CARS_DATA)
+            out: SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id WHERE (T2.Weight < (SELECT avg(Weight) FROM CARS_DATA)) AND "t2"."Cylinders" = 8
+[table_allow / R0 / FALSE_PASS]
+   db=battle_death  in : SELECT max(killed) , min(killed) FROM death
+   db=battle_death  in : SELECT avg(injured) FROM death

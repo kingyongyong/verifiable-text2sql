@@ -1,0 +1,75 @@
+{
+ "n": 20655,
+ "compile_ok": {
+  "sqlite": 20655,
+  "mysql": 20650,
+  "postgres": 20650,
+  "mssql": 20650
+ },
+ "syntax_ok": {
+  "sqlite": 20655,
+  "mysql": 20649,
+  "postgres": 20650,
+  "mssql": 20650
+ },
+ "rewritten_vs_sqlite": {
+  "sqlite": 0,
+  "mysql": 5484,
+  "postgres": 2510,
+  "mssql": 8639
+ },
+ "features": {
+  "func:COUNT": 6875,
+  "func:MAX": 750,
+  "func:RANK": 4,
+  "func:SUM": 1710,
+  "func:STRFTIME": 426,
+  "func:AVG": 932,
+  "OFFSET分页": 32,
+  "func:MIN": 374,
+  "func:ABS": 1,
+  "布尔当数值": 53,
+  "func:CURRENT_TIMESTAMP": 20,
+  "func:SUBSTR": 209,
+  "func:ROUND": 9,
+  "func:LENGTH": 25,
+  "func:DATE": 19,
+  "func:INSTR": 28,
+  "func:JULIANDAY": 10,
+  "func:DATETIME": 4,
+  "func:DENSE_RANK": 1,
+  "truthy条件": 79,
+  "func:REPLACE": 71,
+  "func:ROW_NUMBER": 4,
+  "func:LOWER": 7,
+  "func:TOTAL": 5,
+  "func:TRIM": 20,
+  "func:GROUP_CONCAT": 2,
+  "func:TIMESTAMPDIFF": 4,
+  "func:DATEDIFF": 2,
+  "func:NOW": 1,
+  "func:TIME": 1
+ },
+ "failures": {
+  "sqlite": {},
+  "mysql": {
+   "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, 'lo": 2,
+   "语法: Expected TYPE after CAST. Line 1, Col: 96.\n  SELECT ((CAST(S": 1,
+   "SQLCompileError: 方言 mysql 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+   "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATE(CONCAT(T4.years, '-01-01')": 1,
+   "SQLCompileError: 方言 mysql 无法表达带修饰符的 DATE(days, CONCAT(CONCAT('-', r": 1
+  },
+  "postgres": {
+   "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, ": 2,
+   "SQLCompileError: 方言 postgres 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+   "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATE((T4.years || '-01-01'),": 1,
+   "SQLCompileError: 方言 postgres 无法表达带修饰符的 DATE(days, (('-' || rn) || '": 1
+  },
+  "mssql": {
+   "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATETIME(CURRENT_TIMESTAMP, 'lo": 2,
+   "SQLCompileError: 方言 mssql 的 STRFTIME 格式串必须是字面量: T1.birthdate": 1,
+   "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATE((CAST(T4.years AS NVARCHAR": 1,
+   "SQLCompileError: 方言 mssql 无法表达带修饰符的 DATE(days, (CAST((CAST('-' AS N": 1
+  }
+ }
+}

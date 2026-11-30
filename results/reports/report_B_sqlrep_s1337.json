@@ -1,0 +1,16 @@
+{
+ "name": "B_sqlrep_s1337",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.47845953002610964,
+ "categories": {
+  "ok": 733,
+  "col_not_exist": 19,
+  "result_mismatch": 702,
+  "static_invalid": 20,
+  "col_wrong_table": 54,
+  "exec_error": 3,
+  "parse_error": 1
+ }
+}
