@@ -1,0 +1,14 @@
+{
+ "name": "SP_D_irl4con",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6431334622823984,
+ "categories": {
+  "ok": 665,
+  "result_mismatch": 243,
+  "static_invalid": 106,
+  "col_wrong_table": 18,
+  "order_mismatch": 2
+ }
+}

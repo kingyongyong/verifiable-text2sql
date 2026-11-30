@@ -1,0 +1,17 @@
+{
+ "name": "C-L4",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.4471279373368146,
+ "categories": {
+  "ok": 685,
+  "result_mismatch": 694,
+  "col_wrong_table": 99,
+  "col_not_exist": 24,
+  "parse_error": 21,
+  "exec_error": 5,
+  "noncanonical": 3,
+  "order_mismatch": 1
+ }
+}

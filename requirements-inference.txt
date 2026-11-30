@@ -1,0 +1,17 @@
+# 推理/训练依赖 —— 仅 train_lora.py / run_inference.py / repair_loop.py 需要
+# 论文实验所用版本见 requirements.lock；约束解码使用 xgrammar 0.2.3。
+# vllm 会自选特定 torch/transformers 版本，与 hf 后端混装可能冲突，按所用后端安装即可。
+
+# vllm 后端
+vllm
+
+# hf 后端（vLLM 装不上时使用；约束解码走 xgrammar）
+transformers>=4.40.0
+torch>=2.3.0
+peft
+xgrammar==0.2.3
+
+# 画图脚本（figures/）
+numpy
+scipy
+pillow

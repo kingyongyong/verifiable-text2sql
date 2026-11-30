@@ -1,0 +1,114 @@
+==============================================================================
+G-B  rewrite-primitive governance benchmark
+==============================================================================
+
+--- row_filter   scored=1517  effective=814  inapplicable=703  (base_err=2 ref_err=1 capped=14)
+    note: 229 of 814 effective pairs have an EMPTY reference answer (28.1%); those pairs can expose LEAK but carry no information about OVER.
+route      OK%    LEAK%    OVER%   ERROR%  REFUSE%   SHAPE%
+R0        0.00   100.00     0.00     0.00     0.00     0.00
+R1       94.96     4.30     0.74     0.00     0.00     0.00
+R1S      91.65     0.00     0.00     0.00     8.35     0.00
+R2      100.00     0.00     0.00     0.00     0.00     0.00
+R3      100.00     0.00     0.00     0.00     0.00     0.00
+  flat (single scope)  n=746:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  nested (subquery / CTE / set-op / self-join)  n=68:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK  39.71%  LEAK  51.47%  OVER   8.82%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK   0.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE 100.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  over-application on inapplicable pairs (n=703):
+    R0    changed-or-broke  0.00%   refuse  0.00%
+    R1    changed-or-broke  0.00%   refuse  0.00%
+    R1S   changed-or-broke  0.00%   refuse  7.82%
+    R2    changed-or-broke  0.00%   refuse  0.00%
+    R3    changed-or-broke  0.14%   refuse  0.00%
+
+--- column_mask   scored=1311  effective=328  inapplicable=983  (base_err=2 ref_err=0 capped=12)
+    note: 114 of 328 effective pairs have an EMPTY reference answer (34.8%); those pairs can expose LEAK but carry no information about OVER.
+route      OK%    LEAK%    OVER%   ERROR%  REFUSE%   SHAPE%
+R0        0.00   100.00     0.00     0.00     0.00     0.00
+R1       99.09     0.00     0.30     0.61     0.00     0.00
+R1S      92.07     0.00     0.00     0.00     7.93     0.00
+R2      100.00     0.00     0.00     0.00     0.00     0.00
+R3      100.00     0.00     0.00     0.00     0.00     0.00
+  flat (single scope)  n=302:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1S   OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  nested (subquery / CTE / set-op / self-join)  n=26:
+    R0    OK   0.00%  LEAK 100.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R1    OK  88.46%  LEAK   0.00%  OVER   3.85%  ERROR   7.69%  REFUSE   0.00%
+    R1S   OK   0.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE 100.00%
+    R2    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+    R3    OK 100.00%  LEAK   0.00%  OVER   0.00%  ERROR   0.00%  REFUSE   0.00%
+  over-application on inapplicable pairs (n=983):
+    R0    changed-or-broke  0.00%   refuse  0.00%
+    R1    changed-or-broke  0.20%   refuse  0.00%
+    R1S   changed-or-broke  0.00%   refuse  7.73%
+    R2    changed-or-broke  0.00%   refuse  0.00%
+    R3    changed-or-broke  0.10%   refuse  0.00%
+
+--- column_deny   scored=1534  truth-reject=220  (oracle_unusable=0)
+route      OK%  FALSE_PASS%  FALSE_DENY%   ERROR%  REFUSE%
+R0       85.66        14.34         0.00     0.00     0.00
+R1       99.74         0.00         0.26     0.00     0.00
+R1S      91.59         0.00         0.20     0.00     8.21
+R2       99.93         0.00         0.07     0.00     0.00
+R3       99.93         0.00         0.07     0.00     0.00
+
+--- table_allow   scored=1534  truth-reject=354  (oracle_unusable=0)
+route      OK%  FALSE_PASS%  FALSE_DENY%   ERROR%  REFUSE%
+R0       76.92        23.08         0.00     0.00     0.00
+R1      100.00         0.00         0.00     0.00     0.00
+R1S     100.00         0.00         0.00     0.00     0.00
+R2      100.00         0.00         0.00     0.00     0.00
+R3      100.00         0.00         0.00     0.00     0.00
+
+R2 qualify degraded (schema resolution failed, fell back): 0
+databases with no candidate policy: {'column_mask': 2}
+
+==============================================================================
+examples
+==============================================================================
+[column_deny / R0 / FALSE_PASS]
+   db=california_schools  in : SELECT T1.`School Name`, T2.Street, T2.City, T2.State, T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Monterey' AND T1.`Free Meal Count (Ages 5-17)` > 800 AND T1.`School Typ
+   db=california_schools  in : SELECT T2.City FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode GROUP BY T2.City ORDER BY SUM(T1.`Enrollment (K-12)`) ASC LIMIT 5
+[column_mask / R0 / LEAK]
+   db=california_schools  in : SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400
+            out: SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400
+   db=california_schools  in : SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500
+            out: SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500
+[column_mask / R1 / ERROR]
+   db=california_schools  in : SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra
+            out: SELECT MASK(School) FROM (SELECT MASK(T2.School),T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtua
+   db=european_football_2  in : SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1
+            out: SELECT MASK(player_name) FROM (SELECT MASK(player_name), height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1
+[column_mask / R1 / OVER]
+   db=card_games  in : SELECT DISTINCT T2.name , CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setCode IN ( SELECT code FROM sets WHERE name = 'Hour of Dev
+            out: SELECT DISTINCT MASK(T2.name) , CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setCode IN ( SELECT code FROM sets WHERE MASK(name) = 
+[row_filter / R0 / LEAK]
+   db=california_schools  in : SELECT T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`District Name` = 'Fresno County Office of Education' AND T1.`Charter School (Y/N)` = 1
+            out: SELECT T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`District Name` = 'Fresno County Office of Education' AND T1.`Charter School (Y/N)` = 1
+   db=california_schools  in : SELECT T2.MailStreet FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`FRPM Count (K-12)` DESC LIMIT 1
+            out: SELECT T2.MailStreet FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`FRPM Count (K-12)` DESC LIMIT 1
+[row_filter / R1 / LEAK]
+   db=california_schools  in : SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra
+            out: SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra
+   db=card_games  in : SELECT language FROM set_translations WHERE id IN ( SELECT id FROM cards WHERE name = 'Angel of Mercy' )
+            out: SELECT language FROM set_translations WHERE id IN ( SELECT id FROM cards WHERE name = 'Angel of Mercy' )
+[row_filter / R1 / OVER]
+   db=california_schools  in : SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.`Enrollment (K-12)` - T1.`Enrollment (Ages 5-17)`) > (SELECT AVG(T3.`Enrollment
+            out: SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE (T2.FundingType = 'Locally funded' AND (T1.`Enrollment (K-12)` - T1.`Enrollment (Ages 5-17)`) > (SELECT AVG(T3.`Enrollmen
+   db=codebase_community  in : SELECT OwnerUserId FROM posts WHERE FavoriteCount = ( SELECT MAX(FavoriteCount) FROM posts )
+            out: SELECT OwnerUserId FROM posts WHERE (FavoriteCount = ( SELECT MAX(FavoriteCount) FROM posts )) AND "posts"."CommentCount" = 0
+[table_allow / R0 / FALSE_PASS]
+   db=california_schools  in : SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400
+   db=california_schools  in : SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500

@@ -1,0 +1,16 @@
+{
+ "name": "A_sqlsft_s42",
+ "n_total": 1534,
+ "n_scored": 1533,
+ "n_gold_broken": 1,
+ "ex": 0.4703196347031963,
+ "categories": {
+  "ok": 721,
+  "col_not_exist": 29,
+  "result_mismatch": 660,
+  "static_invalid": 32,
+  "parse_error": 2,
+  "col_wrong_table": 86,
+  "exec_error": 3
+ }
+}

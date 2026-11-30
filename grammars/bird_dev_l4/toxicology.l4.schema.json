@@ -1,0 +1,911 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$comment": "IR 约束解码 schema，级别 L3(含库标识符)",
+ "$ref": "#/$defs/query",
+ "$defs": {
+  "expr": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "column"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE]_[iI][dD]|[aA][tT][oO][mM]_[iI][dD]|[eE][lL][eE][mM][eE][nN][tT])$"
+      },
+      "quoted": {
+       "type": "boolean"
+      },
+      "table": {
+       "type": "string",
+       "pattern": "^(?:[aA][tT][oO][mM])$"
+      },
+      "occ": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "table_quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name",
+      "table"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "column"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE]_[iI][dD]|[bB][oO][nN][dD]_[tT][yY][pP][eE]|[bB][oO][nN][dD]_[iI][dD])$"
+      },
+      "quoted": {
+       "type": "boolean"
+      },
+      "table": {
+       "type": "string",
+       "pattern": "^(?:[bB][oO][nN][dD])$"
+      },
+      "occ": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "table_quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name",
+      "table"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "column"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[aA][tT][oO][mM]_[iI][dD]2|[aA][tT][oO][mM]_[iI][dD]|[bB][oO][nN][dD]_[iI][dD])$"
+      },
+      "quoted": {
+       "type": "boolean"
+      },
+      "table": {
+       "type": "string",
+       "pattern": "^(?:[cC][oO][nN][nN][eE][cC][tT][eE][dD])$"
+      },
+      "occ": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "table_quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name",
+      "table"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "column"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE]_[iI][dD]|[lL][aA][bB][eE][lL])$"
+      },
+      "quoted": {
+       "type": "boolean"
+      },
+      "table": {
+       "type": "string",
+       "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE])$"
+      },
+      "occ": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "table_quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name",
+      "table"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "column"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE]_[iI][dD]|[bB][oO][nN][dD]_[tT][yY][pP][eE]|[aA][tT][oO][mM]_[iI][dD]2|[bB][oO][nN][dD]_[iI][dD]|[aA][tT][oO][mM]_[iI][dD]|[eE][lL][eE][mM][eE][nN][tT]|[lL][aA][bB][eE][lL])$"
+      },
+      "quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "star"
+      },
+      "table": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expr"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "literal"
+      },
+      "value": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "expr",
+      "value"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "keyword"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "expr",
+      "name"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "func"
+      },
+      "name": {
+       "type": "string",
+       "enum": [
+        "ABS",
+        "AVG",
+        "COUNT",
+        "CURRENT_TIMESTAMP",
+        "DATE",
+        "DATETIME",
+        "DENSE_RANK",
+        "GROUP_CONCAT",
+        "INSTR",
+        "JULIANDAY",
+        "LENGTH",
+        "LOWER",
+        "MAX",
+        "MIN",
+        "RANK",
+        "REPLACE",
+        "ROUND",
+        "ROW_NUMBER",
+        "STRFTIME",
+        "SUBSTR",
+        "SUM",
+        "TIME",
+        "TOTAL",
+        "TRIM"
+       ]
+      },
+      "args": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/expr"
+       }
+      },
+      "distinct": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "expr",
+      "name",
+      "args"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "binop"
+      },
+      "op": {
+       "type": "string",
+       "enum": [
+        "*",
+        "+",
+        "-",
+        "/",
+        "||"
+       ]
+      },
+      "left": {
+       "$ref": "#/$defs/expr"
+      },
+      "right": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "expr",
+      "op",
+      "left",
+      "right"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "neg"
+      },
+      "operand": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "expr",
+      "operand"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "cast"
+      },
+      "to": {
+       "type": "string",
+       "enum": [
+        "DATE",
+        "INTEGER",
+        "REAL",
+        "TEXT"
+       ]
+      },
+      "operand": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "expr",
+      "to",
+      "operand"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "subquery"
+      },
+      "query": {
+       "$ref": "#/$defs/query"
+      }
+     },
+     "required": [
+      "expr",
+      "query"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "cond"
+      },
+      "cond": {
+       "$ref": "#/$defs/cond"
+      }
+     },
+     "required": [
+      "expr",
+      "cond"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "case"
+      },
+      "cases": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "when": {
+          "$ref": "#/$defs/cond"
+         },
+         "then": {
+          "$ref": "#/$defs/expr"
+         }
+        },
+        "required": [
+         "when",
+         "then"
+        ]
+       }
+      },
+      "else": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "expr",
+      "cases"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "expr": {
+       "const": "window"
+      },
+      "func": {
+       "$ref": "#/$defs/expr"
+      },
+      "partition_by": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/expr"
+       }
+      },
+      "order_by": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/orderitem"
+       }
+      },
+      "frame": {
+       "type": "object",
+       "properties": {
+        "kind": {
+         "type": "string",
+         "enum": [
+          "ROWS",
+          "RANGE",
+          "GROUPS"
+         ]
+        },
+        "start": {
+         "type": "string"
+        },
+        "start_side": {
+         "type": "string"
+        },
+        "end": {
+         "type": "string"
+        },
+        "end_side": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "required": [
+      "expr",
+      "func"
+     ]
+    }
+   ]
+  },
+  "cond": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "compare"
+      },
+      "op": {
+       "type": "string",
+       "enum": [
+        "!=",
+        "<",
+        "<=",
+        "=",
+        ">",
+        ">=",
+        "IS NOT",
+        "LIKE"
+       ]
+      },
+      "left": {
+       "$ref": "#/$defs/expr"
+      },
+      "right": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "cond",
+      "op",
+      "left",
+      "right"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "and"
+      },
+      "operands": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "$ref": "#/$defs/cond"
+       }
+      }
+     },
+     "required": [
+      "cond",
+      "operands"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "or"
+      },
+      "operands": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "$ref": "#/$defs/cond"
+       }
+      }
+     },
+     "required": [
+      "cond",
+      "operands"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "not"
+      },
+      "operand": {
+       "$ref": "#/$defs/cond"
+      }
+     },
+     "required": [
+      "cond",
+      "operand"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "in"
+      },
+      "expr": {
+       "$ref": "#/$defs/expr"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/expr"
+       }
+      },
+      "subquery": {
+       "$ref": "#/$defs/query"
+      },
+      "negated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "cond",
+      "expr"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "exists"
+      },
+      "subquery": {
+       "$ref": "#/$defs/query"
+      },
+      "negated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "cond",
+      "subquery"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "between"
+      },
+      "expr": {
+       "$ref": "#/$defs/expr"
+      },
+      "low": {
+       "$ref": "#/$defs/expr"
+      },
+      "high": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "cond",
+      "expr",
+      "low",
+      "high"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "is_null"
+      },
+      "expr": {
+       "$ref": "#/$defs/expr"
+      },
+      "negated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "cond",
+      "expr"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cond": {
+       "const": "truthy"
+      },
+      "expr": {
+       "$ref": "#/$defs/expr"
+      }
+     },
+     "required": [
+      "cond",
+      "expr"
+     ]
+    }
+   ]
+  },
+  "source": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "source": {
+       "const": "table"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^(?:[cC][oO][nN][nN][eE][cC][tT][eE][dD]|[mM][oO][lL][eE][cC][uU][lL][eE]|[bB][oO][nN][dD]|[aA][tT][oO][mM])$"
+      },
+      "alias": {
+       "type": "string"
+      },
+      "quoted": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "source",
+      "name"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "source": {
+       "const": "subquery"
+      },
+      "query": {
+       "$ref": "#/$defs/query"
+      },
+      "alias": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "source",
+      "query"
+     ]
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "source": {
+       "const": "join"
+      },
+      "join_type": {
+       "type": "string",
+       "enum": [
+        "inner",
+        "left",
+        "right"
+       ]
+      },
+      "left": {
+       "$ref": "#/$defs/source"
+      },
+      "right": {
+       "$ref": "#/$defs/source"
+      },
+      "on": {
+       "$ref": "#/$defs/cond"
+      },
+      "using": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^(?:[mM][oO][lL][eE][cC][uU][lL][eE]_[iI][dD]|[bB][oO][nN][dD]_[tT][yY][pP][eE]|[aA][tT][oO][mM]_[iI][dD]2|[bB][oO][nN][dD]_[iI][dD]|[aA][tT][oO][mM]_[iI][dD]|[eE][lL][eE][mM][eE][nN][tT]|[lL][aA][bB][eE][lL])$"
+       }
+      }
+     },
+     "required": [
+      "source",
+      "join_type",
+      "left",
+      "right"
+     ]
+    }
+   ]
+  },
+  "aliasref": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "expr": {
+     "const": "column"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expr",
+    "name"
+   ]
+  },
+  "orderitem": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "expr": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/expr"
+      },
+      {
+       "$ref": "#/$defs/aliasref"
+      }
+     ]
+    },
+    "dir": {
+     "type": "string",
+     "enum": [
+      "asc",
+      "desc"
+     ]
+    },
+    "nulls": {
+     "type": "string",
+     "enum": [
+      "first",
+      "last"
+     ]
+    }
+   },
+   "required": [
+    "expr",
+    "dir"
+   ]
+  },
+  "selitem": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "expr": {
+     "$ref": "#/$defs/expr"
+    },
+    "as": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "expr"
+   ]
+  },
+  "query": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "query"
+    },
+    "with": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "query": {
+        "$ref": "#/$defs/query"
+       },
+       "recursive": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "name",
+       "query"
+      ]
+     }
+    },
+    "distinct": {
+     "type": "boolean"
+    },
+    "select": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/selitem"
+     }
+    },
+    "from": {
+     "$ref": "#/$defs/source"
+    },
+    "where": {
+     "$ref": "#/$defs/cond"
+    },
+    "group_by": {
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/expr"
+       },
+       {
+        "$ref": "#/$defs/aliasref"
+       }
+      ]
+     }
+    },
+    "having": {
+     "$ref": "#/$defs/cond"
+    },
+    "order_by": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/orderitem"
+     }
+    },
+    "limit": {
+     "type": "integer"
+    },
+    "offset": {
+     "type": "integer"
+    },
+    "set_op": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "op": {
+       "type": "string",
+       "enum": [
+        "except",
+        "intersect",
+        "union",
+        "union_all"
+       ]
+      },
+      "operands": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "$ref": "#/$defs/query"
+       }
+      }
+     },
+     "required": [
+      "op",
+      "operands"
+     ]
+    }
+   },
+   "required": [
+    "type"
+   ]
+  }
+ }
+}

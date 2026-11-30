@@ -1,0 +1,17 @@
+{
+ "name": "SP_C_irraw",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6237911025145068,
+ "categories": {
+  "ok": 645,
+  "col_not_exist": 108,
+  "result_mismatch": 156,
+  "static_invalid": 97,
+  "col_wrong_table": 16,
+  "parse_error": 7,
+  "order_mismatch": 2,
+  "noncanonical": 3
+ }
+}

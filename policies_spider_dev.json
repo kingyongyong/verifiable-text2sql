@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "data": "dev.json",
+  "tables": "tables.json",
+  "rule_version": "gb-1"
+ },
+ "policies": {
+  "battle_death": {
+   "n_queries": 16,
+   "row_filter": {
+    "table": "battle",
+    "column": "bulgarian_commander",
+    "value": "Boril",
+    "value_is_text": true,
+    "row_coverage": 0.25,
+    "table_ref_rate": 0.5625
+   },
+   "column_mask": {
+    "table": "battle",
+    "column": "name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.4375
+   },
+   "column_deny": {
+    "table": "battle",
+    "column": "date",
+    "ref_rate": 0.125
+   },
+   "table_allow": {
+    "denied_table": "death",
+    "allow": [
+     "battle",
+     "ship"
+    ],
+    "ref_rate": 0.375
+   }
+  },
+  "car_1": {
+   "n_queries": 92,
+   "row_filter": {
+    "table": "cars_data",
+    "column": "Cylinders",
+    "value": 8,
+    "value_is_text": false,
+    "row_coverage": 0.266,
+    "table_ref_rate": 0.587
+   },
+   "column_mask": {
+    "table": "cars_data",
+    "column": "MPG",
+    "distinct_ratio": 0.3202,
+    "ref_rate": 0.0652
+   },
+   "column_deny": {
+    "table": "countries",
+    "column": "CountryName",
+    "ref_rate": 0.1522
+   },
+   "table_allow": {
+    "denied_table": "countries",
+    "allow": [
+     "continents",
+     "car_makers",
+     "model_list",
+     "car_names",
+     "cars_data"
+    ],
+    "ref_rate": 0.2391
+   }
+  },
+  "concert_singer": {
+   "n_queries": 45,
+   "row_filter": {
+    "table": "singer",
+    "column": "Is_male",
+    "value": "F",
+    "value_is_text": false,
+    "row_coverage": 0.3333,
+    "table_ref_rate": 0.4667
+   },
+   "column_mask": {
+    "table": "singer",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.1778
+   },
+   "column_deny": {
+    "table": "singer",
+    "column": "Song_Name",
+    "ref_rate": 0.1333
+   },
+   "table_allow": {
+    "denied_table": "singer_in_concert",
+    "allow": [
+     "stadium",
+     "singer",
+     "concert"
+    ],
+    "ref_rate": 0.1333
+   }
+  },
+  "course_teach": {
+   "n_queries": 30,
+   "row_filter": {
+    "table": "teacher",
+    "column": "Age",
+    "value": "26",
+    "value_is_text": true,
+    "row_coverage": 0.1429,
+    "table_ref_rate": 1.0
+   },
+   "column_mask": {
+    "table": "teacher",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.6
+   },
+   "column_deny": {
+    "table": "course",
+    "column": "Course",
+    "ref_rate": 0.2
+   },
+   "table_allow": {
+    "denied_table": "course",
+    "allow": [
+     "teacher",
+     "course_arrange"
+    ],
+    "ref_rate": 0.2
+   }
+  },
+  "cre_Doc_Template_Mgt": {
+   "n_queries": 84,
+   "row_filter": {
+    "table": "Documents",
+    "column": "Document_Description",
+    "value": "y",
+    "value_is_text": true,
+    "row_coverage": 0.2667,
+    "table_ref_rate": 0.5
+   },
+   "column_mask": {
+    "table": "Documents",
+    "column": "Document_Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.2381
+   },
+   "column_deny": {
+    "table": "Documents",
+    "column": "Document_ID",
+    "ref_rate": 0.1667
+   },
+   "table_allow": {
+    "denied_table": "Ref_Template_Types",
+    "allow": [
+     "Templates",
+     "Documents",
+     "Paragraphs"
+    ],
+    "ref_rate": 0.119
+   }
+  },
+  "dog_kennels": {
+   "n_queries": 82,
+   "row_filter": {
+    "table": "Dogs",
+    "column": "gender",
+    "value": "1",
+    "value_is_text": true,
+    "row_coverage": 0.4,
+    "table_ref_rate": 0.5122
+   },
+   "column_mask": {
+    "table": "Dogs",
+    "column": "age",
+    "distinct_ratio": 0.5333,
+    "ref_rate": 0.1463
+   },
+   "column_deny": {
+    "table": "Dogs",
+    "column": "age",
+    "ref_rate": 0.1463
+   },
+   "table_allow": {
+    "denied_table": "Owners",
+    "allow": [
+     "Breeds",
+     "Charges",
+     "Sizes",
+     "Treatment_Types",
+     "Dogs",
+     "Professionals",
+     "Treatments"
+    ],
+    "ref_rate": 0.2683
+   }
+  },
+  "employee_hire_evaluation": {
+   "n_queries": 38,
+   "row_filter": {
+    "table": "shop",
+    "column": "District",
+    "value": "Arto Tolsa Areena",
+    "value_is_text": true,
+    "row_coverage": 0.1111,
+    "table_ref_rate": 0.5263
+   },
+   "column_mask": {
+    "table": "shop",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.2632
+   },
+   "column_deny": {
+    "table": "employee",
+    "column": "Employee_ID",
+    "ref_rate": 0.1579
+   },
+   "table_allow": {
+    "denied_table": "evaluation",
+    "allow": [
+     "employee",
+     "shop",
+     "hiring"
+    ],
+    "ref_rate": 0.2105
+   }
+  },
+  "flight_2": {
+   "n_queries": 80,
+   "row_filter": {
+    "table": "flights",
+    "column": "Airline",
+    "value": 1,
+    "value_is_text": false,
+    "row_coverage": 0.0833,
+    "table_ref_rate": 0.725
+   },
+   "column_mask": {
+    "table": "flights",
+    "column": "FlightNo",
+    "distinct_ratio": 0.6967,
+    "ref_rate": 0.125
+   },
+   "column_deny": {
+    "table": "airports",
+    "column": "AirportName",
+    "ref_rate": 0.125
+   },
+   "table_allow": {
+    "denied_table": "airports",
+    "allow": [
+     "airlines",
+     "flights"
+    ],
+    "ref_rate": 0.425
+   }
+  },
+  "museum_visit": {
+   "n_queries": 18,
+   "row_filter": {
+    "table": "visitor",
+    "column": "Level_of_membership",
+    "value": 1,
+    "value_is_text": false,
+    "row_coverage": 0.3333,
+    "table_ref_rate": 0.5556
+   },
+   "column_mask": {
+    "table": "visitor",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.3333
+   },
+   "column_deny": {
+    "table": "visit",
+    "column": "Num_of_Ticket",
+    "ref_rate": 0.1111
+   },
+   "table_allow": {
+    "denied_table": "museum",
+    "allow": [
+     "visitor",
+     "visit"
+    ],
+    "ref_rate": 0.5
+   }
+  },
+  "network_1": {
+   "n_queries": 56,
+   "row_filter": {
+    "table": "Highschooler",
+    "column": "grade",
+    "value": 9,
+    "value_is_text": false,
+    "row_coverage": 0.25,
+    "table_ref_rate": 0.8929
+   },
+   "column_mask": {
+    "table": "Highschooler",
+    "column": "name",
+    "distinct_ratio": 0.875,
+    "ref_rate": 0.5714
+   },
+   "column_deny": {
+    "table": "Likes",
+    "column": "student_id",
+    "ref_rate": 0.1786
+   },
+   "table_allow": {
+    "denied_table": "Likes",
+    "allow": [
+     "Highschooler",
+     "Friend"
+    ],
+    "ref_rate": 0.25
+   }
+  },
+  "orchestra": {
+   "n_queries": 40,
+   "row_filter": {
+    "table": "orchestra",
+    "column": "Year_of_Founded",
+    "value": 2002.0,
+    "value_is_text": false,
+    "row_coverage": 0.25,
+    "table_ref_rate": 0.6
+   },
+   "column_mask": {
+    "table": "orchestra",
+    "column": "Record_Company",
+    "distinct_ratio": 0.9167,
+    "ref_rate": 0.2
+   },
+   "column_deny": {
+    "table": "conductor",
+    "column": "Nationality",
+    "ref_rate": 0.1
+   },
+   "table_allow": {
+    "denied_table": "performance",
+    "allow": [
+     "conductor",
+     "orchestra",
+     "show"
+    ],
+    "ref_rate": 0.15
+   }
+  },
+  "pets_1": {
+   "n_queries": 42,
+   "row_filter": {
+    "table": "Student",
+    "column": "Age",
+    "value": 18,
+    "value_is_text": false,
+    "row_coverage": 0.2941,
+    "table_ref_rate": 0.619
+   },
+   "column_mask": {
+    "table": "Student",
+    "column": "Fname",
+    "distinct_ratio": 0.7059,
+    "ref_rate": 0.2381
+   },
+   "column_deny": {
+    "table": "Student",
+    "column": "LName",
+    "ref_rate": 0.0952
+   },
+   "table_allow": null
+  },
+  "poker_player": {
+   "n_queries": 40,
+   "row_filter": {
+    "table": "people",
+    "column": "Birth_Date",
+    "value": "April 17, 1987",
+    "value_is_text": true,
+    "row_coverage": 0.1429,
+    "table_ref_rate": 0.7
+   },
+   "column_mask": {
+    "table": "people",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.35
+   },
+   "column_deny": {
+    "table": "poker_player",
+    "column": "Final_Table_Made",
+    "ref_rate": 0.15
+   },
+   "table_allow": null
+  },
+  "real_estate_properties": {
+   "n_queries": 4,
+   "row_filter": {
+    "table": "Properties",
+    "column": "property_type_code",
+    "value": "Apartment",
+    "value_is_text": true,
+    "row_coverage": 0.4,
+    "table_ref_rate": 0.5
+   },
+   "column_mask": {
+    "table": "Properties",
+    "column": "property_name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.25
+   },
+   "column_deny": {
+    "table": "Other_Available_Features",
+    "column": "feature_name",
+    "ref_rate": 0.25
+   },
+   "table_allow": {
+    "denied_table": "Ref_Feature_Types",
+    "allow": [
+     "Ref_Property_Types",
+     "Other_Available_Features",
+     "Properties",
+     "Other_Property_Features"
+    ],
+    "ref_rate": 0.25
+   }
+  },
+  "singer": {
+   "n_queries": 30,
+   "row_filter": {
+    "table": "singer",
+    "column": "Citizenship",
+    "value": "United States",
+    "value_is_text": true,
+    "row_coverage": 0.5,
+    "table_ref_rate": 1.0
+   },
+   "column_mask": {
+    "table": "singer",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.6
+   },
+   "column_deny": {
+    "table": "song",
+    "column": "Sales",
+    "ref_rate": 0.1333
+   },
+   "table_allow": {
+    "denied_table": "song",
+    "allow": [
+     "singer"
+    ],
+    "ref_rate": 0.3333
+   }
+  },
+  "student_transcripts_tracking": {
+   "n_queries": 78,
+   "row_filter": {
+    "table": "Students",
+    "column": "current_address_id",
+    "value": 9,
+    "value_is_text": false,
+    "row_coverage": 0.2,
+    "table_ref_rate": 0.3077
+   },
+   "column_mask": {
+    "table": "Students",
+    "column": "first_name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.2051
+   },
+   "column_deny": {
+    "table": "Degree_Programs",
+    "column": "degree_summary_name",
+    "ref_rate": 0.1282
+   },
+   "table_allow": {
+    "denied_table": "Degree_Programs",
+    "allow": [
+     "Addresses",
+     "Courses",
+     "Departments",
+     "Sections",
+     "Semesters",
+     "Students",
+     "Student_Enrolment",
+     "Student_Enrolment_Courses",
+     "Transcripts",
+     "Transcript_Contents"
+    ],
+    "ref_rate": 0.2051
+   }
+  },
+  "tvshow": {
+   "n_queries": 62,
+   "row_filter": {
+    "table": "TV_Channel",
+    "column": "Pixel_aspect_ratio_PAR",
+    "value": "16:9",
+    "value_is_text": true,
+    "row_coverage": 0.4,
+    "table_ref_rate": 0.6129
+   },
+   "column_mask": {
+    "table": "TV_Channel",
+    "column": "series_name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.2903
+   },
+   "column_deny": {
+    "table": "TV_Channel",
+    "column": "Language",
+    "ref_rate": 0.129
+   },
+   "table_allow": {
+    "denied_table": "TV_series",
+    "allow": [
+     "TV_Channel",
+     "Cartoon"
+    ],
+    "ref_rate": 0.2258
+   }
+  },
+  "voter_1": {
+   "n_queries": 15,
+   "row_filter": {
+    "table": "CONTESTANTS",
+    "column": "contestant_name",
+    "value": "Alana Bregman",
+    "value_is_text": true,
+    "row_coverage": 0.0909,
+    "table_ref_rate": 0.5333
+   },
+   "column_mask": null,
+   "column_deny": {
+    "table": "AREA_CODE_STATE",
+    "column": "state",
+    "ref_rate": 0.1333
+   },
+   "table_allow": {
+    "denied_table": "AREA_CODE_STATE",
+    "allow": [
+     "CONTESTANTS",
+     "VOTES"
+    ],
+    "ref_rate": 0.2667
+   }
+  },
+  "world_1": {
+   "n_queries": 120,
+   "row_filter": {
+    "table": "country",
+    "column": "Continent",
+    "value": "Africa",
+    "value_is_text": true,
+    "row_coverage": 0.2427,
+    "table_ref_rate": 0.8167
+   },
+   "column_mask": {
+    "table": "country",
+    "column": "Name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.4417
+   },
+   "column_deny": {
+    "table": "country",
+    "column": "LifeExpectancy",
+    "ref_rate": 0.1333
+   },
+   "table_allow": {
+    "denied_table": "city",
+    "allow": [
+     "sqlite_sequence",
+     "country",
+     "countrylanguage"
+    ],
+    "ref_rate": 0.1167
+   }
+  },
+  "wta_1": {
+   "n_queries": 62,
+   "row_filter": {
+    "table": "matches",
+    "column": "draw_size",
+    "value": 128,
+    "value_is_text": false,
+    "row_coverage": 0.3849,
+    "table_ref_rate": 0.5484
+   },
+   "column_mask": {
+    "table": "matches",
+    "column": "winner_rank_points",
+    "distinct_ratio": 0.6187,
+    "ref_rate": 0.0968
+   },
+   "column_deny": {
+    "table": "players",
+    "column": "birth_date",
+    "ref_rate": 0.1613
+   },
+   "table_allow": {
+    "denied_table": "rankings",
+    "allow": [
+     "players",
+     "matches"
+    ],
+    "ref_rate": 0.129
+   }
+  }
+ }
+}

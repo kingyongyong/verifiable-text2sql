@@ -1,0 +1,14 @@
+{
+ "name": "D_irl4con_s1337",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.46279373368146215,
+ "categories": {
+  "ok": 709,
+  "result_mismatch": 725,
+  "static_invalid": 13,
+  "col_wrong_table": 76,
+  "exec_error": 9
+ }
+}

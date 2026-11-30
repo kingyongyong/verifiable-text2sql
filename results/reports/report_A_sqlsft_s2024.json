@@ -1,0 +1,15 @@
+{
+ "name": "A_sqlsft_s2024",
+ "n_total": 1534,
+ "n_scored": 1533,
+ "n_gold_broken": 1,
+ "ex": 0.4755381604696673,
+ "categories": {
+  "ok": 729,
+  "col_not_exist": 32,
+  "result_mismatch": 663,
+  "col_wrong_table": 80,
+  "static_invalid": 24,
+  "exec_error": 5
+ }
+}

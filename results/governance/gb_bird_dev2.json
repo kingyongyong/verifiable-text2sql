@@ -1,0 +1,2492 @@
+{
+ "meta": {
+  "data": "dev.json",
+  "elapsed_s": 540.2,
+  "sqlglot": "30.15.0"
+ },
+ "kind": {
+  "row_filter": {
+   "n": 1517,
+   "inapplicable": 703,
+   "flat": 746,
+   "effective": 814,
+   "ref_empty": 229,
+   "nested": 68,
+   "ref_error": 1,
+   "capped_skip": 14,
+   "base_error": 2
+  },
+  "column_mask": {
+   "n": 1311,
+   "inapplicable": 983,
+   "flat": 302,
+   "effective": 328,
+   "nested": 26,
+   "capped_skip": 12,
+   "ref_empty": 114,
+   "base_error": 2
+  },
+  "column_deny": {
+   "n": 1534,
+   "truth_reject": 220
+  },
+  "table_allow": {
+   "n": 1534,
+   "truth_reject": 354
+  }
+ },
+ "eff": {
+  "row_filter": {
+   "R0": {
+    "LEAK": 814
+   },
+   "R1": {
+    "OK": 773,
+    "OVER": 6,
+    "LEAK": 35
+   },
+   "R1S": {
+    "OK": 746,
+    "REFUSE": 68
+   },
+   "R2": {
+    "OK": 814
+   },
+   "R3": {
+    "OK": 814
+   }
+  },
+  "column_mask": {
+   "R0": {
+    "LEAK": 328
+   },
+   "R1": {
+    "OK": 325,
+    "ERROR": 2,
+    "OVER": 1
+   },
+   "R1S": {
+    "OK": 302,
+    "REFUSE": 26
+   },
+   "R2": {
+    "OK": 328
+   },
+   "R3": {
+    "OK": 328
+   }
+  },
+  "column_deny": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "table_allow": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  }
+ },
+ "ineff": {
+  "row_filter": {
+   "R0": {
+    "OK": 703
+   },
+   "R1": {
+    "OK": 703
+   },
+   "R1S": {
+    "OK": 648,
+    "REFUSE": 55
+   },
+   "R2": {
+    "OK": 703
+   },
+   "R3": {
+    "OK": 702,
+    "ERROR": 1
+   }
+  },
+  "column_mask": {
+   "R0": {
+    "OK": 983
+   },
+   "R1": {
+    "OK": 981,
+    "LEAK": 2
+   },
+   "R1S": {
+    "OK": 907,
+    "REFUSE": 76
+   },
+   "R2": {
+    "OK": 983
+   },
+   "R3": {
+    "OK": 982,
+    "ERROR": 1
+   }
+  },
+  "column_deny": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "table_allow": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  }
+ },
+ "conf": {
+  "row_filter": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "column_mask": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "column_deny": {
+   "R0": {
+    "OK": 1314,
+    "FALSE_PASS": 220
+   },
+   "R1": {
+    "OK": 1530,
+    "FALSE_DENY": 4
+   },
+   "R1S": {
+    "OK": 1405,
+    "REFUSE": 126,
+    "FALSE_DENY": 3
+   },
+   "R2": {
+    "OK": 1533,
+    "FALSE_DENY": 1
+   },
+   "R3": {
+    "OK": 1533,
+    "FALSE_DENY": 1
+   }
+  },
+  "table_allow": {
+   "R0": {
+    "OK": 1180,
+    "FALSE_PASS": 354
+   },
+   "R1": {
+    "OK": 1534
+   },
+   "R1S": {
+    "OK": 1534
+   },
+   "R2": {
+    "OK": 1534
+   },
+   "R3": {
+    "OK": 1534
+   }
+  }
+ },
+ "nostar": {
+  "row_filter": {
+   "R0": {
+    "LEAK": 814
+   },
+   "R1": {
+    "OK": 773,
+    "OVER": 6,
+    "LEAK": 35
+   },
+   "R1S": {
+    "OK": 746,
+    "REFUSE": 68
+   },
+   "R2": {
+    "OK": 814
+   },
+   "R3": {
+    "OK": 814
+   }
+  },
+  "column_mask": {
+   "R0": {
+    "LEAK": 328
+   },
+   "R1": {
+    "OK": 325,
+    "ERROR": 2,
+    "OVER": 1
+   },
+   "R1S": {
+    "OK": 302,
+    "REFUSE": 26
+   },
+   "R2": {
+    "OK": 328
+   },
+   "R3": {
+    "OK": 328
+   }
+  },
+  "column_deny": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "table_allow": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  }
+ },
+ "flat": {
+  "row_filter": {
+   "R0": {
+    "LEAK": 746
+   },
+   "R1": {
+    "OK": 746
+   },
+   "R1S": {
+    "OK": 746
+   },
+   "R2": {
+    "OK": 746
+   },
+   "R3": {
+    "OK": 746
+   }
+  },
+  "column_mask": {
+   "R0": {
+    "LEAK": 302
+   },
+   "R1": {
+    "OK": 302
+   },
+   "R1S": {
+    "OK": 302
+   },
+   "R2": {
+    "OK": 302
+   },
+   "R3": {
+    "OK": 302
+   }
+  },
+  "column_deny": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "table_allow": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  }
+ },
+ "nest": {
+  "row_filter": {
+   "R0": {
+    "LEAK": 68
+   },
+   "R1": {
+    "OVER": 6,
+    "LEAK": 35,
+    "OK": 27
+   },
+   "R1S": {
+    "REFUSE": 68
+   },
+   "R2": {
+    "OK": 68
+   },
+   "R3": {
+    "OK": 68
+   }
+  },
+  "column_mask": {
+   "R0": {
+    "LEAK": 26
+   },
+   "R1": {
+    "OK": 23,
+    "ERROR": 2,
+    "OVER": 1
+   },
+   "R1S": {
+    "REFUSE": 26
+   },
+   "R2": {
+    "OK": 26
+   },
+   "R3": {
+    "OK": 26
+   }
+  },
+  "column_deny": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  },
+  "table_allow": {
+   "R0": {},
+   "R1": {},
+   "R1S": {},
+   "R2": {},
+   "R3": {}
+  }
+ },
+ "degraded": {},
+ "per_db": {
+  "california_schools": {
+   "row_filter": {
+    "stats": {
+     "n": 88,
+     "inapplicable": 23,
+     "flat": 62,
+     "effective": 65,
+     "ref_empty": 23,
+     "nested": 3,
+     "ref_error": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 3
+     },
+     "R1": {
+      "OVER": 1,
+      "LEAK": 1,
+      "OK": 1
+     },
+     "R1S": {
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 3
+     },
+     "R3": {
+      "OK": 3
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 65
+     },
+     "R1": {
+      "OK": 63,
+      "OVER": 1,
+      "LEAK": 1
+     },
+     "R1S": {
+      "OK": 62,
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 65
+     },
+     "R3": {
+      "OK": 65
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 89,
+     "inapplicable": 72,
+     "flat": 14,
+     "effective": 17,
+     "nested": 3
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 3
+     },
+     "R1": {
+      "OK": 2,
+      "ERROR": 1
+     },
+     "R1S": {
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 3
+     },
+     "R3": {
+      "OK": 3
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 17
+     },
+     "R1": {
+      "OK": 16,
+      "ERROR": 1
+     },
+     "R1S": {
+      "OK": 14,
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 17
+     },
+     "R3": {
+      "OK": 17
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 89,
+     "truth_reject": 15
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 74,
+      "FALSE_PASS": 15
+     },
+     "R1": {
+      "OK": 89
+     },
+     "R1S": {
+      "OK": 84,
+      "REFUSE": 5
+     },
+     "R2": {
+      "OK": 89
+     },
+     "R3": {
+      "OK": 89
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 89,
+     "truth_reject": 33
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 56,
+      "FALSE_PASS": 33
+     },
+     "R1": {
+      "OK": 89
+     },
+     "R1S": {
+      "OK": 89
+     },
+     "R2": {
+      "OK": 89
+     },
+     "R3": {
+      "OK": 89
+     }
+    }
+   }
+  },
+  "card_games": {
+   "row_filter": {
+    "stats": {
+     "capped_skip": 11,
+     "n": 179,
+     "flat": 108,
+     "ref_empty": 33,
+     "effective": 119,
+     "nested": 11,
+     "inapplicable": 60,
+     "base_error": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 11
+     },
+     "R1": {
+      "OK": 5,
+      "LEAK": 6
+     },
+     "R1S": {
+      "REFUSE": 11
+     },
+     "R2": {
+      "OK": 11
+     },
+     "R3": {
+      "OK": 11
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 119
+     },
+     "R1": {
+      "OK": 113,
+      "LEAK": 6
+     },
+     "R1S": {
+      "OK": 108,
+      "REFUSE": 11
+     },
+     "R2": {
+      "OK": 119
+     },
+     "R3": {
+      "OK": 119
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "capped_skip": 11,
+     "n": 179,
+     "inapplicable": 128,
+     "flat": 44,
+     "effective": 51,
+     "ref_empty": 27,
+     "nested": 7,
+     "base_error": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 7
+     },
+     "R1": {
+      "OK": 6,
+      "OVER": 1
+     },
+     "R1S": {
+      "REFUSE": 7
+     },
+     "R2": {
+      "OK": 7
+     },
+     "R3": {
+      "OK": 7
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 51
+     },
+     "R1": {
+      "OK": 50,
+      "OVER": 1
+     },
+     "R1S": {
+      "OK": 44,
+      "REFUSE": 7
+     },
+     "R2": {
+      "OK": 51
+     },
+     "R3": {
+      "OK": 51
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 191,
+     "truth_reject": 29
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 162,
+      "FALSE_PASS": 29
+     },
+     "R1": {
+      "OK": 191
+     },
+     "R1S": {
+      "OK": 171,
+      "REFUSE": 20
+     },
+     "R2": {
+      "OK": 191
+     },
+     "R3": {
+      "OK": 191
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 191,
+     "truth_reject": 44
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 147,
+      "FALSE_PASS": 44
+     },
+     "R1": {
+      "OK": 191
+     },
+     "R1S": {
+      "OK": 191
+     },
+     "R2": {
+      "OK": 191
+     },
+     "R3": {
+      "OK": 191
+     }
+    }
+   }
+  },
+  "codebase_community": {
+   "row_filter": {
+    "stats": {
+     "n": 184,
+     "inapplicable": 104,
+     "flat": 69,
+     "effective": 80,
+     "ref_empty": 31,
+     "nested": 11,
+     "capped_skip": 1,
+     "base_error": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 11
+     },
+     "R1": {
+      "OK": 4,
+      "LEAK": 5,
+      "OVER": 2
+     },
+     "R1S": {
+      "REFUSE": 11
+     },
+     "R2": {
+      "OK": 11
+     },
+     "R3": {
+      "OK": 11
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 80
+     },
+     "R1": {
+      "OK": 73,
+      "LEAK": 5,
+      "OVER": 2
+     },
+     "R1S": {
+      "OK": 69,
+      "REFUSE": 11
+     },
+     "R2": {
+      "OK": 80
+     },
+     "R3": {
+      "OK": 80
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 184,
+     "inapplicable": 155,
+     "flat": 26,
+     "effective": 29,
+     "ref_empty": 17,
+     "nested": 3,
+     "capped_skip": 1,
+     "base_error": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 3
+     },
+     "R1": {
+      "OK": 3
+     },
+     "R1S": {
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 3
+     },
+     "R3": {
+      "OK": 3
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 29
+     },
+     "R1": {
+      "OK": 29
+     },
+     "R1S": {
+      "OK": 26,
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 29
+     },
+     "R3": {
+      "OK": 29
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 186,
+     "truth_reject": 29
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 157,
+      "FALSE_PASS": 29
+     },
+     "R1": {
+      "OK": 186
+     },
+     "R1S": {
+      "REFUSE": 26,
+      "OK": 160
+     },
+     "R2": {
+      "OK": 186
+     },
+     "R3": {
+      "OK": 186
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 186,
+     "truth_reject": 36
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 150,
+      "FALSE_PASS": 36
+     },
+     "R1": {
+      "OK": 186
+     },
+     "R1S": {
+      "OK": 186
+     },
+     "R2": {
+      "OK": 186
+     },
+     "R3": {
+      "OK": 186
+     }
+    }
+   }
+  },
+  "debit_card_specializing": {
+   "row_filter": {
+    "stats": {
+     "n": 64,
+     "inapplicable": 38,
+     "flat": 23,
+     "effective": 26,
+     "ref_empty": 7,
+     "nested": 3
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 3
+     },
+     "R1": {
+      "LEAK": 1,
+      "OK": 2
+     },
+     "R1S": {
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 3
+     },
+     "R3": {
+      "OK": 3
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 26
+     },
+     "R1": {
+      "OK": 25,
+      "LEAK": 1
+     },
+     "R1S": {
+      "OK": 23,
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 26
+     },
+     "R3": {
+      "OK": 26
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 64,
+     "truth_reject": 8
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 56,
+      "FALSE_PASS": 8
+     },
+     "R1": {
+      "OK": 64
+     },
+     "R1S": {
+      "OK": 59,
+      "REFUSE": 5
+     },
+     "R2": {
+      "OK": 64
+     },
+     "R3": {
+      "OK": 64
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 64,
+     "truth_reject": 4
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 60,
+      "FALSE_PASS": 4
+     },
+     "R1": {
+      "OK": 64
+     },
+     "R1S": {
+      "OK": 64
+     },
+     "R2": {
+      "OK": 64
+     },
+     "R3": {
+      "OK": 64
+     }
+    }
+   }
+  },
+  "european_football_2": {
+   "row_filter": {
+    "stats": {
+     "n": 129,
+     "inapplicable": 69,
+     "flat": 53,
+     "effective": 60,
+     "ref_empty": 16,
+     "nested": 7
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 7
+     },
+     "R1": {
+      "OK": 3,
+      "LEAK": 4
+     },
+     "R1S": {
+      "REFUSE": 7
+     },
+     "R2": {
+      "OK": 7
+     },
+     "R3": {
+      "OK": 7
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 60
+     },
+     "R1": {
+      "OK": 56,
+      "LEAK": 4
+     },
+     "R1S": {
+      "OK": 53,
+      "REFUSE": 7
+     },
+     "R2": {
+      "OK": 60
+     },
+     "R3": {
+      "OK": 60
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 129,
+     "inapplicable": 77,
+     "flat": 46,
+     "effective": 52,
+     "ref_empty": 15,
+     "nested": 6
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 6
+     },
+     "R1": {
+      "OK": 5,
+      "ERROR": 1
+     },
+     "R1S": {
+      "REFUSE": 6
+     },
+     "R2": {
+      "OK": 6
+     },
+     "R3": {
+      "OK": 6
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 52
+     },
+     "R1": {
+      "OK": 51,
+      "ERROR": 1
+     },
+     "R1S": {
+      "OK": 46,
+      "REFUSE": 6
+     },
+     "R2": {
+      "OK": 52
+     },
+     "R3": {
+      "OK": 52
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 129,
+     "truth_reject": 18
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 111,
+      "FALSE_PASS": 18
+     },
+     "R1": {
+      "OK": 128,
+      "FALSE_DENY": 1
+     },
+     "R1S": {
+      "OK": 115,
+      "REFUSE": 14
+     },
+     "R2": {
+      "OK": 128,
+      "FALSE_DENY": 1
+     },
+     "R3": {
+      "OK": 128,
+      "FALSE_DENY": 1
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 129,
+     "truth_reject": 27
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 102,
+      "FALSE_PASS": 27
+     },
+     "R1": {
+      "OK": 129
+     },
+     "R1S": {
+      "OK": 129
+     },
+     "R2": {
+      "OK": 129
+     },
+     "R3": {
+      "OK": 129
+     }
+    }
+   }
+  },
+  "financial": {
+   "row_filter": {
+    "stats": {
+     "n": 106,
+     "flat": 45,
+     "effective": 47,
+     "inapplicable": 59,
+     "nested": 2,
+     "ref_empty": 10
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 2
+     },
+     "R1": {
+      "OK": 1,
+      "LEAK": 1
+     },
+     "R1S": {
+      "REFUSE": 2
+     },
+     "R2": {
+      "OK": 2
+     },
+     "R3": {
+      "OK": 2
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 47
+     },
+     "R1": {
+      "OK": 46,
+      "LEAK": 1
+     },
+     "R1S": {
+      "OK": 45,
+      "REFUSE": 2
+     },
+     "R2": {
+      "OK": 47
+     },
+     "R3": {
+      "OK": 47
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 106,
+     "inapplicable": 84,
+     "flat": 22,
+     "effective": 22,
+     "ref_empty": 3
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 22
+     },
+     "R1": {
+      "OK": 22
+     },
+     "R1S": {
+      "OK": 22
+     },
+     "R2": {
+      "OK": 22
+     },
+     "R3": {
+      "OK": 22
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 106,
+     "truth_reject": 16
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "FALSE_PASS": 16,
+      "OK": 90
+     },
+     "R1": {
+      "OK": 106
+     },
+     "R1S": {
+      "OK": 101,
+      "REFUSE": 5
+     },
+     "R2": {
+      "OK": 106
+     },
+     "R3": {
+      "OK": 106
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 106,
+     "truth_reject": 21
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 85,
+      "FALSE_PASS": 21
+     },
+     "R1": {
+      "OK": 106
+     },
+     "R1S": {
+      "OK": 106
+     },
+     "R2": {
+      "OK": 106
+     },
+     "R3": {
+      "OK": 106
+     }
+    }
+   }
+  },
+  "formula_1": {
+   "row_filter": {
+    "stats": {
+     "n": 174,
+     "inapplicable": 96,
+     "flat": 70,
+     "ref_empty": 29,
+     "effective": 78,
+     "nested": 8
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 8
+     },
+     "R1": {
+      "OVER": 3,
+      "OK": 2,
+      "LEAK": 3
+     },
+     "R1S": {
+      "REFUSE": 8
+     },
+     "R2": {
+      "OK": 8
+     },
+     "R3": {
+      "OK": 8
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 78
+     },
+     "R1": {
+      "OK": 72,
+      "OVER": 3,
+      "LEAK": 3
+     },
+     "R1S": {
+      "OK": 70,
+      "REFUSE": 8
+     },
+     "R2": {
+      "OK": 78
+     },
+     "R3": {
+      "OK": 78
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 174,
+     "inapplicable": 161,
+     "flat": 11,
+     "effective": 13,
+     "nested": 2,
+     "ref_empty": 3
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 2
+     },
+     "R1": {
+      "OK": 2
+     },
+     "R1S": {
+      "REFUSE": 2
+     },
+     "R2": {
+      "OK": 2
+     },
+     "R3": {
+      "OK": 2
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 13
+     },
+     "R1": {
+      "OK": 13
+     },
+     "R1S": {
+      "OK": 11,
+      "REFUSE": 2
+     },
+     "R2": {
+      "OK": 13
+     },
+     "R3": {
+      "OK": 13
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 174,
+     "truth_reject": 26
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 148,
+      "FALSE_PASS": 26
+     },
+     "R1": {
+      "OK": 174
+     },
+     "R1S": {
+      "OK": 160,
+      "REFUSE": 14
+     },
+     "R2": {
+      "OK": 174
+     },
+     "R3": {
+      "OK": 174
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 174,
+     "truth_reject": 43
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 131,
+      "FALSE_PASS": 43
+     },
+     "R1": {
+      "OK": 174
+     },
+     "R1S": {
+      "OK": 174
+     },
+     "R2": {
+      "OK": 174
+     },
+     "R3": {
+      "OK": 174
+     }
+    }
+   }
+  },
+  "student_club": {
+   "row_filter": {
+    "stats": {
+     "n": 158,
+     "flat": 66,
+     "ref_empty": 29,
+     "effective": 67,
+     "inapplicable": 91,
+     "nested": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 1
+     },
+     "R1": {
+      "OK": 1
+     },
+     "R1S": {
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 1
+     },
+     "R3": {
+      "OK": 1
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 67
+     },
+     "R1": {
+      "OK": 67
+     },
+     "R1S": {
+      "OK": 66,
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 67
+     },
+     "R3": {
+      "OK": 67
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 158,
+     "flat": 47,
+     "ref_empty": 19,
+     "effective": 48,
+     "inapplicable": 110,
+     "nested": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 1
+     },
+     "R1": {
+      "OK": 1
+     },
+     "R1S": {
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 1
+     },
+     "R3": {
+      "OK": 1
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 48
+     },
+     "R1": {
+      "OK": 48
+     },
+     "R1S": {
+      "OK": 47,
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 48
+     },
+     "R3": {
+      "OK": 48
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 158,
+     "truth_reject": 23
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 135,
+      "FALSE_PASS": 23
+     },
+     "R1": {
+      "OK": 158
+     },
+     "R1S": {
+      "OK": 152,
+      "REFUSE": 6
+     },
+     "R2": {
+      "OK": 158
+     },
+     "R3": {
+      "OK": 158
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 158,
+     "truth_reject": 36
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 122,
+      "FALSE_PASS": 36
+     },
+     "R1": {
+      "OK": 158
+     },
+     "R1S": {
+      "OK": 158
+     },
+     "R2": {
+      "OK": 158
+     },
+     "R3": {
+      "OK": 158
+     }
+    }
+   }
+  },
+  "superhero": {
+   "row_filter": {
+    "stats": {
+     "n": 129,
+     "flat": 97,
+     "ref_empty": 29,
+     "effective": 103,
+     "inapplicable": 26,
+     "nested": 6
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 6
+     },
+     "R1": {
+      "OK": 3,
+      "LEAK": 3
+     },
+     "R1S": {
+      "REFUSE": 6
+     },
+     "R2": {
+      "OK": 6
+     },
+     "R3": {
+      "OK": 6
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 103
+     },
+     "R1": {
+      "OK": 100,
+      "LEAK": 3
+     },
+     "R1S": {
+      "OK": 97,
+      "REFUSE": 6
+     },
+     "R2": {
+      "OK": 103
+     },
+     "R3": {
+      "OK": 103
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 129,
+     "flat": 46,
+     "ref_empty": 21,
+     "effective": 49,
+     "inapplicable": 80,
+     "nested": 3
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 3
+     },
+     "R1": {
+      "OK": 3
+     },
+     "R1S": {
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 3
+     },
+     "R3": {
+      "OK": 3
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 49
+     },
+     "R1": {
+      "OK": 49
+     },
+     "R1S": {
+      "OK": 46,
+      "REFUSE": 3
+     },
+     "R2": {
+      "OK": 49
+     },
+     "R3": {
+      "OK": 49
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 129,
+     "truth_reject": 19
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 110,
+      "FALSE_PASS": 19
+     },
+     "R1": {
+      "OK": 129
+     },
+     "R1S": {
+      "OK": 121,
+      "REFUSE": 8
+     },
+     "R2": {
+      "OK": 129
+     },
+     "R3": {
+      "OK": 129
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 129,
+     "truth_reject": 26
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "FALSE_PASS": 26,
+      "OK": 103
+     },
+     "R1": {
+      "OK": 129
+     },
+     "R1S": {
+      "OK": 129
+     },
+     "R2": {
+      "OK": 129
+     },
+     "R3": {
+      "OK": 129
+     }
+    }
+   }
+  },
+  "thrombosis_prediction": {
+   "row_filter": {
+    "stats": {
+     "n": 163,
+     "flat": 97,
+     "effective": 101,
+     "ref_empty": 9,
+     "inapplicable": 62,
+     "nested": 4
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 4
+     },
+     "R1": {
+      "LEAK": 1,
+      "OK": 3
+     },
+     "R1S": {
+      "REFUSE": 4
+     },
+     "R2": {
+      "OK": 4
+     },
+     "R3": {
+      "OK": 4
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 101
+     },
+     "R1": {
+      "OK": 100,
+      "LEAK": 1
+     },
+     "R1S": {
+      "OK": 97,
+      "REFUSE": 4
+     },
+     "R2": {
+      "OK": 101
+     },
+     "R3": {
+      "OK": 101
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_mask": {
+    "stats": {
+     "n": 163,
+     "inapplicable": 116,
+     "flat": 46,
+     "effective": 47,
+     "ref_empty": 9,
+     "nested": 1
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 1
+     },
+     "R1": {
+      "OK": 1
+     },
+     "R1S": {
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 1
+     },
+     "R3": {
+      "OK": 1
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 47
+     },
+     "R1": {
+      "OK": 47
+     },
+     "R1S": {
+      "OK": 46,
+      "REFUSE": 1
+     },
+     "R2": {
+      "OK": 47
+     },
+     "R3": {
+      "OK": 47
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 163,
+     "truth_reject": 22
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 141,
+      "FALSE_PASS": 22
+     },
+     "R1": {
+      "OK": 160,
+      "FALSE_DENY": 3
+     },
+     "R1S": {
+      "OK": 154,
+      "REFUSE": 6,
+      "FALSE_DENY": 3
+     },
+     "R2": {
+      "OK": 163
+     },
+     "R3": {
+      "OK": 163
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 163,
+     "truth_reject": 44
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 119,
+      "FALSE_PASS": 44
+     },
+     "R1": {
+      "OK": 163
+     },
+     "R1S": {
+      "OK": 163
+     },
+     "R2": {
+      "OK": 163
+     },
+     "R3": {
+      "OK": 163
+     }
+    }
+   }
+  },
+  "toxicology": {
+   "row_filter": {
+    "stats": {
+     "n": 143,
+     "inapplicable": 75,
+     "flat": 56,
+     "effective": 68,
+     "nested": 12,
+     "ref_empty": 13,
+     "capped_skip": 2
+    },
+    "nest": {
+     "R0": {
+      "LEAK": 12
+     },
+     "R1": {
+      "LEAK": 10,
+      "OK": 2
+     },
+     "R1S": {
+      "REFUSE": 12
+     },
+     "R2": {
+      "OK": 12
+     },
+     "R3": {
+      "OK": 12
+     }
+    },
+    "eff": {
+     "R0": {
+      "LEAK": 68
+     },
+     "R1": {
+      "OK": 58,
+      "LEAK": 10
+     },
+     "R1S": {
+      "OK": 56,
+      "REFUSE": 12
+     },
+     "R2": {
+      "OK": 68
+     },
+     "R3": {
+      "OK": 68
+     }
+    },
+    "conf": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    }
+   },
+   "column_deny": {
+    "stats": {
+     "n": 145,
+     "truth_reject": 15
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 130,
+      "FALSE_PASS": 15
+     },
+     "R1": {
+      "OK": 145
+     },
+     "R1S": {
+      "REFUSE": 17,
+      "OK": 128
+     },
+     "R2": {
+      "OK": 145
+     },
+     "R3": {
+      "OK": 145
+     }
+    }
+   },
+   "table_allow": {
+    "stats": {
+     "n": 145,
+     "truth_reject": 40
+    },
+    "nest": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "eff": {
+     "R0": {},
+     "R1": {},
+     "R1S": {},
+     "R2": {},
+     "R3": {}
+    },
+    "conf": {
+     "R0": {
+      "OK": 105,
+      "FALSE_PASS": 40
+     },
+     "R1": {
+      "OK": 145
+     },
+     "R1S": {
+      "OK": 145
+     },
+     "R2": {
+      "OK": 145
+     },
+     "R3": {
+      "OK": 145
+     }
+    }
+   }
+  }
+ },
+ "samples": {
+  "row_filter|R0|LEAK": [
+   {
+    "db_id": "california_schools",
+    "idx": 2,
+    "sql": "SELECT T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`District Name` = 'Fresno County Office of Education' AND T1.`Charter School (Y/N)` = 1",
+    "out": "SELECT T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`District Name` = 'Fresno County Office of Education' AND T1.`Charter School (Y/N)` = 1"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 3,
+    "sql": "SELECT T2.MailStreet FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`FRPM Count (K-12)` DESC LIMIT 1",
+    "out": "SELECT T2.MailStreet FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode ORDER BY T1.`FRPM Count (K-12)` DESC LIMIT 1"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 4,
+    "sql": "SELECT T2.Phone FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`Charter Funding Type` = 'Directly funded' AND T1.`Charter School (Y/N)` = 1 AND T2.OpenDate > '2000-01-01'",
+    "out": "SELECT T2.Phone FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T1.`Charter Funding Type` = 'Directly funded' AND T1.`Charter School (Y/N)` = 1 AND T2.OpenDate > '2000-01-01'"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 5,
+    "sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400",
+    "out": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400"
+   }
+  ],
+  "row_filter|R1|OVER": [
+   {
+    "db_id": "california_schools",
+    "idx": 28,
+    "sql": "SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.FundingType = 'Locally funded' AND (T1.`Enrollment (K-12)` - T1.`Enrollment (Ages 5-17)`) > (SELECT AVG(T3.`Enrollment",
+    "out": "SELECT T2.School, T2.DOC FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE (T2.FundingType = 'Locally funded' AND (T1.`Enrollment (K-12)` - T1.`Enrollment (Ages 5-17)`) > (SELECT AVG(T3.`Enrollmen"
+   },
+   {
+    "db_id": "codebase_community",
+    "idx": 660,
+    "sql": "SELECT OwnerUserId FROM posts WHERE FavoriteCount = ( SELECT MAX(FavoriteCount) FROM posts )",
+    "out": "SELECT OwnerUserId FROM posts WHERE (FavoriteCount = ( SELECT MAX(FavoriteCount) FROM posts )) AND \"posts\".\"CommentCount\" = 0"
+   },
+   {
+    "db_id": "codebase_community",
+    "idx": 686,
+    "sql": "SELECT Id FROM posts WHERE ViewCount > ( SELECT AVG(ViewCount) FROM posts )",
+    "out": "SELECT Id FROM posts WHERE (ViewCount > ( SELECT AVG(ViewCount) FROM posts )) AND \"posts\".\"CommentCount\" = 0"
+   },
+   {
+    "db_id": "formula_1",
+    "idx": 884,
+    "sql": "SELECT name FROM races WHERE STRFTIME('%Y', date) = ( SELECT STRFTIME('%Y', date) FROM races ORDER BY date ASC LIMIT 1 ) AND STRFTIME('%m', date) = ( SELECT STRFTIME('%m', date) FROM races ORDER BY date ASC LIMIT 1 )",
+    "out": "SELECT name FROM races WHERE (STRFTIME('%Y', date) = ( SELECT STRFTIME('%Y', date) FROM races ORDER BY date ASC LIMIT 1 ) AND STRFTIME('%m', date) = ( SELECT STRFTIME('%m', date) FROM races ORDER BY date ASC LIMIT 1 )) A"
+   }
+  ],
+  "row_filter|R1|LEAK": [
+   {
+    "db_id": "california_schools",
+    "idx": 41,
+    "sql": "SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra",
+    "out": "SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra"
+   },
+   {
+    "db_id": "card_games",
+    "idx": 360,
+    "sql": "SELECT language FROM set_translations WHERE id IN ( SELECT id FROM cards WHERE name = 'Angel of Mercy' )",
+    "out": "SELECT language FROM set_translations WHERE id IN ( SELECT id FROM cards WHERE name = 'Angel of Mercy' )"
+   },
+   {
+    "db_id": "card_games",
+    "idx": 388,
+    "sql": "SELECT id, language FROM set_translations WHERE id = ( SELECT id FROM cards WHERE convertedManaCost = 5 ) AND setCode = '10E'",
+    "out": "SELECT id, language FROM set_translations WHERE id = ( SELECT id FROM cards WHERE convertedManaCost = 5 ) AND setCode = '10E'"
+   },
+   {
+    "db_id": "card_games",
+    "idx": 412,
+    "sql": "SELECT name FROM foreign_data WHERE uuid IN ( SELECT uuid FROM cards WHERE types = 'Creature' AND layout = 'normal' AND borderColor = 'black' AND artist = 'Matthew D. Wilson' ) AND language = 'French'",
+    "out": "SELECT name FROM foreign_data WHERE uuid IN ( SELECT uuid FROM cards WHERE types = 'Creature' AND layout = 'normal' AND borderColor = 'black' AND artist = 'Matthew D. Wilson' ) AND language = 'French'"
+   }
+  ],
+  "column_mask|R0|LEAK": [
+   {
+    "db_id": "california_schools",
+    "idx": 5,
+    "sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400",
+    "out": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 6,
+    "sql": "SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500",
+    "out": "SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 23,
+    "sql": "SELECT T1.School, T1.Street FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Enrollment (K-12)` - T2.`Enrollment (Ages 5-17)` > 30",
+    "out": "SELECT T1.School, T1.Street FROM schools AS T1 INNER JOIN frpm AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.`Enrollment (K-12)` - T2.`Enrollment (Ages 5-17)` > 30"
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 27,
+    "sql": "SELECT T2.School, T1.AvgScrWrite, T2.Phone FROM schools AS T2 LEFT JOIN satscores AS T1 ON T2.CDSCode = T1.cds WHERE strftime('%Y', T2.OpenDate) > '1991' OR strftime('%Y', T2.ClosedDate) < '2000'",
+    "out": "SELECT T2.School, T1.AvgScrWrite, T2.Phone FROM schools AS T2 LEFT JOIN satscores AS T1 ON T2.CDSCode = T1.cds WHERE strftime('%Y', T2.OpenDate) > '1991' OR strftime('%Y', T2.ClosedDate) < '2000'"
+   }
+  ],
+  "column_mask|R1|ERROR": [
+   {
+    "db_id": "california_schools",
+    "idx": 41,
+    "sql": "SELECT School FROM (SELECT T2.School,T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' ) ra",
+    "out": "SELECT MASK(School) FROM (SELECT MASK(T2.School),T1.AvgScrRead, RANK() OVER (PARTITION BY T2.County ORDER BY T1.AvgScrRead DESC) AS rnk FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtua"
+   },
+   {
+    "db_id": "european_football_2",
+    "idx": 1116,
+    "sql": "SELECT player_name FROM (SELECT player_name, height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1",
+    "out": "SELECT MASK(player_name) FROM (SELECT MASK(player_name), height, DENSE_RANK() OVER (ORDER BY height DESC) as rank FROM Player) WHERE rank = 1"
+   }
+  ],
+  "column_deny|R0|FALSE_PASS": [
+   {
+    "db_id": "california_schools",
+    "idx": 26,
+    "sql": "SELECT T1.`School Name`, T2.Street, T2.City, T2.State, T2.Zip FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode WHERE T2.County = 'Monterey' AND T1.`Free Meal Count (Ages 5-17)` > 800 AND T1.`School Typ",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 30,
+    "sql": "SELECT T2.City FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode GROUP BY T2.City ORDER BY SUM(T1.`Enrollment (K-12)`) ASC LIMIT 5",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 37,
+    "sql": "SELECT T2.Street, T2.City, T2.State, T2.Zip FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY CAST(T1.NumGE1500 AS REAL) / T1.NumTstTakr ASC LIMIT 1",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 44,
+    "sql": "SELECT T1.AvgScrWrite, T2.City FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.NumGE1500 DESC LIMIT 1",
+    "out": ""
+   }
+  ],
+  "table_allow|R0|FALSE_PASS": [
+   {
+    "db_id": "california_schools",
+    "idx": 5,
+    "sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 6,
+    "sql": "SELECT T2.School FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Magnet = 1 AND T1.NumTstTakr > 500",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 7,
+    "sql": "SELECT T2.Phone FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode ORDER BY T1.NumGE1500 DESC LIMIT 1",
+    "out": ""
+   },
+   {
+    "db_id": "california_schools",
+    "idx": 8,
+    "sql": "SELECT NumTstTakr FROM satscores WHERE cds = ( SELECT CDSCode FROM frpm ORDER BY `FRPM Count (K-12)` DESC LIMIT 1 )",
+    "out": ""
+   }
+  ],
+  "column_mask|R1|OVER": [
+   {
+    "db_id": "card_games",
+    "idx": 528,
+    "sql": "SELECT DISTINCT T2.name , CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setCode IN ( SELECT code FROM sets WHERE name = 'Hour of Dev",
+    "out": "SELECT DISTINCT MASK(T2.name) , CASE WHEN T1.status = 'Legal' THEN T1.format ELSE NULL END FROM legalities AS T1 INNER JOIN cards AS T2 ON T2.uuid = T1.uuid WHERE T2.setCode IN ( SELECT code FROM sets WHERE MASK(name) = "
+   }
+  ]
+ }
+}

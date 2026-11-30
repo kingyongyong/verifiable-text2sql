@@ -1,0 +1,371 @@
+{
+ "meta": {
+  "data": "dev.json",
+  "tables": "dev_tables.json",
+  "rule_version": "gb-1"
+ },
+ "policies": {
+  "california_schools": {
+   "n_queries": 89,
+   "row_filter": {
+    "table": "schools",
+    "column": "EILCode",
+    "value": "ELEM",
+    "value_is_text": true,
+    "row_coverage": 0.4126,
+    "table_ref_rate": 0.8652
+   },
+   "column_mask": {
+    "table": "schools",
+    "column": "School",
+    "distinct_ratio": 0.7845,
+    "ref_rate": 0.2809
+   },
+   "column_deny": {
+    "table": "schools",
+    "column": "City",
+    "ref_rate": 0.1685
+   },
+   "table_allow": {
+    "denied_table": "satscores",
+    "allow": [
+     "frpm",
+     "schools"
+    ],
+    "ref_rate": 0.3708
+   }
+  },
+  "card_games": {
+   "n_queries": 191,
+   "row_filter": {
+    "table": "cards",
+    "column": "rarity",
+    "value": "common",
+    "value_is_text": true,
+    "row_coverage": 0.3651,
+    "table_ref_rate": 0.7487
+   },
+   "column_mask": {
+    "table": "cards",
+    "column": "name",
+    "distinct_ratio": 0.3826,
+    "ref_rate": 0.2827
+   },
+   "column_deny": {
+    "table": "set_translations",
+    "column": "language",
+    "ref_rate": 0.1518
+   },
+   "table_allow": {
+    "denied_table": "set_translations",
+    "allow": [
+     "cards",
+     "foreign_data",
+     "legalities",
+     "sets",
+     "rulings"
+    ],
+    "ref_rate": 0.2304
+   }
+  },
+  "codebase_community": {
+   "n_queries": 186,
+   "row_filter": {
+    "table": "posts",
+    "column": "CommentCount",
+    "value": 0,
+    "value_is_text": false,
+    "row_coverage": 0.4192,
+    "table_ref_rate": 0.4892
+   },
+   "column_mask": {
+    "table": "posts",
+    "column": "Title",
+    "distinct_ratio": 0.4662,
+    "ref_rate": 0.1559
+   },
+   "column_deny": {
+    "table": "badges",
+    "column": "Name",
+    "ref_rate": 0.1505
+   },
+   "table_allow": {
+    "denied_table": "comments",
+    "allow": [
+     "badges",
+     "postHistory",
+     "postLinks",
+     "posts",
+     "tags",
+     "users",
+     "votes"
+    ],
+    "ref_rate": 0.1935
+   }
+  },
+  "debit_card_specializing": {
+   "n_queries": 64,
+   "row_filter": {
+    "table": "customers",
+    "column": "Segment",
+    "value": "LAM",
+    "value_is_text": true,
+    "row_coverage": 0.1127,
+    "table_ref_rate": 0.5156
+   },
+   "column_mask": null,
+   "column_deny": {
+    "table": "transactions_1k",
+    "column": "Time",
+    "ref_rate": 0.125
+   },
+   "table_allow": {
+    "denied_table": "products",
+    "allow": [
+     "customers",
+     "gasstations",
+     "transactions_1k",
+     "yearmonth"
+    ],
+    "ref_rate": 0.0625
+   }
+  },
+  "european_football_2": {
+   "n_queries": 129,
+   "row_filter": {
+    "table": "Player",
+    "column": "height",
+    "value": 182.88,
+    "value_is_text": false,
+    "row_coverage": 0.1767,
+    "table_ref_rate": 0.5504
+   },
+   "column_mask": {
+    "table": "Player",
+    "column": "player_name",
+    "distinct_ratio": 0.9808,
+    "ref_rate": 0.4031
+   },
+   "column_deny": {
+    "table": "League",
+    "column": "name",
+    "ref_rate": 0.1473
+   },
+   "table_allow": {
+    "denied_table": "Match",
+    "allow": [
+     "Player_Attributes",
+     "Player",
+     "League",
+     "Country",
+     "Team",
+     "Team_Attributes"
+    ],
+    "ref_rate": 0.2093
+   }
+  },
+  "financial": {
+   "n_queries": 106,
+   "row_filter": {
+    "table": "district",
+    "column": "A8",
+    "value": 2,
+    "value_is_text": false,
+    "row_coverage": 0.2987,
+    "table_ref_rate": 0.5189
+   },
+   "column_mask": {
+    "table": "district",
+    "column": "A2",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.2075
+   },
+   "column_deny": {
+    "table": "account",
+    "column": "frequency",
+    "ref_rate": 0.1509
+   },
+   "table_allow": {
+    "denied_table": "trans",
+    "allow": [
+     "account",
+     "card",
+     "client",
+     "disp",
+     "district",
+     "loan",
+     "order"
+    ],
+    "ref_rate": 0.1981
+   }
+  },
+  "formula_1": {
+   "n_queries": 174,
+   "row_filter": {
+    "table": "races",
+    "column": "time",
+    "value": "12:00:00",
+    "value_is_text": true,
+    "row_coverage": 0.1096,
+    "table_ref_rate": 0.5517
+   },
+   "column_mask": {
+    "table": "races",
+    "column": "date",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.0805
+   },
+   "column_deny": {
+    "table": "drivers",
+    "column": "nationality",
+    "ref_rate": 0.1494
+   },
+   "table_allow": {
+    "denied_table": "circuits",
+    "allow": [
+     "constructors",
+     "drivers",
+     "seasons",
+     "races",
+     "constructorResults",
+     "constructorStandings",
+     "driverStandings",
+     "lapTimes",
+     "pitStops",
+     "qualifying",
+     "status",
+     "results"
+    ],
+    "ref_rate": 0.2471
+   }
+  },
+  "student_club": {
+   "n_queries": 158,
+   "row_filter": {
+    "table": "member",
+    "column": "t_shirt_size",
+    "value": "Large",
+    "value_is_text": true,
+    "row_coverage": 0.3939,
+    "table_ref_rate": 0.5506
+   },
+   "column_mask": {
+    "table": "member",
+    "column": "last_name",
+    "distinct_ratio": 1.0,
+    "ref_rate": 0.3038
+   },
+   "column_deny": {
+    "table": "attendance",
+    "column": "link_to_event",
+    "ref_rate": 0.1456
+   },
+   "table_allow": {
+    "denied_table": "expense",
+    "allow": [
+     "event",
+     "major",
+     "zip_code",
+     "attendance",
+     "budget",
+     "income",
+     "member"
+    ],
+    "ref_rate": 0.2278
+   }
+  },
+  "superhero": {
+   "n_queries": 129,
+   "row_filter": {
+    "table": "superhero",
+    "column": "hair_colour_id",
+    "value": 1,
+    "value_is_text": false,
+    "row_coverage": 0.328,
+    "table_ref_rate": 0.9147
+   },
+   "column_mask": {
+    "table": "superhero",
+    "column": "superhero_name",
+    "distinct_ratio": 0.9907,
+    "ref_rate": 0.3953
+   },
+   "column_deny": {
+    "table": "hero_attribute",
+    "column": "hero_id",
+    "ref_rate": 0.1473
+   },
+   "table_allow": {
+    "denied_table": "hero_power",
+    "allow": [
+     "alignment",
+     "attribute",
+     "colour",
+     "gender",
+     "publisher",
+     "race",
+     "superhero",
+     "hero_attribute",
+     "superpower"
+    ],
+    "ref_rate": 0.2016
+   }
+  },
+  "thrombosis_prediction": {
+   "n_queries": 163,
+   "row_filter": {
+    "table": "Patient",
+    "column": "Admission",
+    "value": "+",
+    "value_is_text": true,
+    "row_coverage": 0.3942,
+    "table_ref_rate": 0.8773
+   },
+   "column_mask": {
+    "table": "Patient",
+    "column": "Birthday",
+    "distinct_ratio": 0.9637,
+    "ref_rate": 0.3129
+   },
+   "column_deny": {
+    "table": "Laboratory",
+    "column": "Date",
+    "ref_rate": 0.135
+   },
+   "table_allow": {
+    "denied_table": "Examination",
+    "allow": [
+     "Patient",
+     "Laboratory"
+    ],
+    "ref_rate": 0.2699
+   }
+  },
+  "toxicology": {
+   "n_queries": 145,
+   "row_filter": {
+    "table": "atom",
+    "column": "element",
+    "value": "c",
+    "value_is_text": true,
+    "row_coverage": 0.3734,
+    "table_ref_rate": 0.6069
+   },
+   "column_mask": null,
+   "column_deny": {
+    "table": "connected",
+    "column": "atom_id2",
+    "ref_rate": 0.1034
+   },
+   "table_allow": {
+    "denied_table": "connected",
+    "allow": [
+     "atom",
+     "bond",
+     "molecule"
+    ],
+    "ref_rate": 0.2759
+   }
+  }
+ }
+}
