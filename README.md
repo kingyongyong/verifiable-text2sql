@@ -38,7 +38,7 @@
 | `grammars/bird_dev_l4/` | BIRD 开发集 11 个库的 L4 约束语法 |
 | `results/` | 论文所有表格与数据图的原始结果，说明见 `results/README.md` |
 | `legacy/compiler_v2.py` | 与 sqlglot 转译对照之前的编译器，仅用于复现表 8 的“修正前”一列 |
-| `weights/` | LoRA 权重的发布说明（权重文件本身单独发布） |
+| `weights/` | LoRA 权重的发布说明（权重文件发布在 [ModelScope](https://modelscope.cn/models/kieron/verifiable-text2sql-lora)） |
 
 脚本之间按模块名互相导入，请在仓库根目录下运行。
 

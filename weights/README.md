@@ -1,6 +1,18 @@
 # LoRA 权重
 
-论文主实验共训练 6 份 LoRA 权重：SQL 与 IR 两种生成目标，各 3 个随机种子。每份约 646 MB，单独发布在 Hugging Face，不放入本代码仓库。
+论文主实验共训练 6 份 LoRA 权重：SQL 与 IR 两种生成目标，各 3 个随机种子。每份约 646 MB，单独发布在 ModelScope，不放入本代码仓库：
+
+**https://modelscope.cn/models/kieron/verifiable-text2sql-lora**
+
+```bash
+pip install modelscope
+# 只下载其中一份，例如 IR 生成目标、种子 42
+modelscope download --model kieron/verifiable-text2sql-lora --include "lora_ir_s42/*" --local_dir ./weights
+# 全部下载（约 3.9 GB）
+modelscope download --model kieron/verifiable-text2sql-lora --local_dir ./weights
+```
+
+发布版各权重的 `adapter_config.json` 中 `base_model_name_or_path` 已设为 `Qwen/Qwen2.5-Coder-7B-Instruct`；`configs/` 中存档的是训练时的原始文件（服务器路径）。各文件的 SHA256 校验和见 ModelScope 仓库根目录的 `SHA256SUMS`。
 
 | 权重 | 生成目标 | 种子 | 使用该权重的组 |
 |---|---|---|---|
@@ -19,7 +31,7 @@
 
 ## 使用
 
-推理时把 `adapter_config.json` 中的 `base_model_name_or_path` 换成本地基座模型路径，或直接用 `run_inference.py --model <基座路径> --lora <权重目录>`：
+推理时用 `run_inference.py --model <基座路径> --lora <权重目录>`：
 
 ```bash
 python run_inference.py --model <Qwen2.5-Coder-7B-Instruct 路径> --lora lora_ir_s42 \
