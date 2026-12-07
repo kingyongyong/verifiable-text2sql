@@ -30,6 +30,11 @@ v2 相对 v1 的修复（全部是 v1 会静默改变语义、且执行等价测
   [FIX-5] window frame 由 SQL 文本透传改为结构化 dict（v1 的 frame 本质是 raw）。
   [FIX-6] 集合运算补上 offset；子查询数据源不再无条件注入 "sub" 别名。
   [NEW]   函数名白名单核对，未知函数写入 notes，用于闭集论证。
+
+v4 的修复:
+  [FIX-14] [L4] 裸列归属不再越过含 CTE 引用或派生表的作用域。v3 会把派生子查询里
+          的裸列错归到外层同名列(BIRD dev 1011、train 9183)，编译输出引用越出
+          作用域的别名；AST 往返判据剥列限定符，测不出来。
 """
 from typing import Any, Dict, List, Optional
 
@@ -81,13 +86,21 @@ class ConvertContext:
         # {表名小写: [列名小写]}，用于解析无表限定的列。可为 None(降级)
         self.schema = schema
         self.scopes: List[Dict[str, tuple]] = []     # 别名 → (真实表名, occ)
+        # [FIX-14] 与 scopes 平行：该层 FROM 里是否有列未知的数据源(CTE 引用、派生表)
+        self.opaque: List[bool] = []
 
     # ---- 作用域管理 ----
     def push_scope(self):
         self.scopes.append({})
+        self.opaque.append(False)
 
     def pop_scope(self):
         self.scopes.pop()
+        self.opaque.pop()
+
+    def mark_opaque(self):
+        if self.opaque:
+            self.opaque[-1] = True
 
     def bind(self, alias: str, table: str, occ: int):
         if self.scopes:
@@ -105,12 +118,19 @@ class ConvertContext:
     def resolve_bare_column(self, col: str):
         """无表限定的列 → (真实表名, occ)。
         gold SQL 能在 SQLite 上执行,说明这类列在 FROM 范围内无歧义,
-        因此查 schema 即可唯一确定归属。"""
+        因此查 schema 即可唯一确定归属。
+
+        [FIX-14] v3 在本层找不到候选时一律向外层找。若本层 FROM 里有 CTE 引用
+        或派生表，裸列多半来自它们(其列不在 schema 中)，向外找会把列错归到
+        外层的同名列上(BIRD dev 1011、train 9183：派生子查询里的 driverId /
+        customer_id 被归到外层别名 T2 / T1，输出 SQL 引用越出作用域的别名，
+        执行报错)。AST 往返判据剥掉列限定符，看不出这类错误。现在遇到这种
+        作用域即停止，不作归属。"""
         if not self.schema or not self.scopes:
             return None
         cand = []
         seen = set()
-        for sc in reversed(self.scopes):
+        for sc, opq in zip(reversed(self.scopes), reversed(self.opaque)):
             for tbl, occ in sc.values():
                 key = (tbl.lower(), occ)
                 if key in seen:
@@ -121,6 +141,8 @@ class ConvertContext:
                     cand.append((tbl, occ))
             if cand:
                 break            # 内层命中就不再往外找
+            if opq:
+                return None      # [FIX-14] 本层有列未知的数据源，不越层归属
         return cand[0] if len(cand) == 1 else None
 
     def raw_expr(self, node: exp.Expression, kind: str) -> Dict[str, Any]:
@@ -623,10 +645,15 @@ def _register_from_aliases(select: exp.Select, ctx: ConvertContext) -> None:
             occ = seen.get(name.lower(), 0)
             seen[name.lower()] = occ + 1
             ctx.bind(n.alias or name, name, occ)
+            if ctx.schema and name.lower() not in ctx.schema:
+                ctx.mark_opaque()        # [FIX-14] CTE 引用：列不在 schema 中
         elif isinstance(n, exp.Subquery):
             # 子查询别名指向派生表，无法映射到真实表 —— 原样绑定
             if n.alias:
                 ctx.bind(n.alias, n.alias, 0)
+            ctx.mark_opaque()            # [FIX-14] 派生表(有无别名都算)
+        else:
+            ctx.mark_opaque()
 
     visit(from_.this)
     for j in select.args.get("joins") or []:

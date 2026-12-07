@@ -11,6 +11,7 @@
 | `sql_to_ir.py` | SQL → IR 转换器（基于 sqlglot 解析后递归下降） |
 | `compiler.py` | IR → SQL 确定性编译器，4 种方言；`strict=True` 时拒绝任何原文透传节点 |
 | `ir_lint.py` | IR 规范形检查（V* 合法性规则、C1–C16 规范形规则） |
+| `name_check.py` | 名字解析回验：空库 SQLite 预编译 gold 与编译输出，检查列的表归属与标识符引号 |
 | `coverage_report.py` | 表达力验证：解析、转换、严格编译、AST 往返、执行等价（论文表 1） |
 | `audit_ir.py` | 闭集词表与原文透传审计，可导出约束解码用的 JSON Schema |
 | `ir_serialize.py` | IR 的紧凑序列化（训练目标使用 compact 档） |
@@ -68,6 +69,9 @@ data/spider/{dev.json, train_spider.json, train_others.json, tables.json, databa
 # 表 1：表达力验证（以 BIRD 开发集为例）
 python coverage_report.py --data data/bird/dev.json --db-root data/bird/dev_databases \
     --tables data/bird/dev_tables.json --workers 8 --out cov_bird_dev_l4.json
+
+# 表 1 注：名字解析回验（按 tables.json 建空库，对 gold 与编译输出做 SQLite 预编译）
+python name_check.py results/coverage/cov_*_l4.json \n    --tables data/bird/dev_tables.json --tables data/bird/train_tables.json \n    --tables data/spider/tables.json
 
 # 表 3、表 4、表 5：三种子汇总与配对检验
 OUT=results/reports python agg_seeds.py
@@ -152,7 +156,8 @@ Spider 实验使用种子 42 的权重。各组的区别只在推理阶段（是
 ## 已知问题与局限
 
 - 只有 SQLite 做了执行验证。其余 3 种方言只验证了编译、可解析性与构造级检查（`transpile_baseline.py`），尚未在真实数据库上比较执行结果。
-- `compiler.py` 为 v3：与 sqlglot 转译逐构造对照后，修正了非 SQLite 后端的若干方言错误（日期格式串、分页、类型名、精度、除零、`LIKE` 大小写等，见文件头）。全部 20655 条 gold IR 的 SQLite 输出与修正前逐字相同，因此模型实验与治理评测的结果不受影响。
+- `compiler.py` 为 v4。v3 与 sqlglot 转译逐构造对照后，修正了非 SQLite 后端的若干方言错误（日期格式串、分页、类型名、精度、除零、`LIKE` 大小写等，见文件头），不改变任何 SQLite 输出。v4 补全了 SQLite 保留字表并给数字开头的标识符加引号；同时 `sql_to_ir.py` 修正了 CTE/派生表作用域内裸列被归到外层同名列的问题。这两处由 `name_check.py` 发现，共改变 2 条 gold IR 与 4 条 SQLite 输出，均不在训练集中，模型实验结果不受影响（见论文第 4 节）。`results/coverage/` 为修正后的版本。
+- AST 往返判据（`coverage_report.py` 的 `_normalize_ast`）去掉列限定符与表别名，不检查列的表归属；表归属由执行等价与 `name_check.py` 检查。
 - Spider 的部分 gold SQL 用双引号包裹字符串值，依赖 SQLite 的容错行为。转换器把这类写法保留为带引号的列节点，这会影响 IR 训练语料，也使编译到其他方言的结果引用不存在的列（见论文 5.3 节与表 8 注）。
 - `results/reports/report_c_l4*` 与 `report_d_l4v3*` 为不开启静态校验的早期评分，论文只用它们比较约束解码开启与关闭时的延迟；C 组的准确率以 `report_C_irraw_s42`（同一批预测按 `--static-check` 重新评分）为准。
 
