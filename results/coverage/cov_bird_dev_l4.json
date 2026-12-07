@@ -48495,11 +48495,11 @@
   "raw_events": [],
   "notes": [],
   "error": null,
-  "exec_match": true,
-  "exec_ordered": true,
+  "exec_match": null,
+  "exec_ordered": null,
   "ast_match": true,
   "strict_ok": true,
-  "rows": 546,
+  "rows": null,
   "ir": {
    "type": "query",
    "with": [
@@ -48652,7 +48652,7 @@
    }
   },
   "gen_sql": "WITH MaxBanned AS (\n  SELECT legalities.format, COUNT(*) AS count_banned\n  FROM legalities\n  WHERE legalities.status = 'Banned'\n  GROUP BY legalities.format\n  ORDER BY COUNT(*) DESC\n  LIMIT 1\n)\nSELECT T2.format, T1.name\nFROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid INNER JOIN MaxBanned AS MB ON MB.format = T2.format\nWHERE T2.status = 'Banned'",
-  "exec_note": "rows=546/546"
+  "exec_note": "gold_timeout(>60.0s)"
  },
  {
   "id": 519,
@@ -94619,21 +94619,29 @@
   "db_id": "formula_1",
   "sql": "WITH lap_times_in_seconds AS (SELECT driverId, (CASE WHEN SUBSTR(time, 1, INSTR(time, ':') - 1) <> '' THEN CAST(SUBSTR(time, 1, INSTR(time, ':') - 1) AS REAL) * 60 ELSE 0 END + CASE WHEN SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) <> '' THEN CAST(SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) AS REAL) ELSE 0 END + CASE WHEN SUBSTR(time, INSTR(time, '.') + 1) <> '' THEN CAST(SUBSTR(time, INSTR(time, '.') + 1) AS REAL) / 1000 ELSE 0 END) AS time_in_seconds FROM lapTimes) SELECT T2.forename, T2.surname, T1.driverId FROM (SELECT driverId, MIN(time_in_seconds) AS min_time_in_seconds FROM lap_times_in_seconds GROUP BY driverId) AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId ORDER BY T1.min_time_in_seconds ASC LIMIT 20",
   "question": "Which top 20 driver created the shortest lap time ever record in a Formula_1 race? Please give them full names.",
-  "stage": "execute",
-  "class": "FAIL",
+  "stage": "done",
+  "class": "FULL",
   "raw_events": [],
   "notes": [
    {
     "kind": "unresolved_bare_column",
+    "detail": "driverId"
+   },
+   {
+    "kind": "unresolved_bare_column",
     "detail": "time_in_seconds"
+   },
+   {
+    "kind": "unresolved_bare_column",
+    "detail": "driverId"
    }
   ],
-  "error": "generated_error: no such column: T2.driverId",
-  "exec_match": false,
-  "exec_ordered": null,
+  "error": null,
+  "exec_match": true,
+  "exec_ordered": true,
   "ast_match": true,
   "strict_ok": true,
-  "rows": null,
+  "rows": 20,
   "ir": {
    "type": "query",
    "with": [
@@ -95083,8 +95091,7 @@
        {
         "expr": {
          "expr": "column",
-         "name": "driverId",
-         "table": "drivers"
+         "name": "driverId"
         }
        },
        {
@@ -95108,8 +95115,7 @@
       "group_by": [
        {
         "expr": "column",
-        "name": "driverId",
-        "table": "drivers"
+        "name": "driverId"
        }
       ]
      },
@@ -95147,8 +95153,8 @@
    ],
    "limit": 20
   },
-  "gen_sql": "WITH lap_times_in_seconds AS (\n  SELECT lapTimes.driverId, ((CASE WHEN SUBSTR(lapTimes.time, 1, (INSTR(lapTimes.time, ':') - 1)) != '' THEN (CAST(SUBSTR(lapTimes.time, 1, (INSTR(lapTimes.time, ':') - 1)) AS REAL) * 60) ELSE 0 END + CASE WHEN SUBSTR(lapTimes.time, (INSTR(lapTimes.time, ':') + 1), ((INSTR(lapTimes.time, '.') - INSTR(lapTimes.time, ':')) - 1)) != '' THEN CAST(SUBSTR(lapTimes.time, (INSTR(lapTimes.time, ':') + 1), ((INSTR(lapTimes.time, '.') - INSTR(lapTimes.time, ':')) - 1)) AS REAL) ELSE 0 END) + CASE WHEN SUBSTR(lapTimes.time, (INSTR(lapTimes.time, '.') + 1)) != '' THEN (CAST(SUBSTR(lapTimes.time, (INSTR(lapTimes.time, '.') + 1)) AS REAL) / 1000) ELSE 0 END) AS time_in_seconds\n  FROM lapTimes\n)\nSELECT T2.forename, T2.surname, T1.driverId\nFROM (\n  SELECT T2.driverId, MIN(time_in_seconds) AS min_time_in_seconds\n  FROM lap_times_in_seconds\n  GROUP BY T2.driverId\n) AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId\nORDER BY T1.min_time_in_seconds ASC\nLIMIT 20",
-  "exec_note": "generated_error: no such column: T2.driverId"
+  "gen_sql": "WITH lap_times_in_seconds AS (\n  SELECT lapTimes.driverId, ((CASE WHEN SUBSTR(lapTimes.time, 1, (INSTR(lapTimes.time, ':') - 1)) != '' THEN (CAST(SUBSTR(lapTimes.time, 1, (INSTR(lapTimes.time, ':') - 1)) AS REAL) * 60) ELSE 0 END + CASE WHEN SUBSTR(lapTimes.time, (INSTR(lapTimes.time, ':') + 1), ((INSTR(lapTimes.time, '.') - INSTR(lapTimes.time, ':')) - 1)) != '' THEN CAST(SUBSTR(lapTimes.time, (INSTR(lapTimes.time, ':') + 1), ((INSTR(lapTimes.time, '.') - INSTR(lapTimes.time, ':')) - 1)) AS REAL) ELSE 0 END) + CASE WHEN SUBSTR(lapTimes.time, (INSTR(lapTimes.time, '.') + 1)) != '' THEN (CAST(SUBSTR(lapTimes.time, (INSTR(lapTimes.time, '.') + 1)) AS REAL) / 1000) ELSE 0 END) AS time_in_seconds\n  FROM lapTimes\n)\nSELECT T2.forename, T2.surname, T1.driverId\nFROM (\n  SELECT driverId, MIN(time_in_seconds) AS min_time_in_seconds\n  FROM lap_times_in_seconds\n  GROUP BY driverId\n) AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId\nORDER BY T1.min_time_in_seconds ASC\nLIMIT 20",
+  "exec_note": "rows=20/20"
  },
  {
   "id": 1012,
@@ -107041,7 +107047,7 @@
   "exec_ordered": null,
   "ast_match": true,
   "strict_ok": true,
-  "rows": 8553,
+  "rows": 8718,
   "ir": {
    "type": "query",
    "select": [
@@ -107104,7 +107110,7 @@
    }
   },
   "gen_sql": "SELECT Player.player_name\nFROM Player\nWHERE (CAST((JULIANDAY('now') - JULIANDAY(Player.birthday)) AS REAL) / 365) >= 35",
-  "exec_note": "rows=8553/8553"
+  "exec_note": "rows=8718/8718"
  },
  {
   "id": 1119,

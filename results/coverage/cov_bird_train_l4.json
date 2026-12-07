@@ -507501,7 +507501,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(transaction.TransactionID)\nFROM \"transaction\"\nWHERE (transaction.CreditCardType = 'MasterCard' AND transaction.TransactionDate LIKE '2014%')"
+  "gen_sql": "SELECT COUNT(\"transaction\".TransactionID)\nFROM \"transaction\"\nWHERE (\"transaction\".CreditCardType = 'MasterCard' AND \"transaction\".TransactionDate LIKE '2014%')"
  },
  {
   "id": 5272,
@@ -509547,7 +509547,7 @@
     "quoted": true
    }
   },
-  "gen_sql": "SELECT ((CAST(COUNT(CASE WHEN transaction.CreditCardType = 'Visa' THEN transaction.TransactionID ELSE NULL END) AS REAL) * 100) / COUNT(transaction.TransactionID))\nFROM \"transaction\""
+  "gen_sql": "SELECT ((CAST(COUNT(CASE WHEN \"transaction\".CreditCardType = 'Visa' THEN \"transaction\".TransactionID ELSE NULL END) AS REAL) * 100) / COUNT(\"transaction\".TransactionID))\nFROM \"transaction\""
  },
  {
   "id": 5291,
@@ -870860,6 +870860,10 @@
   "notes": [
    {
     "kind": "unresolved_bare_column",
+    "detail": "customer_id"
+   },
+   {
+    "kind": "unresolved_bare_column",
     "detail": "days"
    },
    {
@@ -870868,11 +870872,23 @@
    },
    {
     "kind": "unresolved_bare_column",
-    "detail": "days"
+    "detail": "customer_id"
    },
    {
     "kind": "unresolved_bare_column",
     "detail": "days"
+   },
+   {
+    "kind": "unresolved_bare_column",
+    "detail": "customer_id"
+   },
+   {
+    "kind": "unresolved_bare_column",
+    "detail": "days"
+   },
+   {
+    "kind": "unresolved_bare_column",
+    "detail": "customer_id"
    },
    {
     "kind": "unresolved_bare_column",
@@ -870923,8 +870939,7 @@
        {
         "expr": {
          "expr": "column",
-         "name": "customer_id",
-         "table": "customer"
+         "name": "customer_id"
         }
        },
        {
@@ -870992,8 +871007,7 @@
            {
             "expr": {
              "expr": "column",
-             "name": "customer_id",
-             "table": "customer"
+             "name": "customer_id"
             }
            },
            {
@@ -871013,8 +871027,7 @@
              "partition_by": [
               {
                "expr": "column",
-               "name": "customer_id",
-               "table": "customer"
+               "name": "customer_id"
               }
              ],
              "order_by": [
@@ -871071,8 +871084,7 @@
       "group_by": [
        {
         "expr": "column",
-        "name": "customer_id",
-        "table": "customer"
+        "name": "customer_id"
        },
        {
         "expr": "column",
@@ -871110,7 +871122,7 @@
     }
    }
   },
-  "gen_sql": "SELECT T1.first_name, T1.last_name\nFROM customer AS T1 INNER JOIN (\n  SELECT T1.customer_id, COUNT(*) AS num_days\n  FROM (\n    SELECT *, DATE(days, (('-' || rn) || ' day')) AS results\n    FROM (\n      SELECT T1.customer_id, days, ROW_NUMBER() OVER (PARTITION BY T1.customer_id ORDER BY days ASC) AS rn\n      FROM (\n        SELECT DISTINCT rental.customer_id, DATE(rental.rental_date) AS days\n        FROM rental\n      )\n    )\n  )\n  GROUP BY T1.customer_id, results\n  HAVING num_days = 7\n) AS T2 ON T1.customer_id = T2.customer_id"
+  "gen_sql": "SELECT T1.first_name, T1.last_name\nFROM customer AS T1 INNER JOIN (\n  SELECT customer_id, COUNT(*) AS num_days\n  FROM (\n    SELECT *, DATE(days, (('-' || rn) || ' day')) AS results\n    FROM (\n      SELECT customer_id, days, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY days ASC) AS rn\n      FROM (\n        SELECT DISTINCT rental.customer_id, DATE(rental.rental_date) AS days\n        FROM rental\n      )\n    )\n  )\n  GROUP BY customer_id, results\n  HAVING num_days = 7\n) AS T2 ON T1.customer_id = T2.customer_id"
  },
  {
   "id": 9184,

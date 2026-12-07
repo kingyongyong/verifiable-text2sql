@@ -34,6 +34,15 @@ v3 相对 v2 的变化(只改非 SQLite 后端；20,655 条 gold IR 的 SQLite �
   PG 的 LIKE 改为 ILIKE；MySQL 的 LENGTH 改为 CHAR_LENGTH；SQL Server 的 STRING_AGG；
   DATE/DATETIME/TIME 的无参(当前 UTC 时间)与单参形式统一处理，带修饰符的一律拒绝；
   TOTAL 改为 COALESCE(SUM(x), 0)。
+
+v4 相对 v3 的变化(标识符加引号规则，影响所有方言):
+  [FIX-15] 保留字表原为手写，缺 TRANSACTION 等：BIRD train 的 `transaction` 表在
+          FROM 中因 gold 带引号而保留了引号，但转换器补出的列限定符不带引号标记，
+          输出 `transaction.TransactionID`，SQLite 预编译报语法错误(sqlglot 能解析，
+          所以“语法回验”没有发现)。现按 SQLite 3.51 实测补齐：147 个关键字中在
+          任一标识符位置不加引号即报错的 63 个全部并入 RESERVED。
+  [FIX-16] 以数字开头的标识符(BIRD train `1st_quarter_payroll`、Spider
+          `18_49_Rating_Share`)原先不加引号，SQLite 会把它切成数字 token。
 """
 from typing import Any, Dict, List, Optional
 
@@ -59,6 +68,21 @@ RESERVED = {
     "REFERENCES", "VALUES", "INSERT", "UPDATE", "DELETE", "CREATE",
     "DROP", "ALTER", "OFFSET", "OVER", "NULL", "ALL", "ANY", "SOME",
 }
+# [FIX-15] SQLite 3.51.1 实测：以下关键字在 FROM 表名、列限定符、列名、WHERE/ORDER BY/
+# GROUP BY 中的列、表别名、列别名、函数参数这 10 个位置中至少一处不加引号即报错。
+# 由 147 个官方关键字逐一探测得到(其余 84 个在全部位置都能按标识符回退)。
+SQLITE_RESERVED = {
+    "ADD", "ALL", "ALTER", "AND", "AS", "AUTOINCREMENT", "BETWEEN", "CASE",
+    "CAST", "CHECK", "COLLATE", "COMMIT", "CONSTRAINT", "CREATE",
+    "CURRENT_DATE", "CURRENT_TIME", "CURRENT_TIMESTAMP", "DEFAULT",
+    "DEFERRABLE", "DELETE", "DISTINCT", "DROP", "ELSE", "ESCAPE", "EXCEPT",
+    "EXISTS", "FOREIGN", "FROM", "GROUP", "HAVING", "IN", "INDEX", "INSERT",
+    "INTERSECT", "INTO", "IS", "ISNULL", "JOIN", "LIMIT", "NOT", "NOTHING",
+    "NOTNULL", "NULL", "ON", "OR", "ORDER", "PRIMARY", "RAISE", "REFERENCES",
+    "RETURNING", "SELECT", "SET", "TABLE", "THEN", "TO", "TRANSACTION",
+    "UNION", "UNIQUE", "UPDATE", "USING", "VALUES", "WHEN", "WHERE",
+}
+RESERVED = RESERVED | SQLITE_RESERVED
 
 SET_OP_SQL = {"union": "UNION", "union_all": "UNION ALL",
               "intersect": "INTERSECT", "except": "EXCEPT"}
@@ -102,6 +126,7 @@ class Dialect:
         q = self.quote_char
         need = (force
                 or ident.upper() in RESERVED
+                or ident[:1].isdigit()                     # [FIX-16]
                 or any(c in ident for c in ' -.()')
                 or not ident.replace('_', '').isalnum())
         if not need:
