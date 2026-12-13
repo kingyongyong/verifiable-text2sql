@@ -43,6 +43,15 @@ A/B/C/D/F 五组实验的对比成立,前提是评测口径**完全一致**。
 
   # 多组对比
   python eval_harness.py --compare report_a0.json report_a.json report_b.json report_c.json
+
+**--sqlite-dq(论文口径,2026-12 起)**
+
+SQLite 中，双引号包裹、且解析不到任何列的标记是字符串字面量(Spider gold 约 20%
+依赖这一回退)。sqlglot 不看模式，一律当作列引用，静态检查于是在执行前把
+`WHERE country = "France"` 判为 col_not_exist。开启 --sqlite-dq 后，不带表限定、
+以双引号出现、且不是库中任何列名的引用不再计为缺失，交给执行比对判定；规则与
+govern_bench_rw.repair_quoted_literals(论文 6.2 节对 R2 的修正)相同。
+不开时行为与此前逐字一致(旧报告可复现；repair_loop 的诊断也仍用旧逻辑)。
 """
 import argparse
 import json
@@ -138,6 +147,9 @@ def _collect_valid_names(tree):
     return names, virtual_tables
 
 
+SQLITE_DQ = False   # --sqlite-dq：按 SQLite 双引号回退语义做静态检查(见文件头)
+
+
 def check_schema_refs(sql, schema):
     """返回 (是否全部存在, 缺失项列表)。
     只做存在性检查，不做归属检查(归属需完整别名解析，留给 CODE-10)。"""
@@ -181,6 +193,9 @@ def check_schema_refs(sql, schema):
         elif not real:
             # 无表限定，任一表有此列即算存在
             if cn not in schema["all_cols"]:
+                if (SQLITE_DQ and isinstance(c.this, exp.Identifier)
+                        and c.this.quoted and f'"{c.name}"' in sql):
+                    continue      # SQLite 双引号回退：字符串字面量，交给执行判定
                 missing.append(f"column[not_exist]:{c.name}")
     return (not missing), missing
 
@@ -587,10 +602,14 @@ def main():
     ap.add_argument("--gold-ir", action="store_true",
                     help="从 gold_sql 派生 gold IR,计算 IR 级细粒度指标")
     ap.add_argument("--timeout", type=float, default=30.0)
+    ap.add_argument("--sqlite-dq", action="store_true",
+                    help="按 SQLite 双引号回退语义做静态检查(论文口径，见文件头)")
     ap.add_argument("--name", default="")
     ap.add_argument("--out", default="eval_report.json")
     ap.add_argument("--compare", nargs="+", help="对比多个 report.json")
     args = ap.parse_args()
+    global SQLITE_DQ
+    SQLITE_DQ = args.sqlite_dq
 
     if args.compare:
         compare(args.compare)
@@ -601,7 +620,8 @@ def main():
     schemas = load_schemas(args.tables) if args.tables else {}
     recs = [json.loads(l) for l in Path(args.pred).open(encoding="utf-8") if l.strip()]
     print(f"载入 {len(recs)} 条预测 | schema {len(schemas)} 个库 | "
-          f"静态校验 {'开' if args.static_check else '关'}")
+          f"静态校验 {'开' if args.static_check else '关'}"
+          + (" | SQLite 双引号语义" if SQLITE_DQ else ""))
 
     derive = None
     if args.gold_ir:

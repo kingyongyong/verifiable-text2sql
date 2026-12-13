@@ -1,0 +1,15 @@
+{
+ "name": "F_sqlcon_s42",
+ "n_total": 1534,
+ "n_scored": 1533,
+ "n_gold_broken": 1,
+ "ex": 0.4709719504240052,
+ "categories": {
+  "ok": 722,
+  "result_mismatch": 683,
+  "static_invalid": 30,
+  "exec_error": 5,
+  "col_wrong_table": 88,
+  "col_not_exist": 5
+ }
+}

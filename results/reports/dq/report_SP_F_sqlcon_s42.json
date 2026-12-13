@@ -1,0 +1,16 @@
+{
+ "name": "SP_F_sqlcon_s42",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.7059961315280464,
+ "categories": {
+  "ok": 730,
+  "result_mismatch": 160,
+  "static_invalid": 111,
+  "col_not_exist": 1,
+  "col_wrong_table": 28,
+  "parse_error": 2,
+  "order_mismatch": 2
+ }
+}

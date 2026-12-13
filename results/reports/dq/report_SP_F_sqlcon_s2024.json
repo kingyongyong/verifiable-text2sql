@@ -1,0 +1,15 @@
+{
+ "name": "SP_F_sqlcon_s2024",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6992263056092843,
+ "categories": {
+  "ok": 723,
+  "result_mismatch": 164,
+  "static_invalid": 109,
+  "col_wrong_table": 33,
+  "parse_error": 3,
+  "order_mismatch": 2
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "name": "F_sqlcon_s1337",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.46344647519582244,
+ "categories": {
+  "ok": 710,
+  "result_mismatch": 682,
+  "static_invalid": 25,
+  "parse_error": 5,
+  "col_wrong_table": 100,
+  "col_not_exist": 6,
+  "exec_error": 4
+ }
+}

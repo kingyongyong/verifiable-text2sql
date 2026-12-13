@@ -1,0 +1,16 @@
+{
+ "name": "F_sqlcon_s2024",
+ "n_total": 1534,
+ "n_scored": 1533,
+ "n_gold_broken": 1,
+ "ex": 0.47684279191128504,
+ "categories": {
+  "ok": 731,
+  "result_mismatch": 680,
+  "col_wrong_table": 88,
+  "static_invalid": 24,
+  "col_not_exist": 3,
+  "exec_error": 5,
+  "parse_error": 2
+ }
+}

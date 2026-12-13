@@ -1,0 +1,15 @@
+{
+ "name": "SP_B_sqlrep_s1337",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.7263056092843327,
+ "categories": {
+  "ok": 751,
+  "result_mismatch": 173,
+  "static_invalid": 69,
+  "col_not_exist": 18,
+  "col_wrong_table": 21,
+  "order_mismatch": 2
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "name": "SP_E_irl4rep_s1337",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.7011605415860735,
+ "categories": {
+  "ok": 725,
+  "result_mismatch": 247,
+  "static_invalid": 44,
+  "col_wrong_table": 16,
+  "exec_error": 1,
+  "order_mismatch": 1
+ }
+}

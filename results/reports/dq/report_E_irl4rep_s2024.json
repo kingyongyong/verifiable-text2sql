@@ -1,0 +1,16 @@
+{
+ "name": "E_irl4rep_s2024",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.47323759791122716,
+ "categories": {
+  "ok": 725,
+  "result_mismatch": 729,
+  "col_not_exist": 1,
+  "col_wrong_table": 68,
+  "static_invalid": 5,
+  "exec_error": 3,
+  "order_mismatch": 1
+ }
+}

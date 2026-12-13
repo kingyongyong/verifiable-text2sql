@@ -1,0 +1,16 @@
+{
+ "name": "SP_A_sqlsft_s1337",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.5812379110251451,
+ "categories": {
+  "ok": 601,
+  "col_not_exist": 181,
+  "result_mismatch": 125,
+  "static_invalid": 100,
+  "col_wrong_table": 24,
+  "order_mismatch": 2,
+  "exec_error": 1
+ }
+}

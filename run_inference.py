@@ -148,7 +148,10 @@ class GrammarPool:
         import xgrammar as xgr
         self.xgr = xgr
         self.dir = Path(grammar_dir)
-        if loose:
+        if level == "sql":
+            # SQL 约束基线：make_sql_grammar.py 产出的 xgrammar EBNF
+            self.suffix = ".sql.ebnf"
+        elif loose:
             self.suffix = ".loose.schema.json"
         elif level == "l3":
             self.suffix = ".schema.json"
@@ -181,8 +184,12 @@ class GrammarPool:
                 raise FileNotFoundError(
                     f"缺少语法文件 {f}，请先跑 make_grammar.py --all")
             t0 = time.time()
-            self.cache[db_id] = self.compiler.compile_json_schema(
-                f.read_text(encoding="utf-8"))
+            if self.suffix.endswith(".ebnf"):
+                self.cache[db_id] = self.compiler.compile_grammar(
+                    f.read_text(encoding="utf-8"))
+            else:
+                self.cache[db_id] = self.compiler.compile_json_schema(
+                    f.read_text(encoding="utf-8"))
             print(f"  编译语法 {db_id}: {time.time()-t0:.1f}s", flush=True)
         return self.cache[db_id]
 
@@ -293,10 +300,11 @@ def main():
                          "非法列名/函数/结构在语法上不可达(D 组)")
     ap.add_argument("--grammar-loose", action="store_true",
                     help="用宽松档语法(允许 CTE 派生名，但列名封闭性失效)")
-    ap.add_argument("--grammar-level", choices=["auto", "l3", "l4"],
+    ap.add_argument("--grammar-level", choices=["auto", "l3", "l4", "sql"],
                     default="auto",
                     help="约束级别。auto=目录里有 L4 档就用 L4。"
-                         "做 L3/L4 对照实验时显式指定")
+                         "做 L3/L4 对照实验时显式指定；"
+                         "sql=SQL 约束基线(make_sql_grammar.py 的 .sql.ebnf)")
     ap.add_argument("--gpu-util", type=float, default=0.85)
     ap.add_argument("--max-lora-rank", type=int, default=64)
     ap.add_argument("--batch-size", type=int, default=8, help="仅 hf 后端")

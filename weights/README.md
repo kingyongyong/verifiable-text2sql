@@ -16,12 +16,14 @@ modelscope download --model kieron/verifiable-text2sql-lora --local_dir ./weight
 
 | 权重 | 生成目标 | 种子 | 使用该权重的组 |
 |---|---|---|---|
-| `lora_sql_s42` | SQL | 42 | A、B（BIRD 种子 42；Spider） |
-| `lora_sql_s1337` | SQL | 1337 | A、B（BIRD 种子 1337） |
-| `lora_sql_s2024` | SQL | 2024 | A、B（BIRD 种子 2024） |
-| `lora_ir_s42` | IR | 42 | C、D、E（BIRD 种子 42；Spider） |
-| `lora_ir_s1337` | IR | 1337 | D、E（BIRD 种子 1337） |
-| `lora_ir_s2024` | IR | 2024 | D、E（BIRD 种子 2024） |
+| `lora_sql_s42` | SQL | 42 | A、B、F（种子 42） |
+| `lora_sql_s1337` | SQL | 1337 | A、B、F（种子 1337） |
+| `lora_sql_s2024` | SQL | 2024 | A、B、F（种子 2024） |
+| `lora_ir_s42` | IR | 42 | C、D、E（种子 42） |
+| `lora_ir_s1337` | IR | 1337 | D、E（种子 1337）；C（Spider 种子 1337） |
+| `lora_ir_s2024` | IR | 2024 | D、E（种子 2024）；C（Spider 种子 2024） |
+
+训练池同时包含 BIRD 与 Spider 的训练集，BIRD 与 Spider 开发集上的实验使用同一批权重；F 组为 SQL 权重加按库 SQL 语法约束（`make_sql_grammar.py`）。
 
 每份权重包含 `adapter_config.json`、`adapter_model.safetensors`、`tokenizer.json`、`tokenizer_config.json`、`chat_template.jinja`、`run_config.json` 与 `train_log.jsonl`。
 

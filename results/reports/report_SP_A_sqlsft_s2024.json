@@ -1,0 +1,16 @@
+{
+ "name": "SP_A_sqlsft_s2024",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.562862669245648,
+ "categories": {
+  "ok": 582,
+  "col_not_exist": 198,
+  "result_mismatch": 126,
+  "static_invalid": 106,
+  "col_wrong_table": 19,
+  "parse_error": 1,
+  "order_mismatch": 2
+ }
+}

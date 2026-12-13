@@ -1,0 +1,15 @@
+{
+ "name": "SP_F_sqlcon_s1337",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.7059961315280464,
+ "categories": {
+  "ok": 730,
+  "result_mismatch": 163,
+  "static_invalid": 104,
+  "col_wrong_table": 35,
+  "exec_error": 1,
+  "order_mismatch": 1
+ }
+}
