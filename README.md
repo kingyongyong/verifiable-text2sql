@@ -107,7 +107,7 @@ python figures/plot_data_figures.py
 python figures/redraw_figures.py
 ```
 
-画图脚本按 Windows 字体（微软雅黑、Consolas）度量文字，并调用 Microsoft Edge 把 SVG 渲染为 PNG。
+图按《计算机科学》图形规范绘制为黑白图（汉字仿宋、西文 Times New Roman、6.5 磅）。画图脚本按 Windows 字体（Times New Roman、仿宋）度量文字，并调用 Microsoft Edge 把 SVG 渲染为 PNG。
 
 ## 治理评测（第 6 节，CPU）
 
