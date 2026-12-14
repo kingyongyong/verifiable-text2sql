@@ -1,14 +1,15 @@
 {
- "name": "SP_D_irl4con",
+ "name": "SP_D_irl4con_v7_s42",
  "n_total": 1034,
  "n_scored": 1034,
  "n_gold_broken": 0,
- "ex": 0.6431334622823984,
+ "ex": 0.7001934235976789,
  "categories": {
-  "ok": 665,
-  "result_mismatch": 243,
-  "static_invalid": 106,
-  "col_wrong_table": 18,
-  "order_mismatch": 2
+  "ok": 724,
+  "result_mismatch": 177,
+  "static_invalid": 117,
+  "col_wrong_table": 14,
+  "order_mismatch": 1,
+  "exec_error": 1
  }
 }

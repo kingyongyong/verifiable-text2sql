@@ -107047,7 +107047,7 @@
   "exec_ordered": null,
   "ast_match": true,
   "strict_ok": true,
-  "rows": 8718,
+  "rows": 8723,
   "ir": {
    "type": "query",
    "select": [
@@ -107110,7 +107110,7 @@
    }
   },
   "gen_sql": "SELECT Player.player_name\nFROM Player\nWHERE (CAST((JULIANDAY('now') - JULIANDAY(Player.birthday)) AS REAL) / 365) >= 35",
-  "exec_note": "rows=8718/8718"
+  "exec_note": "rows=8723/8723"
  },
  {
   "id": 1119,

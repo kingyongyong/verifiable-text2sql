@@ -1,14 +1,15 @@
 {
- "name": "D_irl4con_s1337",
+ "name": "D_irl4con_v7_s1337",
  "n_total": 1534,
  "n_scored": 1532,
  "n_gold_broken": 2,
- "ex": 0.46279373368146215,
+ "ex": 0.4556135770234987,
  "categories": {
-  "ok": 709,
-  "result_mismatch": 725,
-  "static_invalid": 13,
-  "col_wrong_table": 76,
-  "exec_error": 9
+  "ok": 698,
+  "result_mismatch": 719,
+  "col_wrong_table": 93,
+  "exec_error": 7,
+  "static_invalid": 14,
+  "order_mismatch": 1
  }
 }

@@ -14,14 +14,16 @@ modelscope download --model kieron/verifiable-text2sql-lora --local_dir ./weight
 
 发布版各权重的 `adapter_config.json` 中 `base_model_name_or_path` 已设为 `Qwen/Qwen2.5-Coder-7B-Instruct`；`configs/` 中存档的是训练时的原始文件（服务器路径）。各文件的 SHA256 校验和见 ModelScope 仓库根目录的 `SHA256SUMS`。
 
+2026 年 12 月起，3 份 IR 权重（`lora_ir_s*`）替换为修正训练语料后重新训练的版本（论文 5.3 节；训练配置见 `configs/`），与论文中 C、D、E 组的结果对应；修正前的 IR 权重保留在 ModelScope 仓库的历史提交中。SQL 权重未变。
+
 | 权重 | 生成目标 | 种子 | 使用该权重的组 |
 |---|---|---|---|
 | `lora_sql_s42` | SQL | 42 | A、B、F（种子 42） |
 | `lora_sql_s1337` | SQL | 1337 | A、B、F（种子 1337） |
 | `lora_sql_s2024` | SQL | 2024 | A、B、F（种子 2024） |
 | `lora_ir_s42` | IR | 42 | C、D、E（种子 42） |
-| `lora_ir_s1337` | IR | 1337 | D、E（种子 1337）；C（Spider 种子 1337） |
-| `lora_ir_s2024` | IR | 2024 | D、E（种子 2024）；C（Spider 种子 2024） |
+| `lora_ir_s1337` | IR | 1337 | C、D、E（种子 1337） |
+| `lora_ir_s2024` | IR | 2024 | C、D、E（种子 2024） |
 
 训练池同时包含 BIRD 与 Spider 的训练集，BIRD 与 Spider 开发集上的实验使用同一批权重；F 组为 SQL 权重加按库 SQL 语法约束（`make_sql_grammar.py`）。
 

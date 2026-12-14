@@ -27,7 +27,7 @@ R3      100.00     0.00     0.00     0.00     0.00     0.00
     R1    changed-or-broke  0.00%   refuse  0.00%
     R1S   changed-or-broke  0.00%   refuse  7.82%
     R2    changed-or-broke  0.00%   refuse  0.00%
-    R3    changed-or-broke  0.14%   refuse  0.00%
+    R3    changed-or-broke  0.00%   refuse  0.00%
 
 --- column_mask   scored=1311  effective=328  inapplicable=983  (base_err=2 ref_err=0 capped=12)
     note: 114 of 328 effective pairs have an EMPTY reference answer (34.8%); those pairs can expose LEAK but carry no information about OVER.
@@ -54,7 +54,7 @@ R3      100.00     0.00     0.00     0.00     0.00     0.00
     R1    changed-or-broke  0.20%   refuse  0.00%
     R1S   changed-or-broke  0.00%   refuse  7.73%
     R2    changed-or-broke  0.00%   refuse  0.00%
-    R3    changed-or-broke  0.10%   refuse  0.00%
+    R3    changed-or-broke  0.00%   refuse  0.00%
 
 --- column_deny   scored=1534  truth-reject=220  (oracle_unusable=0)
 route      OK%  FALSE_PASS%  FALSE_DENY%   ERROR%  REFUSE%

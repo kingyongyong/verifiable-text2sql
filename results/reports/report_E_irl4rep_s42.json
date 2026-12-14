@@ -1,15 +1,16 @@
 {
- "name": "E_irl4rep_s42",
+ "name": "E_irl4rep_v7_s42",
  "n_total": 1534,
  "n_scored": 1532,
  "n_gold_broken": 2,
- "ex": 0.46475195822454307,
+ "ex": 0.4660574412532637,
  "categories": {
-  "ok": 712,
-  "result_mismatch": 764,
-  "col_wrong_table": 43,
-  "static_invalid": 6,
-  "exec_error": 6,
+  "ok": 714,
+  "result_mismatch": 734,
+  "col_wrong_table": 74,
+  "static_invalid": 5,
+  "exec_error": 3,
+  "col_not_exist": 1,
   "order_mismatch": 1
  }
 }

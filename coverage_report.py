@@ -43,7 +43,8 @@ import sqlglot
 from sqlglot import exp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from sql_to_ir import sql_to_ir_ex                       # noqa: E402
+from sql_to_ir import (sql_to_ir_ex, sqlite_dq_string_names,   # noqa: E402
+                       is_sqlite_dq_string, quoted_ident_names)
 from compiler import compile_json, RawNotAllowed          # noqa: E402
 
 
@@ -62,9 +63,17 @@ def load_dataset(path: Path):
 
 
 # ============================================================ AST 规范化对比
-def _normalize_ast(tree: exp.Expression) -> exp.Expression:
+def _normalize_ast(tree: exp.Expression, dq_strings=None) -> exp.Expression:
     """消除与语义无关、但会造成 AST 字面差异的噪声。
     两侧对称施加，因此不会掩盖真实差异。每一条都必须是保语义的。
+
+    第零趟(仅当传入 dq_strings，即调用方给了 schema):
+      ⑫ SQLite 双引号回退  —— `= "France"`(库中无此列、也非别名) ≡ `= 'France'`。
+                            [FIX-17] 转换器按同一规则把它转成字面量；不加这条，
+                            gold 侧仍被 sqlglot 解析为列，往返必然不一致。
+                            判定见 sql_to_ir.sqlite_dq_string_names，两侧各按
+                            自己的原文计算；另一侧以反引号/方括号写出的同名
+                            标识符视为列(tables.json 漏列时防误判)。
 
     ⚠️ 必须分两趟。sqlglot 的 transform 自顶向下遍历，**替换节点时新节点的
     子树不会再被访问**。规则④把 IIF 改写成新构造的 Case，若与词法归一化
@@ -140,6 +149,11 @@ def _normalize_ast(tree: exp.Expression) -> exp.Expression:
             node.set("alias", None)
         return node
 
+    if dq_strings:                                                 # ⑫
+        tree = tree.transform(
+            lambda n: (exp.Literal.string(n.name)
+                       if is_sqlite_dq_string(n, dq_strings) else n),
+            copy=True)
     out = tree.transform(_structural, copy=True)
     # 结构改写可能嵌套(IIF 里套 IIF)，跑到不动点
     for _ in range(8):
@@ -158,11 +172,22 @@ def _normalize_ast(tree: exp.Expression) -> exp.Expression:
     return out
 
 
-def ast_equivalent(sql_a: str, sql_b: str, dialect: str = "sqlite"):
-    """返回 (bool|None, canon_a, canon_b)。解析失败返回 None。"""
+def ast_equivalent(sql_a: str, sql_b: str, dialect: str = "sqlite", schema=None):
+    """返回 (bool|None, canon_a, canon_b)。解析失败返回 None。
+    schema({表名小写: [列名小写]})传入时启用规则⑫(SQLite 双引号回退)；
+    不传时与 v4 逐字一致(eval_harness 等旧调用不受影响)。"""
     try:
-        a = _normalize_ast(sqlglot.parse_one(sql_a, read=dialect))
-        b = _normalize_ast(sqlglot.parse_one(sql_b, read=dialect))
+        ta = sqlglot.parse_one(sql_a, read=dialect)
+        tb = sqlglot.parse_one(sql_b, read=dialect)
+        dqa = dqb = set()
+        if schema and dialect == "sqlite":
+            # 一侧以反引号/方括号写出的名字必是标识符，另一侧同名也不按字符串处理
+            oa = quoted_ident_names(sql_a, dialect)[1]
+            ob = quoted_ident_names(sql_b, dialect)[1]
+            dqa = sqlite_dq_string_names(sql_a, ta, schema, dialect, extra_known=ob)
+            dqb = sqlite_dq_string_names(sql_b, tb, schema, dialect, extra_known=oa)
+        a = _normalize_ast(ta, dqa)
+        b = _normalize_ast(tb, dqb)
     except Exception:
         return None, "", ""
     ca = a.sql(dialect=dialect, normalize=True, comments=False).lower()
@@ -243,7 +268,7 @@ def evaluate_one(task):
     """task = (seq, qid, db_id, sql, question, db_path_str|None, sql_timeout, truncate)
     worker 进程内部自建 sqlite 连接(连接不可跨进程)。"""
     (seq, qid, db_id, sql, question, db_path_str, sql_timeout, truncate,
-     schema) = task
+     schema, sqlite_dq) = task
     cut = (lambda s: s[:200]) if truncate else (lambda s: s)
     rec = {"seq": seq, "id": qid, "db_id": db_id, "sql": cut(sql),
            "question": question, "stage": None, "class": None,
@@ -253,7 +278,8 @@ def evaluate_one(task):
 
     # ① parse + ② convert
     try:
-        ir, raw_events, notes = sql_to_ir_ex(sql, schema=schema)
+        ir, raw_events, notes = sql_to_ir_ex(sql, schema=schema,
+                                             sqlite_dq=sqlite_dq)
         rec["raw_events"], rec["notes"], rec["ir"] = raw_events, notes, ir
     except Exception as e:
         rec.update(stage="convert", **{"class": "FAIL"})
@@ -291,7 +317,8 @@ def evaluate_one(task):
         return rec
 
     # ④ AST 往返一致
-    ok, ca, cb = ast_equivalent(sql, gen_sql)
+    ok, ca, cb = ast_equivalent(sql, gen_sql,
+                                schema=schema if sqlite_dq else None)
     rec["ast_match"] = ok
     if ok is False:
         rec["ast_gold"] = cut(ca)
@@ -474,8 +501,12 @@ def main():
     ap.add_argument("--truncate", action="store_true",
                     help="截断保存的SQL到200字符(会导致事后无法复查AST)")
     ap.add_argument("--demo", action="store_true", help="内置SQL演示")
+    ap.add_argument("--legacy-dq", action="store_true",
+                    help="[FIX-17] 不按 SQLite 双引号回退消解字符串值(复现 v4 的 "
+                         "cov_*_l4.json)：转换器保留 quoted 列节点，AST 判据不用规则⑫")
     ap.add_argument("--out", default="coverage_report.json")
     args = ap.parse_args()
+    sqlite_dq = not args.legacy_dq
 
     schemas = {}
     if args.tables:
@@ -486,7 +517,8 @@ def main():
         print(f"载入 schema: {len(schemas)} 个库 (启用 L4 表名解析)")
 
     if args.demo:
-        tasks = [(i, i, "", sql, "", None, args.sql_timeout, args.truncate, None)
+        tasks = [(i, i, "", sql, "", None, args.sql_timeout, args.truncate, None,
+                  sqlite_dq)
                  for i, sql in enumerate(DEMO_SQLS)]
         title = "(demo)"
     else:
@@ -510,7 +542,7 @@ def main():
             dbp = str(db_root / db_id / f"{db_id}.sqlite") if db_root else None
             tasks.append((seq, qid, db_id, sql, question, dbp,
                           args.sql_timeout, args.truncate,
-                          schemas.get(db_id)))
+                          schemas.get(db_id), sqlite_dq))
         title = f"({Path(args.data).name}{', 去重' if args.dedup_sql else ''})"
 
     workers = args.workers if args.workers > 0 else (os.cpu_count() or 4)

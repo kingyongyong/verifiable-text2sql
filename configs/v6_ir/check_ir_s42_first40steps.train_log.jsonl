@@ -1,0 +1,2 @@
+{"step": 20, "total": 2517, "loss": 0.6626, "lr": 1.6000000000000003e-05, "gpu_gb": 24.8, "elapsed_min": 1.6, "eta_min": 200.6}
+{"step": 40, "total": 2517, "loss": 0.1519, "lr": 3.2000000000000005e-05, "gpu_gb": 24.8, "elapsed_min": 3.2, "eta_min": 198.2}

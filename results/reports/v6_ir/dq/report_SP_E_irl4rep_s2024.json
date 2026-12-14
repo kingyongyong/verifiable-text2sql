@@ -1,0 +1,14 @@
+{
+ "name": "SP_E_irl4rep_s2024",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6992263056092843,
+ "categories": {
+  "ok": 723,
+  "result_mismatch": 259,
+  "static_invalid": 37,
+  "col_wrong_table": 13,
+  "order_mismatch": 2
+ }
+}

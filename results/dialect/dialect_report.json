@@ -14,9 +14,9 @@
  },
  "rewritten_vs_sqlite": {
   "sqlite": 0,
-  "mysql": 5484,
+  "mysql": 2466,
   "postgres": 2510,
-  "mssql": 8639
+  "mssql": 5715
  },
  "features": {
   "func:COUNT": 6875,

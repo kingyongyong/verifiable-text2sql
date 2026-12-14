@@ -27,9 +27,9 @@
  },
  "rewritten_vs_sqlite": {
   "ir": {
-   "mysql": 5484,
+   "mysql": 2466,
    "postgres": 2510,
-   "mssql": 8639
+   "mssql": 5715
   },
   "tr": {
    "mysql": 5741,
@@ -149,9 +149,9 @@
    "mssql": 913
   },
   "dq_string": {
-   "mysql": 3064,
-   "postgres": 3064,
-   "mssql": 3064
+   "mysql": 3,
+   "postgres": 3,
+   "mssql": 3
   }
  },
  "failures": {

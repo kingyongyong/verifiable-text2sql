@@ -1,0 +1,15 @@
+{
+ "name": "SP_D_irl4con_s2024",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6276595744680851,
+ "categories": {
+  "ok": 649,
+  "result_mismatch": 252,
+  "static_invalid": 116,
+  "col_wrong_table": 13,
+  "exec_error": 2,
+  "order_mismatch": 2
+ }
+}

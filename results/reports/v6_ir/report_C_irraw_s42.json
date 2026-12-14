@@ -1,0 +1,19 @@
+{
+ "name": "C_irraw_s42",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.445822454308094,
+ "categories": {
+  "ok": 683,
+  "result_mismatch": 685,
+  "col_wrong_table": 99,
+  "static_invalid": 12,
+  "col_not_exist": 23,
+  "parse_error": 21,
+  "exec_error": 5,
+  "noncanonical": 3,
+  "order_mismatch": 1
+ },
+ "note": "preds_c_l4.jsonl rescored with eval_harness.py --static-check (same protocol as the 12-run grid)"
+}

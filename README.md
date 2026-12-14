@@ -8,7 +8,7 @@
 
 | 位置 | 内容 |
 |---|---|
-| `sql_to_ir.py` | SQL → IR 转换器（基于 sqlglot 解析后递归下降） |
+| `sql_to_ir.py` | SQL → IR 转换器（基于 sqlglot 解析后递归下降）；传入模式时按 SQLite 双引号回退语义把字符串取值转为字面量节点 |
 | `compiler.py` | IR → SQL 确定性编译器，4 种方言；`strict=True` 时拒绝任何原文透传节点 |
 | `ir_lint.py` | IR 规范形检查（V* 合法性规则、C1–C16 规范形规则） |
 | `name_check.py` | 名字解析回验：空库 SQLite 预编译 gold 与编译输出，检查列的表归属与标识符引号 |
@@ -36,9 +36,9 @@
 | `selftest_gb.py`、`test_govern.py` | 治理评测的合成自测与单元测试 |
 | `bench_grammar.py`、`check_prompt_len.py` | 语法编译耗时、提示长度统计 |
 | `ir_schema.json`、`ir_schema_l4.json`、`ir_vocab.json` | IR 闭集词表与约束语法的基础 Schema |
-| `scripts/` | 论文实验实际使用的训练、推理、评测队列与 GPU 服务器环境脚本；`queue_supp.sh` 为 Spider 补种子与 SQL 约束基线，`repro_check.sh` 用于核对复建的推理环境 |
+| `scripts/` | 论文实验实际使用的训练、推理、评测队列与 GPU 服务器环境脚本；`queue_supp.sh` 为 Spider 补种子与 SQL 约束基线，`v7_queue.sh` 为修正 IR 训练语料后的 IR 三种子重训与 C/D/E 推理评测，`repro_check.sh` 用于核对复建的推理环境 |
 | `figures/` | 图 1、2、5 的绘制脚本与图 3、4、6 的数据图脚本 |
-| `configs/` | 6 次训练的 `run_config.json` 与 `adapter_config.json` |
+| `configs/` | 6 次训练的 `run_config.json`、`adapter_config.json` 与训练日志；IR 为修正训练语料后的重训版本，修正前的存于 `configs/v6_ir/` |
 | `grammars/bird_dev_l4/` | BIRD 开发集 11 个库的 L4 约束语法 |
 | `grammars/bird_dev_sql/` | BIRD 开发集 11 个库的 SQL 约束语法（F 组） |
 | `results/` | 论文所有表格与数据图的原始结果，说明见 `results/README.md` |
@@ -84,10 +84,9 @@ OUT=results/reports/dq python agg_seeds.py
 python supp_analysis.py --base results/reports --supp results/reports
 
 # 单次运行的配对比较，以及表 7 的长度与延迟
-OUT=results/reports python paired_single.py --grid \
-    --pair A_sqlsft_s42 C_irraw_s42 --pair C_irraw_s42 D_irl4con_s42 \
-    --pair SP_A_sqlsft SP_C_irraw --pair SP_C_irraw SP_D_irl4con \
-    --cost A_sqlsft_s42 D_irl4con_s42 c_l4 d_l4v3
+OUT=results/reports/dq python paired_single.py --grid --cost C_irraw_s42 D_irl4con_s42
+OUT=results/reports/v6_ir/dq python paired_single.py --cost D_irl4con_s42   # 修正前的 D 组（表 7 的延迟）
+OUT=results/reports python paired_single.py --cost A_sqlsft_s42 c_l4 d_l4v3
 
 # 表 8：IR 编译到 4 种方言
 python verify_dialects.py results/coverage/cov_*_l4.json --out dialect_report.json
@@ -149,7 +148,8 @@ python make_sql_grammar.py --ir-schema ir_schema.json --tables data/bird/dev_tab
     --all --out $OUT/grammars_sql_bird_v2 --validate data/bird/dev.json
 
 # 4. 推理、修复与评测：见 scripts/queue_infer.sh（BIRD）、scripts/queue_spider*.sh（Spider 种子 42）
-#    与 scripts/queue_supp.sh（Spider 种子 1337/2024、F 组）；scripts/repro_check.sh 核对复建的环境
+#    与 scripts/queue_supp.sh（Spider 种子 1337/2024、F 组）；论文的 C/D/E 组（IR）取自
+#    scripts/v7_queue.sh（修正训练语料后重训 IR 三种子并推理）；scripts/repro_check.sh 核对复建的环境
 ```
 
 ## 实验组、权重与结果文件
@@ -159,12 +159,12 @@ python make_sql_grammar.py --ir-schema ir_schema.json --tables data/bird/dev_tab
 | A0 | SQL | — | — | 不微调 | `report_A0_prompt` | — |
 | A | SQL | — | — | `lora_sql_s{42,1337,2024}` | `report_A_sqlsft_s*` | `report_SP_A_sqlsft*` |
 | B | SQL | — | 两轮 | 同 A | `report_B_sqlrep_s*` | `report_SP_B_sqlrep*` |
-| C | IR | — | — | `lora_ir_s{42,1337,2024}` | `report_C_irraw_s42` | `report_SP_C_irraw*` |
+| C | IR | — | — | `lora_ir_s{42,1337,2024}` | `report_C_irraw_s*` | `report_SP_C_irraw*` |
 | D | IR | L4 | — | `lora_ir_s{42,1337,2024}` | `report_D_irl4con_s*` | `report_SP_D_irl4con*` |
 | E | IR | L4 | 两轮 | 同 D | `report_E_irl4rep_s*` | `report_SP_E_irl4rep*` |
 | F | SQL | SQL 语法（按库） | — | 同 A | `report_F_sqlcon_s*` | `report_SP_F_sqlcon_s*` |
 
-训练池同时包含 BIRD 与 Spider 的训练集，两个开发集使用同一批权重。Spider 种子 42 的 A～E 报告沿用无后缀的旧名（如 `report_SP_A_sqlsft`），种子 1337、2024 带 `_s1337`、`_s2024` 后缀。BIRD 的 C 组只有种子 42。各组的区别只在推理阶段（生成目标之外，是否加约束、是否修复），因此全部配置只对应 6 份权重。
+训练池同时包含 BIRD 与 Spider 的训练集，两个开发集使用同一批权重。Spider 种子 42 的 A～E 报告沿用无后缀的旧名（如 `report_SP_A_sqlsft`），种子 1337、2024 带 `_s1337`、`_s2024` 后缀。IR 组（C、D、E）的权重与报告均为修正训练语料后的版本，修正前的报告存于 `results/reports/v6_ir/`。各组的区别只在推理阶段（生成目标之外，是否加约束、是否修复），因此全部配置只对应 6 份权重。
 
 `results/reports/` 为旧口径（`--static-check`）报告，`results/reports/dq/` 为论文口径（`--static-check --sqlite-dq`）报告；两种口径的差别只在 Spider 上明显，见下节。
 
@@ -173,9 +173,9 @@ python make_sql_grammar.py --ir-schema ir_schema.json --tables data/bird/dev_tab
 - 只有 SQLite 做了执行验证。其余 3 种方言只验证了编译、可解析性与构造级检查（`transpile_baseline.py`），尚未在真实数据库上比较执行结果。
 - `compiler.py` 为 v4。v3 与 sqlglot 转译逐构造对照后，修正了非 SQLite 后端的若干方言错误（日期格式串、分页、类型名、精度、除零、`LIKE` 大小写等，见文件头），不改变任何 SQLite 输出。v4 补全了 SQLite 保留字表并给数字开头的标识符加引号；同时 `sql_to_ir.py` 修正了 CTE/派生表作用域内裸列被归到外层同名列的问题。这两处由 `name_check.py` 发现，共改变 2 条 gold IR 与 4 条 SQLite 输出，均不在训练集中，模型实验结果不受影响（见论文第 4 节）。`results/coverage/` 为修正后的版本。
 - AST 往返判据（`coverage_report.py` 的 `_normalize_ast`）去掉列限定符与表别名，不检查列的表归属；表归属由执行等价与 `name_check.py` 检查。
-- Spider 的部分 gold SQL 用双引号包裹字符串值，依赖 SQLite 的容错行为。转换器把这类写法保留为带引号的列节点，这会影响 IR 训练语料：无约束时这些列节点在 SQLite 上按字符串执行，L4 约束下则被改写为引用真实列的比较式，使 Spider 上的 D−C 为负（见论文 5.3 节）；编译到其他方言的结果也会引用不存在的列（见论文表 9 注）。
-- 评测口径：`eval_harness.py` 的静态检查默认把双引号标识符一律当作列引用，会把 Spider 风格的 `= "France"` 判为列名幻觉。论文使用 `--sqlite-dq`，按 SQLite 语义把不带表限定、不是库中列名的双引号标识符视为字符串、交给执行判定；不加时 Spider 上 SQL 组会被大量误判，E−B 的结论反向（见论文 5.1 节）。BIRD 上两种口径的准确率相同。
-- `results/reports/report_c_l4*` 与 `report_d_l4v3*` 为不开启静态校验的早期评分，论文只用它们比较约束解码开启与关闭时的延迟；C 组的准确率以 `report_C_irraw_s42`（同一批预测按 `--static-check` 重新评分）为准。
+- Spider 的部分 gold SQL（3061 条）用双引号包裹字符串值，依赖 SQLite 的容错行为。早期版本的转换器把这类写法保留为带引号的列节点，使 IR 训练语料带有缺陷：无约束时这些列节点在 SQLite 上按字符串执行，L4 约束下则被改写为引用真实列的比较式，Spider 上的 D−C 为 −4.74。当前版本（`sql_to_ir.py` 的 [FIX-17]）传入模式时把它们转为字符串字面量，`coverage_report.py` 的 AST 判据加了对称的归一化规则，表 1 的数字不变；`--legacy-dq` 可复现修正前的报告。论文的 IR 组已用修正后的数据重新训练，修正前后的对照见论文 5.3 节，修正前的报告与训练配置分别存于 `results/reports/v6_ir/` 与 `configs/v6_ir/`。
+- 评测口径：`eval_harness.py` 的静态检查默认把双引号标识符一律当作列引用，会把 Spider 风格的 `= "France"` 判为列名幻觉。论文使用 `--sqlite-dq`，按 SQLite 语义把不带表限定、不是库中列名的双引号标识符视为字符串、交给执行判定；不加时 Spider 上 SQL 组会被大量误判，E−B 被严重高估（见论文 5.1 节）。BIRD 上两种口径的准确率相同。
+- `results/reports/report_c_l4*` 与 `report_d_l4v3*` 为不开启静态校验的早期评分，论文只用它们比较修正前的权重上约束解码开启与关闭时的延迟。
 
 ## 许可
 

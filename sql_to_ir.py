@@ -35,6 +35,18 @@ v4 的修复:
   [FIX-14] [L4] 裸列归属不再越过含 CTE 引用或派生表的作用域。v3 会把派生子查询里
           的裸列错归到外层同名列(BIRD dev 1011、train 9183)，编译输出引用越出
           作用域的别名；AST 往返判据剥列限定符，测不出来。
+
+v5 的修复:
+  [FIX-17] SQLite 双引号回退。Spider gold 约 20% 用双引号包字符串值
+          (`country = "France"`)，SQLite 解析不到同名列时把它当字符串。sqlglot
+          不看模式，一律解析为列；v4 原样保留为 quoted 列节点，编译回 SQLite
+          仍是双引号、执行正确，但 (a) 训练语料里取值被写成列节点，模型学会
+          "把字符串写成列"，L4 约束下只能补出真实列名(论文 5.3 节)；(b) 编译到
+          其他方言时它是标识符，语义错误。现在按模式消解：以双引号出现、不带
+          表限定、既不是库中任何列名也不是本语句定义的别名的标识符，转为字符串
+          字面量。规则与 eval_harness --sqlite-dq、govern_bench_rw.
+          repair_quoted_literals 相同(另排除别名，更保守)。只在传入 schema 且
+          dialect=sqlite 时生效；sqlite_dq=False 复现 v4 行为。
 """
 from typing import Any, Dict, List, Optional
 
@@ -88,6 +100,8 @@ class ConvertContext:
         self.scopes: List[Dict[str, tuple]] = []     # 别名 → (真实表名, occ)
         # [FIX-14] 与 scopes 平行：该层 FROM 里是否有列未知的数据源(CTE 引用、派生表)
         self.opaque: List[bool] = []
+        # [FIX-17] 按 SQLite 双引号回退应视为字符串的标识符(小写)，见 sqlite_dq_string_names
+        self.dq_strings: set = set()
 
     # ---- 作用域管理 ----
     def push_scope(self):
@@ -192,6 +206,9 @@ def conv_expr(node: exp.Expression, ctx: ConvertContext) -> Dict[str, Any]:
     if isinstance(node, exp.Paren):
         return conv_expr(node.this, ctx)
     if isinstance(node, exp.Column):
+        # [FIX-17] SQLite 双引号回退：这是字符串值，不是列引用
+        if is_sqlite_dq_string(node, ctx.dq_strings):
+            return {"expr": "literal", "value": node.name}
         d: Dict[str, Any] = {"expr": "column", "name": node.name}
         # 保真标记必须先设:下面的归属解析要用它判断这是不是"伪列"
         # (Spider gold 用双引号包字符串值，依赖 SQLite 的降级容错;
@@ -222,6 +239,8 @@ def conv_expr(node: exp.Expression, ctx: ConvertContext) -> Dict[str, Any]:
             # 全是 texas / "H. V. Jagadish" / "Los Angeles" 这样的字面量。
             # 给它们解析表归属既无意义，又会淹没真正未解析的派生列。
             # IR 保留 quoted:true，编译回去仍是双引号，语义不变。
+            # [FIX-17] 传入 schema 时这类伪列已在上面转为字面量；走到这里的
+            # 带引号裸列是 schema 不可用、或名字与库中列名/别名重合的情况。
             hit = ctx.resolve_bare_column(node.name)
             if hit:
                 d["table"] = hit[0]
@@ -711,6 +730,59 @@ def _int_val(node) -> Optional[int]:
     return None
 
 
+# ---------------------------------------------------------------- SQLite 双引号回退
+def quoted_ident_names(sql: str, dialect: str = "sqlite"):
+    """[FIX-17] 原文中带引号的标识符(小写)，按引号字符分两组：
+    (以双引号出现的, 以反引号或方括号出现的)。sqlglot 的 Identifier 只记
+    quoted，不区分 "x"、`x`、[x]，所以回到词法单元看引号字符。"""
+    from sqlglot.dialects.dialect import Dialect
+    from sqlglot.tokens import TokenType
+    dq, other = set(), set()
+    for tok in Dialect.get_or_raise(dialect).tokenize(sql):
+        if tok.token_type == TokenType.IDENTIFIER:
+            (dq if sql[tok.start] == '"' else other).add(tok.text.lower())
+    return dq, other
+
+
+def sqlite_dq_string_names(sql: str, tree: exp.Expression,
+                           schema: Optional[Dict[str, List[str]]],
+                           dialect: str = "sqlite", extra_known=()) -> set:
+    """[FIX-17] 返回本语句中应按 SQLite 双引号回退视为字符串的标识符(小写)。
+
+    条件(同时满足):
+      · 在原文中以双引号出现，且同名标识符没有以反引号或方括号出现
+        (回退只对双引号成立；反引号/方括号必是标识符)。
+      · 不是库中任何表的列名(大小写不敏感，同 SQLite 标识符规则)。
+      · 不是本语句定义的任何别名(SELECT 别名、CTE/派生表的列名表)。
+      · 不在 extra_known 中。AST 往返对比时传入另一侧以反引号/方括号出现的
+        名字：tables.json 偶有漏列(BIRD train app_store 的 `Last Updated`)，
+        gold 写反引号、编译器输出双引号，只看模式会把编译侧误判为字符串。
+    是否带表限定由调用方按节点判断(带限定的永远是列)。
+    schema 为空或非 SQLite 方言时返回空集，即不做消解。"""
+    if not schema or dialect != "sqlite":
+        return set()
+    dq, other = quoted_ident_names(sql, dialect)
+    if not dq:
+        return set()
+    known = {c.lower() for cols in schema.values() for c in cols}
+    known.update(n.lower() for n in extra_known)
+    for a in tree.find_all(exp.Alias):
+        if a.alias:
+            known.add(a.alias.lower())
+    for ta in tree.find_all(exp.TableAlias):
+        for c in ta.args.get("columns") or []:
+            known.add(c.name.lower())
+    return dq - other - known
+
+
+def is_sqlite_dq_string(node: exp.Expression, dq_strings: set) -> bool:
+    """[FIX-17] 该 Column 节点是否按 SQLite 双引号回退应为字符串。"""
+    return (bool(dq_strings) and isinstance(node, exp.Column) and not node.table
+            and isinstance(node.this, exp.Identifier)
+            and bool(node.this.args.get("quoted"))
+            and node.name.lower() in dq_strings)
+
+
 # ---------------------------------------------------------------- 对外主函数
 def schema_from_tables(db) -> Dict[str, List[str]]:
     """tables.json 的一个库 → {表名小写: [列名小写]}，供无表限定的列解析用。"""
@@ -722,20 +794,27 @@ def schema_from_tables(db) -> Dict[str, List[str]]:
     return out
 
 
-def sql_to_ir(sql: str, dialect: str = "sqlite", schema=None):
+def sql_to_ir(sql: str, dialect: str = "sqlite", schema=None,
+              sqlite_dq: bool = True):
     """返回 (ir, raw_events)。解析失败抛异常。
     向后兼容 v1 的二元返回；需要 notes 时用 sql_to_ir_ex。"""
-    ir, raw_events, _notes = sql_to_ir_ex(sql, dialect, schema)
+    ir, raw_events, _notes = sql_to_ir_ex(sql, dialect, schema, sqlite_dq)
     return ir, raw_events
 
 
-def sql_to_ir_ex(sql: str, dialect: str = "sqlite", schema=None):
+def sql_to_ir_ex(sql: str, dialect: str = "sqlite", schema=None,
+                 sqlite_dq: bool = True):
     """返回 (ir, raw_events, notes)。
 
     schema: {表名小写: [列名小写]}。传入后可把**无表限定**的列引用也解析到
     真实表名(实测占全部列引用的 15.9%)。不传则这些列保持无 table 字段,
-    L4 语法约束在它们上失效。"""
+    L4 语法约束在它们上失效。
+
+    sqlite_dq: [FIX-17] 按 SQLite 双引号回退把字符串值转为字面量(需 schema)。
+    False 复现 v4 行为(双引号取值保留为 quoted 列节点)。"""
     ctx = ConvertContext(schema=schema)
     tree = sqlglot.parse_one(sql, read=dialect)
+    if sqlite_dq:
+        ctx.dq_strings = sqlite_dq_string_names(sql, tree, schema, dialect)
     ir = conv_query(tree, ctx)
     return ir, ctx.raw_events, ctx.notes

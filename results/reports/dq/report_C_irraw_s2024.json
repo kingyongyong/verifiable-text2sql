@@ -1,0 +1,17 @@
+{
+ "name": "C_irraw_v7_s2024",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.4536553524804178,
+ "categories": {
+  "ok": 695,
+  "col_wrong_table": 122,
+  "result_mismatch": 658,
+  "col_not_exist": 27,
+  "parse_error": 11,
+  "exec_error": 5,
+  "static_invalid": 11,
+  "noncanonical": 3
+ }
+}

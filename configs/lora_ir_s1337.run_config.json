@@ -1,8 +1,8 @@
 {
- "model": "/root/autodl-tmp/models/models/Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/master",
- "data": "/root/autodl-tmp/data/sft_l4/ir_train.jsonl",
- "eval": "/root/autodl-tmp/data/sft_l4/ir_devin.jsonl",
- "out": "/root/autodl-tmp/out/lora_ir_l4_s1337",
+ "model": "/root/autodl-tmp/models/Qwen2.5-Coder-7B-Instruct",
+ "data": "/root/autodl-tmp/data/sft_l4_v7/ir_train.jsonl",
+ "eval": "/root/autodl-tmp/data/sft_l4_v7/ir_devin.jsonl",
+ "out": "/root/autodl-tmp/out/v7/lora_ir_v7_s1337",
  "lora_rank": 64,
  "lora_alpha": 128,
  "lora_dropout": 0.05,

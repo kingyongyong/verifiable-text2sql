@@ -1,7 +1,7 @@
 {
  "meta": {
   "data": "dev.json",
-  "elapsed_s": 540.2,
+  "elapsed_s": 1772.0,
   "sqlglot": "30.15.0"
  },
  "kind": {
@@ -107,8 +107,7 @@
     "OK": 703
    },
    "R3": {
-    "OK": 702,
-    "ERROR": 1
+    "OK": 703
    }
   },
   "column_mask": {
@@ -127,8 +126,7 @@
     "OK": 983
    },
    "R3": {
-    "OK": 982,
-    "ERROR": 1
+    "OK": 983
    }
   },
   "column_deny": {

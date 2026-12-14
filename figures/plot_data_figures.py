@@ -8,9 +8,9 @@
   eval_harness.py --sqlite-dq）：`results/reports/dq/report_*.detail.json`。
 - 图 3：Spider 6 组配置、3 个种子汇总。评测对每条样本只给出一个类别
   （首个失败的检查），各类互斥且相加为 N，故用 100% 堆叠条而非分组柱。
-- 图 4：三种子比较的误差线为跨种子 t 区间（df=2），与正文跨种子 t 检验
-  同口径；单次实验（BIRD 的 D−C，C 组只在种子 42 上训练评测）为配对
-  bootstrap 区间，与 agg_seeds.py 同法。
+- 图 4：误差线为跨种子 t 区间（df=2），与正文跨种子 t 检验同口径。
+  v7 起 BIRD 的 C 组也有 3 个种子，全部比较均为三种子；_single()（配对
+  bootstrap 区间）保留备用。
 - 图 6 读 `results/governance/gb_{bird,spider}_dev2.json`（govern_bench_rw.py 修复基线后的重跑产物）。
 
 灰度印刷约束：数据集靠形状区分（圆/方），结果类别靠明度与纹理区分。
@@ -110,17 +110,15 @@ def _three_seed(lo_g: str, hi_g: str, runs: dict) -> dict:
 
 def forest_data() -> list[tuple[str, str, dict, dict]]:
     # 公共分母取各数据集全部三种子运行（与表 3、supp_analysis.py 一致）
-    bird = {(g, s): _load(f"{BIRD_NAMES[g]}_{s}") for g in "ABDEF" for s in SEEDS}
+    bird = {(g, s): _load(f"{BIRD_NAMES[g]}_{s}") for g in "ABCDEF" for s in SEEDS}
     sp = {(g, s): _load(_sp_tag(g, s)) for g in "ABCDEF" for s in SEEDS}
     rows = [
         ("E − B", "主对比（均带修复）",
          _three_seed("B", "E", bird), _three_seed("B", "E", sp)),
         ("D − F", "表示差异（均带约束）",
          _three_seed("F", "D", bird), _three_seed("F", "D", sp)),
-        # BIRD 的 C 组为单次实验（种子 42）。C_irraw_s42 是 c_l4 的预测按表 3 同一口径
-        # （eval_harness --static-check）重新评分的结果，与表 3 的 D 组种子 42 配对。
         ("D − C", "约束作用（IR 侧）",
-         _single("C_irraw_s42", "D_irl4con_s42"), _three_seed("C", "D", sp)),
+         _three_seed("C", "D", bird), _three_seed("C", "D", sp)),
         ("F − A", "约束作用（SQL 侧）",
          _three_seed("A", "F", bird), _three_seed("A", "F", sp)),
         ("B − A", "修复增益（SQL 侧）",
@@ -155,10 +153,8 @@ def figure_forest() -> None:
     lx, ly = 60, 62
     c.items.append(f'<circle cx="{lx + 14}" cy="{ly}" r="13" fill="{BLUE}"/>')
     c.note(lx + 40, ly + 10, "BIRD dev：3 种子均值，误差线为跨种子 t 区间（df=2），小点为各种子", size=27, color=INK)
-    c.items.append(f'<circle cx="{lx + 14}" cy="{ly + 50}" r="11" fill="white" stroke="{BLUE}" stroke-width="4"/>')
-    c.note(lx + 40, ly + 60, "BIRD dev 单次实验（C 组仅种子 42）：误差线为配对 bootstrap 区间", size=27, color=INK)
-    c.items.append(f'<rect x="{lx + 1}" y="{ly + 87}" width="26" height="26" fill="{ORANGE}"/>')
-    c.note(lx + 40, ly + 110, "Spider dev：3 种子均值，误差线为跨种子 t 区间（df=2），小点为各种子", size=27, color=INK)
+    c.items.append(f'<rect x="{lx + 1}" y="{ly + 37}" width="26" height="26" fill="{ORANGE}"/>')
+    c.note(lx + 40, ly + 60, "Spider dev：3 种子均值，误差线为跨种子 t 区间（df=2），小点为各种子", size=27, color=INK)
 
     bottom = top + len(rows) * row_h
     # 隔行底纹先画，网格与零线画在其上，保证每行都能看到零线
@@ -210,8 +206,7 @@ def figure_forest() -> None:
                    f'{_fmt(d["mean"])}  [{_fmt(d["lo"])}, {_fmt(d["hi"])}]', size=28, color=INK)
 
     c.note(60, bottom + 140,
-           "按 SQLite 双引号语义评分；BIRD 分母 1532（剔除 2 条 gold 报错），Spider 分母 1034；"
-           "bootstrap 重采样 10000 次。",
+           "按 SQLite 双引号语义评分；BIRD 分母 1532（剔除 2 条 gold 报错），Spider 分母 1034。",
            size=26, limit=1680)
     c.save()
 

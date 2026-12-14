@@ -1,18 +1,17 @@
 {
- "name": "SP_C_irraw_s2024",
+ "name": "SP_C_irraw_v7_s2024",
  "n_total": 1034,
  "n_scored": 1034,
  "n_gold_broken": 0,
- "ex": 0.6750483558994197,
+ "ex": 0.6914893617021277,
  "categories": {
-  "ok": 698,
-  "result_mismatch": 182,
-  "static_invalid": 105,
-  "col_not_exist": 16,
-  "col_wrong_table": 27,
-  "exec_error": 1,
-  "parse_error": 2,
-  "noncanonical": 1,
-  "order_mismatch": 2
+  "ok": 715,
+  "result_mismatch": 160,
+  "static_invalid": 112,
+  "col_not_exist": 13,
+  "col_wrong_table": 26,
+  "noncanonical": 3,
+  "order_mismatch": 2,
+  "parse_error": 3
  }
 }

@@ -1,14 +1,14 @@
 {
- "name": "SP_E_irl4rep_s2024",
+ "name": "SP_E_irl4rep_v7_s2024",
  "n_total": 1034,
  "n_scored": 1034,
  "n_gold_broken": 0,
- "ex": 0.6992263056092843,
+ "ex": 0.7504835589941973,
  "categories": {
-  "ok": 723,
-  "result_mismatch": 259,
-  "static_invalid": 37,
-  "col_wrong_table": 13,
+  "ok": 776,
+  "result_mismatch": 207,
+  "static_invalid": 38,
+  "col_wrong_table": 11,
   "order_mismatch": 2
  }
 }

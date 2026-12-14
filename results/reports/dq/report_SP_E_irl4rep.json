@@ -1,14 +1,15 @@
 {
- "name": "SP_E_irl4rep",
+ "name": "SP_E_irl4rep_v7_s42",
  "n_total": 1034,
  "n_scored": 1034,
  "n_gold_broken": 0,
- "ex": 0.6934235976789168,
+ "ex": 0.7611218568665378,
  "categories": {
-  "ok": 717,
-  "result_mismatch": 269,
-  "static_invalid": 31,
-  "col_wrong_table": 15,
-  "order_mismatch": 2
+  "ok": 787,
+  "result_mismatch": 210,
+  "static_invalid": 26,
+  "col_wrong_table": 9,
+  "order_mismatch": 1,
+  "exec_error": 1
  }
 }

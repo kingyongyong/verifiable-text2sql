@@ -1,7 +1,7 @@
 {
  "meta": {
   "data": "dev.json",
-  "elapsed_s": 33.1,
+  "elapsed_s": 83.7,
   "sqlglot": "30.15.0"
  },
  "kind": {
@@ -4044,7 +4044,7 @@
     "db_id": "world_1",
     "idx": 755,
     "sql": "SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = \"English\" AND IsOfficial = \"T\" UNION SELECT * FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCo",
-    "out": "SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\") UNION SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Co"
+    "out": "SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE (T2.Language = 'English' AND T2.IsOfficial = 'T') UNION SELECT * FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Co"
    }
   ]
  }

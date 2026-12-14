@@ -14321,13 +14321,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Country\nFROM AIRLINES\nWHERE AIRLINES.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT AIRLINES.Country\nFROM AIRLINES\nWHERE AIRLINES.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -14369,13 +14368,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Country\nFROM AIRLINES\nWHERE AIRLINES.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT AIRLINES.Country\nFROM AIRLINES\nWHERE AIRLINES.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -14417,13 +14415,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -14465,13 +14462,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -14520,13 +14516,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "USA",
-     "quoted": true
+     "expr": "literal",
+     "value": "USA"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Airline, AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Country = \"USA\"",
+  "gen_sql": "SELECT AIRLINES.Airline, AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Country = 'USA'",
   "exec_note": "rows=12/12"
  },
  {
@@ -14575,13 +14570,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "USA",
-     "quoted": true
+     "expr": "literal",
+     "value": "USA"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Airline, AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Country = \"USA\"",
+  "gen_sql": "SELECT AIRLINES.Airline, AIRLINES.Abbreviation\nFROM AIRLINES\nWHERE AIRLINES.Country = 'USA'",
   "exec_note": "rows=12/12"
  },
  {
@@ -14630,13 +14624,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Anthony",
-     "quoted": true
+     "expr": "literal",
+     "value": "Anthony"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportCode, AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.city = \"Anthony\"",
+  "gen_sql": "SELECT AIRPORTS.AirportCode, AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.city = 'Anthony'",
   "exec_note": "rows=0/0"
  },
  {
@@ -14685,13 +14678,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Anthony",
-     "quoted": true
+     "expr": "literal",
+     "value": "Anthony"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportCode, AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.city = \"Anthony\"",
+  "gen_sql": "SELECT AIRPORTS.AirportCode, AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.city = 'Anthony'",
   "exec_note": "rows=0/0"
  },
  {
@@ -14961,13 +14953,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "UAL",
-     "quoted": true
+     "expr": "literal",
+     "value": "UAL"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Airline\nFROM AIRLINES\nWHERE AIRLINES.Abbreviation = \"UAL\"",
+  "gen_sql": "SELECT AIRLINES.Airline\nFROM AIRLINES\nWHERE AIRLINES.Abbreviation = 'UAL'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15009,13 +15000,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "UAL",
-     "quoted": true
+     "expr": "literal",
+     "value": "UAL"
     }
    }
   },
-  "gen_sql": "SELECT AIRLINES.Airline\nFROM AIRLINES\nWHERE AIRLINES.Abbreviation = \"UAL\"",
+  "gen_sql": "SELECT AIRLINES.Airline\nFROM AIRLINES\nWHERE AIRLINES.Abbreviation = 'UAL'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15061,13 +15051,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "USA",
-     "quoted": true
+     "expr": "literal",
+     "value": "USA"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES\nWHERE AIRLINES.Country = \"USA\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES\nWHERE AIRLINES.Country = 'USA'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15113,13 +15102,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "USA",
-     "quoted": true
+     "expr": "literal",
+     "value": "USA"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES\nWHERE AIRLINES.Country = \"USA\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES\nWHERE AIRLINES.Country = 'USA'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15168,13 +15156,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Alton",
-     "quoted": true
+     "expr": "literal",
+     "value": "Alton"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.City, AIRPORTS.Country\nFROM AIRPORTS\nWHERE AIRPORTS.AirportName = \"Alton\"",
+  "gen_sql": "SELECT AIRPORTS.City, AIRPORTS.Country\nFROM AIRPORTS\nWHERE AIRPORTS.AirportName = 'Alton'",
   "exec_note": "rows=0/0"
  },
  {
@@ -15223,13 +15210,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Alton",
-     "quoted": true
+     "expr": "literal",
+     "value": "Alton"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.City, AIRPORTS.Country\nFROM AIRPORTS\nWHERE AIRPORTS.AirportName = \"Alton\"",
+  "gen_sql": "SELECT AIRPORTS.City, AIRPORTS.Country\nFROM AIRPORTS\nWHERE AIRPORTS.AirportName = 'Alton'",
   "exec_note": "rows=0/0"
  },
  {
@@ -15271,13 +15257,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AKO",
-     "quoted": true
+     "expr": "literal",
+     "value": "AKO"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.AirportCode = \"AKO\"",
+  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.AirportCode = 'AKO'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15319,13 +15304,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AKO",
-     "quoted": true
+     "expr": "literal",
+     "value": "AKO"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.AirportCode = \"AKO\"",
+  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.AirportCode = 'AKO'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15367,13 +15351,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.City = \"Aberdeen\"",
+  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -15415,13 +15398,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.City = \"Aberdeen\"",
+  "gen_sql": "SELECT AIRPORTS.AirportName\nFROM AIRPORTS\nWHERE AIRPORTS.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -15467,13 +15449,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = 'APG'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15519,13 +15500,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = 'APG'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15571,13 +15551,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "ATO",
-     "quoted": true
+     "expr": "literal",
+     "value": "ATO"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = \"ATO\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = 'ATO'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15623,13 +15602,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "ATO",
-     "quoted": true
+     "expr": "literal",
+     "value": "ATO"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = \"ATO\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = 'ATO'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15699,13 +15677,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15775,13 +15752,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15851,13 +15827,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=1/1"
  },
  {
@@ -15927,13 +15902,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=1/1"
  },
  {
@@ -16030,9 +16004,8 @@
        "table": "AIRPORTS"
       },
       "right": {
-       "expr": "column",
-       "name": "Ashley",
-       "quoted": true
+       "expr": "literal",
+       "value": "Ashley"
       }
      },
      {
@@ -16045,15 +16018,14 @@
        "occ": 1
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRPORTS AS T3 ON T1.SourceAirport = T3.AirportCode\nWHERE (T2.City = \"Ashley\" AND T3.City = \"Aberdeen\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRPORTS AS T3 ON T1.SourceAirport = T3.AirportCode\nWHERE (T2.City = 'Ashley' AND T3.City = 'Aberdeen')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16150,9 +16122,8 @@
        "table": "AIRPORTS"
       },
       "right": {
-       "expr": "column",
-       "name": "Ashley",
-       "quoted": true
+       "expr": "literal",
+       "value": "Ashley"
       }
      },
      {
@@ -16165,15 +16136,14 @@
        "occ": 1
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRPORTS AS T3 ON T1.SourceAirport = T3.AirportCode\nWHERE (T2.City = \"Ashley\" AND T3.City = \"Aberdeen\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRPORTS AS T3 ON T1.SourceAirport = T3.AirportCode\nWHERE (T2.City = 'Ashley' AND T3.City = 'Aberdeen')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16243,13 +16213,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T1.Airline = T2.uid\nWHERE T2.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T1.Airline = T2.uid\nWHERE T2.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -16319,13 +16288,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "JetBlue Airways",
-     "quoted": true
+     "expr": "literal",
+     "value": "JetBlue Airways"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T1.Airline = T2.uid\nWHERE T2.Airline = \"JetBlue Airways\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T1.Airline = T2.uid\nWHERE T2.Airline = 'JetBlue Airways'",
   "exec_note": "rows=1/1"
  },
  {
@@ -16398,9 +16366,8 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      },
      {
@@ -16412,15 +16379,14 @@
        "table": "FLIGHTS"
       },
       "right": {
-       "expr": "column",
-       "name": "ASY",
-       "quoted": true
+       "expr": "literal",
+       "value": "ASY"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = \"United Airlines\" AND T2.DestAirport = \"ASY\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = 'United Airlines' AND T2.DestAirport = 'ASY')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16493,9 +16459,8 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      },
      {
@@ -16507,15 +16472,14 @@
        "table": "FLIGHTS"
       },
       "right": {
-       "expr": "column",
-       "name": "ASY",
-       "quoted": true
+       "expr": "literal",
+       "value": "ASY"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = \"United Airlines\" AND T2.DestAirport = \"ASY\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = 'United Airlines' AND T2.DestAirport = 'ASY')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16588,9 +16552,8 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      },
      {
@@ -16602,15 +16565,14 @@
        "table": "FLIGHTS"
       },
       "right": {
-       "expr": "column",
-       "name": "AHD",
-       "quoted": true
+       "expr": "literal",
+       "value": "AHD"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = \"United Airlines\" AND T2.SourceAirport = \"AHD\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = 'United Airlines' AND T2.SourceAirport = 'AHD')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16683,9 +16645,8 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      },
      {
@@ -16697,15 +16658,14 @@
        "table": "FLIGHTS"
       },
       "right": {
-       "expr": "column",
-       "name": "AHD",
-       "quoted": true
+       "expr": "literal",
+       "value": "AHD"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = \"United Airlines\" AND T2.SourceAirport = \"AHD\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T2.Airline = T1.uid\nWHERE (T1.Airline = 'United Airlines' AND T2.SourceAirport = 'AHD')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16801,9 +16761,8 @@
        "table": "AIRPORTS"
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      },
      {
@@ -16815,15 +16774,14 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRLINES AS T3 ON T3.uid = T1.Airline\nWHERE (T2.City = \"Aberdeen\" AND T3.Airline = \"United Airlines\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRLINES AS T3 ON T3.uid = T1.Airline\nWHERE (T2.City = 'Aberdeen' AND T3.Airline = 'United Airlines')",
   "exec_note": "rows=1/1"
  },
  {
@@ -16919,9 +16877,8 @@
        "table": "AIRPORTS"
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      },
      {
@@ -16933,15 +16890,14 @@
        "table": "AIRLINES"
       },
       "right": {
-       "expr": "column",
-       "name": "United Airlines",
-       "quoted": true
+       "expr": "literal",
+       "value": "United Airlines"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRLINES AS T3 ON T3.uid = T1.Airline\nWHERE (T2.City = \"Aberdeen\" AND T3.Airline = \"United Airlines\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode INNER JOIN AIRLINES AS T3 ON T3.uid = T1.Airline\nWHERE (T2.City = 'Aberdeen' AND T3.Airline = 'United Airlines')",
   "exec_note": "rows=1/1"
  },
  {
@@ -18057,13 +18013,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AHD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AHD"
     }
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"AHD\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'AHD'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18129,13 +18084,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AHD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AHD"
     }
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"AHD\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'AHD'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18201,13 +18155,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AHD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AHD"
     }
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.DestAirport = \"AHD\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.DestAirport = 'AHD'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18273,13 +18226,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "AHD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AHD"
     }
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.DestAirport = \"AHD\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.DestAirport = 'AHD'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18350,9 +18302,8 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "APG",
-        "quoted": true
+        "expr": "literal",
+        "value": "APG"
        }
       }
      },
@@ -18404,16 +18355,15 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "CVO",
-        "quoted": true
+        "expr": "literal",
+        "value": "CVO"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"APG\" INTERSECT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"CVO\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'APG' INTERSECT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'CVO'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18484,9 +18434,8 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "APG",
-        "quoted": true
+        "expr": "literal",
+        "value": "APG"
        }
       }
      },
@@ -18538,16 +18487,15 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "CVO",
-        "quoted": true
+        "expr": "literal",
+        "value": "CVO"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"APG\" INTERSECT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"CVO\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'APG' INTERSECT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'CVO'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18618,9 +18566,8 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "CVO",
-        "quoted": true
+        "expr": "literal",
+        "value": "CVO"
        }
       }
      },
@@ -18672,16 +18619,15 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "APG",
-        "quoted": true
+        "expr": "literal",
+        "value": "APG"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"CVO\" EXCEPT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'CVO' EXCEPT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -18752,9 +18698,8 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "CVO",
-        "quoted": true
+        "expr": "literal",
+        "value": "CVO"
        }
       }
      },
@@ -18806,16 +18751,15 @@
         "table": "FLIGHTS"
        },
        "right": {
-        "expr": "column",
-        "name": "APG",
-        "quoted": true
+        "expr": "literal",
+        "value": "APG"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"CVO\" EXCEPT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'CVO' EXCEPT SELECT T1.Airline\nFROM AIRLINES AS T1 INNER JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T2.SourceAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19209,13 +19153,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "United Airlines",
-     "quoted": true
+     "expr": "literal",
+     "value": "United Airlines"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T2.uid = T1.Airline\nWHERE T2.Airline = \"United Airlines\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T2.uid = T1.Airline\nWHERE T2.Airline = 'United Airlines'",
   "exec_note": "rows=100/100"
  },
  {
@@ -19281,13 +19224,12 @@
      "table": "AIRLINES"
     },
     "right": {
-     "expr": "column",
-     "name": "United Airlines",
-     "quoted": true
+     "expr": "literal",
+     "value": "United Airlines"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T2.uid = T1.Airline\nWHERE T2.Airline = \"United Airlines\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRLINES AS T2 ON T2.uid = T1.Airline\nWHERE T2.Airline = 'United Airlines'",
   "exec_note": "rows=100/100"
  },
  {
@@ -19329,13 +19271,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19377,13 +19318,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = \"APG\"",
+  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.SourceAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19425,13 +19365,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = \"APG\"",
+  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19473,13 +19412,12 @@
      "table": "FLIGHTS"
     },
     "right": {
-     "expr": "column",
-     "name": "APG",
-     "quoted": true
+     "expr": "literal",
+     "value": "APG"
     }
    }
   },
-  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = \"APG\"",
+  "gen_sql": "SELECT FLIGHTS.FlightNo\nFROM FLIGHTS\nWHERE FLIGHTS.DestAirport = 'APG'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19545,13 +19483,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19617,13 +19554,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.SourceAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19689,13 +19625,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19761,13 +19696,12 @@
      "table": "AIRPORTS"
     },
     "right": {
-     "expr": "column",
-     "name": "Aberdeen",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aberdeen"
     }
    }
   },
-  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = \"Aberdeen\"",
+  "gen_sql": "SELECT T1.FlightNo\nFROM FLIGHTS AS T1 INNER JOIN AIRPORTS AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE T2.City = 'Aberdeen'",
   "exec_note": "rows=0/0"
  },
  {
@@ -19840,9 +19774,8 @@
        "table": "Airports"
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      },
      {
@@ -19854,15 +19787,14 @@
        "table": "Airports"
       },
       "right": {
-       "expr": "column",
-       "name": "Abilene",
-       "quoted": true
+       "expr": "literal",
+       "value": "Abilene"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Flights AS T1 INNER JOIN Airports AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE (T2.city = \"Aberdeen\" OR T2.city = \"Abilene\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM Flights AS T1 INNER JOIN Airports AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE (T2.city = 'Aberdeen' OR T2.city = 'Abilene')",
   "exec_note": "rows=1/1"
  },
  {
@@ -19935,9 +19867,8 @@
        "table": "Airports"
       },
       "right": {
-       "expr": "column",
-       "name": "Aberdeen",
-       "quoted": true
+       "expr": "literal",
+       "value": "Aberdeen"
       }
      },
      {
@@ -19949,15 +19880,14 @@
        "table": "Airports"
       },
       "right": {
-       "expr": "column",
-       "name": "Abilene",
-       "quoted": true
+       "expr": "literal",
+       "value": "Abilene"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Flights AS T1 INNER JOIN Airports AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE (T2.city = \"Aberdeen\" OR T2.city = \"Abilene\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM Flights AS T1 INNER JOIN Airports AS T2 ON T1.DestAirport = T2.AirportCode\nWHERE (T2.city = 'Aberdeen' OR T2.city = 'Abilene')",
   "exec_note": "rows=1/1"
  },
  {
@@ -22560,13 +22490,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "%w%",
-     "quoted": true
+     "expr": "literal",
+     "value": "%w%"
     }
    }
   },
-  "gen_sql": "SELECT Documents.document_name, Documents.template_id\nFROM Documents\nWHERE Documents.Document_Description LIKE \"%w%\"",
+  "gen_sql": "SELECT Documents.document_name, Documents.template_id\nFROM Documents\nWHERE Documents.Document_Description LIKE '%w%'",
   "exec_note": "rows=2/2"
  },
  {
@@ -22615,13 +22544,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "%w%",
-     "quoted": true
+     "expr": "literal",
+     "value": "%w%"
     }
    }
   },
-  "gen_sql": "SELECT Documents.document_name, Documents.template_id\nFROM Documents\nWHERE Documents.Document_Description LIKE \"%w%\"",
+  "gen_sql": "SELECT Documents.document_name, Documents.template_id\nFROM Documents\nWHERE Documents.Document_Description LIKE '%w%'",
   "exec_note": "rows=2/2"
  },
  {
@@ -22677,13 +22605,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Robbin CV",
-     "quoted": true
+     "expr": "literal",
+     "value": "Robbin CV"
     }
    }
   },
-  "gen_sql": "SELECT Documents.document_id, Documents.template_id, Documents.Document_Description\nFROM Documents\nWHERE Documents.document_name = \"Robbin CV\"",
+  "gen_sql": "SELECT Documents.document_id, Documents.template_id, Documents.Document_Description\nFROM Documents\nWHERE Documents.document_name = 'Robbin CV'",
   "exec_note": "rows=1/1"
  },
  {
@@ -22739,13 +22666,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Robbin CV",
-     "quoted": true
+     "expr": "literal",
+     "value": "Robbin CV"
     }
    }
   },
-  "gen_sql": "SELECT Documents.document_id, Documents.template_id, Documents.Document_Description\nFROM Documents\nWHERE Documents.document_name = \"Robbin CV\"",
+  "gen_sql": "SELECT Documents.document_id, Documents.template_id, Documents.Document_Description\nFROM Documents\nWHERE Documents.document_name = 'Robbin CV'",
   "exec_note": "rows=1/1"
  },
  {
@@ -23774,9 +23700,8 @@
        "table": "Templates"
       },
       "right": {
-       "expr": "column",
-       "name": "PP",
-       "quoted": true
+       "expr": "literal",
+       "value": "PP"
       }
      },
      {
@@ -23788,15 +23713,14 @@
        "table": "Templates"
       },
       "right": {
-       "expr": "column",
-       "name": "PPT",
-       "quoted": true
+       "expr": "literal",
+       "value": "PPT"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT Templates.template_id\nFROM Templates\nWHERE (Templates.template_type_code = \"PP\" OR Templates.template_type_code = \"PPT\")",
+  "gen_sql": "SELECT Templates.template_id\nFROM Templates\nWHERE (Templates.template_type_code = 'PP' OR Templates.template_type_code = 'PPT')",
   "exec_note": "rows=9/9"
  },
  {
@@ -23841,9 +23765,8 @@
        "table": "Templates"
       },
       "right": {
-       "expr": "column",
-       "name": "PP",
-       "quoted": true
+       "expr": "literal",
+       "value": "PP"
       }
      },
      {
@@ -23855,15 +23778,14 @@
        "table": "Templates"
       },
       "right": {
-       "expr": "column",
-       "name": "PPT",
-       "quoted": true
+       "expr": "literal",
+       "value": "PPT"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT Templates.template_id\nFROM Templates\nWHERE (Templates.template_type_code = \"PP\" OR Templates.template_type_code = \"PPT\")",
+  "gen_sql": "SELECT Templates.template_id\nFROM Templates\nWHERE (Templates.template_type_code = 'PP' OR Templates.template_type_code = 'PPT')",
   "exec_note": "rows=9/9"
  },
  {
@@ -23909,13 +23831,12 @@
      "table": "Templates"
     },
     "right": {
-     "expr": "column",
-     "name": "CV",
-     "quoted": true
+     "expr": "literal",
+     "value": "CV"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Templates\nWHERE Templates.template_type_code = \"CV\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Templates\nWHERE Templates.template_type_code = 'CV'",
   "exec_note": "rows=1/1"
  },
  {
@@ -23961,13 +23882,12 @@
      "table": "Templates"
     },
     "right": {
-     "expr": "column",
-     "name": "CV",
-     "quoted": true
+     "expr": "literal",
+     "value": "CV"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Templates\nWHERE Templates.template_type_code = \"CV\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Templates\nWHERE Templates.template_type_code = 'CV'",
   "exec_note": "rows=1/1"
  },
  {
@@ -24567,13 +24487,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Data base",
-     "quoted": true
+     "expr": "literal",
+     "value": "Data base"
     }
    }
   },
-  "gen_sql": "SELECT T1.template_type_code\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T2.document_name = \"Data base\"",
+  "gen_sql": "SELECT T1.template_type_code\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T2.document_name = 'Data base'",
   "exec_note": "rows=1/1"
  },
  {
@@ -24639,13 +24558,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Data base",
-     "quoted": true
+     "expr": "literal",
+     "value": "Data base"
     }
    }
   },
-  "gen_sql": "SELECT T1.template_type_code\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T2.document_name = \"Data base\"",
+  "gen_sql": "SELECT T1.template_type_code\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T2.document_name = 'Data base'",
   "exec_note": "rows=1/1"
  },
  {
@@ -24711,13 +24629,12 @@
      "table": "Templates"
     },
     "right": {
-     "expr": "column",
-     "name": "BK",
-     "quoted": true
+     "expr": "literal",
+     "value": "BK"
     }
    }
   },
-  "gen_sql": "SELECT T2.document_name\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T1.template_type_code = \"BK\"",
+  "gen_sql": "SELECT T2.document_name\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T1.template_type_code = 'BK'",
   "exec_note": "rows=5/5"
  },
  {
@@ -24783,13 +24700,12 @@
      "table": "Templates"
     },
     "right": {
-     "expr": "column",
-     "name": "BK",
-     "quoted": true
+     "expr": "literal",
+     "value": "BK"
     }
    }
   },
-  "gen_sql": "SELECT T2.document_name\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T1.template_type_code = \"BK\"",
+  "gen_sql": "SELECT T2.document_name\nFROM Templates AS T1 INNER JOIN Documents AS T2 ON T1.template_id = T2.template_id\nWHERE T1.template_type_code = 'BK'",
   "exec_note": "rows=5/5"
  },
  {
@@ -25389,13 +25305,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "AD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AD"
     }
    }
   },
-  "gen_sql": "SELECT Ref_template_types.template_type_description\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_code = \"AD\"",
+  "gen_sql": "SELECT Ref_template_types.template_type_description\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_code = 'AD'",
   "exec_note": "rows=1/1"
  },
  {
@@ -25437,13 +25352,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "AD",
-     "quoted": true
+     "expr": "literal",
+     "value": "AD"
     }
    }
   },
-  "gen_sql": "SELECT Ref_template_types.template_type_description\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_code = \"AD\"",
+  "gen_sql": "SELECT Ref_template_types.template_type_description\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_code = 'AD'",
   "exec_note": "rows=1/1"
  },
  {
@@ -25485,13 +25399,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "Book",
-     "quoted": true
+     "expr": "literal",
+     "value": "Book"
     }
    }
   },
-  "gen_sql": "SELECT Ref_template_types.template_type_code\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_description = \"Book\"",
+  "gen_sql": "SELECT Ref_template_types.template_type_code\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_description = 'Book'",
   "exec_note": "rows=1/1"
  },
  {
@@ -25533,13 +25446,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "Book",
-     "quoted": true
+     "expr": "literal",
+     "value": "Book"
     }
    }
   },
-  "gen_sql": "SELECT Ref_template_types.template_type_code\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_description = \"Book\"",
+  "gen_sql": "SELECT Ref_template_types.template_type_code\nFROM Ref_template_types\nWHERE Ref_template_types.template_type_description = 'Book'",
   "exec_note": "rows=1/1"
  },
  {
@@ -25769,13 +25681,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "Presentation",
-     "quoted": true
+     "expr": "literal",
+     "value": "Presentation"
     }
    }
   },
-  "gen_sql": "SELECT T2.template_id\nFROM Ref_template_types AS T1 INNER JOIN Templates AS T2 ON T1.template_type_code = T2.template_type_code\nWHERE T1.template_type_description = \"Presentation\"",
+  "gen_sql": "SELECT T2.template_id\nFROM Ref_template_types AS T1 INNER JOIN Templates AS T2 ON T1.template_type_code = T2.template_type_code\nWHERE T1.template_type_description = 'Presentation'",
   "exec_note": "rows=3/3"
  },
  {
@@ -25841,13 +25752,12 @@
      "table": "Ref_template_types"
     },
     "right": {
-     "expr": "column",
-     "name": "Presentation",
-     "quoted": true
+     "expr": "literal",
+     "value": "Presentation"
     }
    }
   },
-  "gen_sql": "SELECT T2.template_id\nFROM Ref_template_types AS T1 INNER JOIN Templates AS T2 ON T1.template_type_code = T2.template_type_code\nWHERE T1.template_type_description = \"Presentation\"",
+  "gen_sql": "SELECT T2.template_id\nFROM Ref_template_types AS T1 INNER JOIN Templates AS T2 ON T1.template_type_code = T2.template_type_code\nWHERE T1.template_type_description = 'Presentation'",
   "exec_note": "rows=3/3"
  },
  {
@@ -26389,13 +26299,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Customer reviews",
-     "quoted": true
+     "expr": "literal",
+     "value": "Customer reviews"
     }
    }
   },
-  "gen_sql": "SELECT T1.paragraph_text\nFROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.document_id\nWHERE T2.document_name = \"Customer reviews\"",
+  "gen_sql": "SELECT T1.paragraph_text\nFROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.document_id\nWHERE T2.document_name = 'Customer reviews'",
   "exec_note": "rows=3/3"
  },
  {
@@ -26461,13 +26370,12 @@
      "table": "Documents"
     },
     "right": {
-     "expr": "column",
-     "name": "Customer reviews",
-     "quoted": true
+     "expr": "literal",
+     "value": "Customer reviews"
     }
    }
   },
-  "gen_sql": "SELECT T1.paragraph_text\nFROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.document_id\nWHERE T2.document_name = \"Customer reviews\"",
+  "gen_sql": "SELECT T1.paragraph_text\nFROM Paragraphs AS T1 INNER JOIN Documents AS T2 ON T1.document_id = T2.document_id\nWHERE T2.document_name = 'Customer reviews'",
   "exec_note": "rows=3/3"
  },
  {
@@ -27737,13 +27645,12 @@
      "table": "teacher"
     },
     "right": {
-     "expr": "column",
-     "name": "little lever urban district",
-     "quoted": true
+     "expr": "literal",
+     "value": "little lever urban district"
     }
    }
   },
-  "gen_sql": "SELECT teacher.name\nFROM teacher\nWHERE teacher.hometown != \"little lever urban district\"",
+  "gen_sql": "SELECT teacher.name\nFROM teacher\nWHERE teacher.hometown != 'little lever urban district'",
   "exec_note": "rows=7/7"
  },
  {
@@ -27785,13 +27692,12 @@
      "table": "teacher"
     },
     "right": {
-     "expr": "column",
-     "name": "little lever urban district",
-     "quoted": true
+     "expr": "literal",
+     "value": "little lever urban district"
     }
    }
   },
-  "gen_sql": "SELECT teacher.name\nFROM teacher\nWHERE teacher.hometown != \"little lever urban district\"",
+  "gen_sql": "SELECT teacher.name\nFROM teacher\nWHERE teacher.hometown != 'little lever urban district'",
   "exec_note": "rows=7/7"
  },
  {
@@ -28804,13 +28710,12 @@
      "table": "course"
     },
     "right": {
-     "expr": "column",
-     "name": "Math",
-     "quoted": true
+     "expr": "literal",
+     "value": "Math"
     }
    }
   },
-  "gen_sql": "SELECT T3.Name\nFROM course_arrange AS T1 INNER JOIN course AS T2 ON T1.Course_ID = T2.Course_ID INNER JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID\nWHERE T2.Course = \"Math\"",
+  "gen_sql": "SELECT T3.Name\nFROM course_arrange AS T1 INNER JOIN course AS T2 ON T1.Course_ID = T2.Course_ID INNER JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID\nWHERE T2.Course = 'Math'",
   "exec_note": "rows=2/2"
  },
  {
@@ -28899,13 +28804,12 @@
      "table": "course"
     },
     "right": {
-     "expr": "column",
-     "name": "Math",
-     "quoted": true
+     "expr": "literal",
+     "value": "Math"
     }
    }
   },
-  "gen_sql": "SELECT T3.Name\nFROM course_arrange AS T1 INNER JOIN course AS T2 ON T1.Course_ID = T2.Course_ID INNER JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID\nWHERE T2.Course = \"Math\"",
+  "gen_sql": "SELECT T3.Name\nFROM course_arrange AS T1 INNER JOIN course AS T2 ON T1.Course_ID = T2.Course_ID INNER JOIN teacher AS T3 ON T1.Teacher_ID = T3.Teacher_ID\nWHERE T2.Course = 'Math'",
   "exec_note": "rows=2/2"
  },
  {
@@ -40973,13 +40877,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "Ben Jones",
-     "quoted": true
+     "expr": "literal",
+     "value": "Ben Jones"
     }
    }
   },
-  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE Cartoon.Directed_by = \"Ben Jones\"",
+  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE Cartoon.Directed_by = 'Ben Jones'",
   "exec_note": "rows=4/4"
  },
  {
@@ -41021,13 +40924,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "Ben Jones",
-     "quoted": true
+     "expr": "literal",
+     "value": "Ben Jones"
     }
    }
   },
-  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE Cartoon.Directed_by = \"Ben Jones\"",
+  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE Cartoon.Directed_by = 'Ben Jones'",
   "exec_note": "rows=4/4"
  },
  {
@@ -41073,13 +40975,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "Joseph Kuhr",
-     "quoted": true
+     "expr": "literal",
+     "value": "Joseph Kuhr"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Cartoon\nWHERE Cartoon.Written_by = \"Joseph Kuhr\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Cartoon\nWHERE Cartoon.Written_by = 'Joseph Kuhr'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41125,13 +41026,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "Joseph Kuhr",
-     "quoted": true
+     "expr": "literal",
+     "value": "Joseph Kuhr"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Cartoon\nWHERE Cartoon.Written_by = \"Joseph Kuhr\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Cartoon\nWHERE Cartoon.Written_by = 'Joseph Kuhr'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41278,9 +41178,8 @@
        "table": "Cartoon"
       },
       "right": {
-       "expr": "column",
-       "name": "Ben Jones",
-       "quoted": true
+       "expr": "literal",
+       "value": "Ben Jones"
       }
      },
      {
@@ -41292,15 +41191,14 @@
        "table": "Cartoon"
       },
       "right": {
-       "expr": "column",
-       "name": "Brandon Vietti",
-       "quoted": true
+       "expr": "literal",
+       "value": "Brandon Vietti"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE (Cartoon.Directed_by = \"Ben Jones\" OR Cartoon.Directed_by = \"Brandon Vietti\")",
+  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE (Cartoon.Directed_by = 'Ben Jones' OR Cartoon.Directed_by = 'Brandon Vietti')",
   "exec_note": "rows=8/8"
  },
  {
@@ -41345,9 +41243,8 @@
        "table": "Cartoon"
       },
       "right": {
-       "expr": "column",
-       "name": "Ben Jones",
-       "quoted": true
+       "expr": "literal",
+       "value": "Ben Jones"
       }
      },
      {
@@ -41359,15 +41256,14 @@
        "table": "Cartoon"
       },
       "right": {
-       "expr": "column",
-       "name": "Brandon Vietti",
-       "quoted": true
+       "expr": "literal",
+       "value": "Brandon Vietti"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE (Cartoon.Directed_by = \"Ben Jones\" OR Cartoon.Directed_by = \"Brandon Vietti\")",
+  "gen_sql": "SELECT Cartoon.Title\nFROM Cartoon\nWHERE (Cartoon.Directed_by = 'Ben Jones' OR Cartoon.Directed_by = 'Brandon Vietti')",
   "exec_note": "rows=8/8"
  },
  {
@@ -41653,13 +41549,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.Content\nFROM TV_Channel\nWHERE TV_Channel.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT TV_Channel.Content\nFROM TV_Channel\nWHERE TV_Channel.series_name = 'Sky Radio'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41701,13 +41596,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.Content\nFROM TV_Channel\nWHERE TV_Channel.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT TV_Channel.Content\nFROM TV_Channel\nWHERE TV_Channel.series_name = 'Sky Radio'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41749,13 +41643,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE TV_Channel.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE TV_Channel.series_name = 'Sky Radio'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41797,13 +41690,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE TV_Channel.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT TV_Channel.Package_Option\nFROM TV_Channel\nWHERE TV_Channel.series_name = 'Sky Radio'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41849,13 +41741,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM TV_Channel\nWHERE TV_Channel.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM TV_Channel\nWHERE TV_Channel.LANGUAGE = 'English'",
   "exec_note": "rows=1/1"
  },
  {
@@ -41901,13 +41792,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM TV_Channel\nWHERE TV_Channel.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM TV_Channel\nWHERE TV_Channel.LANGUAGE = 'English'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42211,13 +42101,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "The Rise of the Blue Beetle!",
-     "quoted": true
+     "expr": "literal",
+     "value": "The Rise of the Blue Beetle!"
     }
    }
   },
-  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T2.Title = \"The Rise of the Blue Beetle!\"",
+  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T2.Title = 'The Rise of the Blue Beetle!'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42283,13 +42172,12 @@
      "table": "Cartoon"
     },
     "right": {
-     "expr": "column",
-     "name": "The Rise of the Blue Beetle!",
-     "quoted": true
+     "expr": "literal",
+     "value": "The Rise of the Blue Beetle!"
     }
    }
   },
-  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T2.Title = \"The Rise of the Blue Beetle!\"",
+  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T2.Title = 'The Rise of the Blue Beetle!'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42355,13 +42243,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT T2.Title\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT T2.Title\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = 'Sky Radio'",
   "exec_note": "rows=2/2"
  },
  {
@@ -42427,13 +42314,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT T2.Title\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT T2.Title\nFROM TV_Channel AS T1 INNER JOIN Cartoon AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = 'Sky Radio'",
   "exec_note": "rows=2/2"
  },
  {
@@ -42773,13 +42659,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT TV_series.Air_Date\nFROM TV_series\nWHERE TV_series.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT TV_series.Air_Date\nFROM TV_series\nWHERE TV_series.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42821,13 +42706,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT TV_series.Air_Date\nFROM TV_series\nWHERE TV_series.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT TV_series.Air_Date\nFROM TV_series\nWHERE TV_series.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42869,13 +42753,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT TV_series.Weekly_Rank\nFROM TV_series\nWHERE TV_series.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT TV_series.Weekly_Rank\nFROM TV_series\nWHERE TV_series.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42917,13 +42800,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT TV_series.Weekly_Rank\nFROM TV_series\nWHERE TV_series.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT TV_series.Weekly_Rank\nFROM TV_series\nWHERE TV_series.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -42989,13 +42871,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T2.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T2.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -43061,13 +42942,12 @@
      "table": "TV_series"
     },
     "right": {
-     "expr": "column",
-     "name": "A Love of a Lifetime",
-     "quoted": true
+     "expr": "literal",
+     "value": "A Love of a Lifetime"
     }
    }
   },
-  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T2.Episode = \"A Love of a Lifetime\"",
+  "gen_sql": "SELECT T1.series_name\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T2.Episode = 'A Love of a Lifetime'",
   "exec_note": "rows=1/1"
  },
  {
@@ -43133,13 +43013,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT T2.Episode\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT T2.Episode\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = 'Sky Radio'",
   "exec_note": "rows=2/2"
  },
  {
@@ -43205,13 +43084,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "Sky Radio",
-     "quoted": true
+     "expr": "literal",
+     "value": "Sky Radio"
     }
    }
   },
-  "gen_sql": "SELECT T2.Episode\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = \"Sky Radio\"",
+  "gen_sql": "SELECT T2.Episode\nFROM TV_Channel AS T1 INNER JOIN TV_series AS T2 ON T1.id = T2.Channel\nWHERE T1.series_name = 'Sky Radio'",
   "exec_note": "rows=2/2"
  },
  {
@@ -43468,13 +43346,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "yes",
-     "quoted": true
+     "expr": "literal",
+     "value": "yes"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.package_option, TV_Channel.series_name\nFROM TV_Channel\nWHERE TV_Channel.hight_definition_TV = \"yes\"",
+  "gen_sql": "SELECT TV_Channel.package_option, TV_Channel.series_name\nFROM TV_Channel\nWHERE TV_Channel.hight_definition_TV = 'yes'",
   "exec_note": "rows=1/1"
  },
  {
@@ -43523,13 +43400,12 @@
      "table": "TV_Channel"
     },
     "right": {
-     "expr": "column",
-     "name": "yes",
-     "quoted": true
+     "expr": "literal",
+     "value": "yes"
     }
    }
   },
-  "gen_sql": "SELECT TV_Channel.package_option, TV_Channel.series_name\nFROM TV_Channel\nWHERE TV_Channel.hight_definition_TV = \"yes\"",
+  "gen_sql": "SELECT TV_Channel.package_option, TV_Channel.series_name\nFROM TV_Channel\nWHERE TV_Channel.hight_definition_TV = 'yes'",
   "exec_note": "rows=1/1"
  },
  {
@@ -46621,13 +46497,12 @@
      "table": "people"
     },
     "right": {
-     "expr": "column",
-     "name": "Russia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Russia"
     }
    }
   },
-  "gen_sql": "SELECT people.Name\nFROM people\nWHERE people.Nationality != \"Russia\"",
+  "gen_sql": "SELECT people.Name\nFROM people\nWHERE people.Nationality != 'Russia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -46669,13 +46544,12 @@
      "table": "people"
     },
     "right": {
-     "expr": "column",
-     "name": "Russia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Russia"
     }
    }
   },
-  "gen_sql": "SELECT people.Name\nFROM people\nWHERE people.Nationality != \"Russia\"",
+  "gen_sql": "SELECT people.Name\nFROM people\nWHERE people.Nationality != 'Russia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -47900,13 +47774,12 @@
      "table": "contestants"
     },
     "right": {
-     "expr": "column",
-     "name": "%al%",
-     "quoted": true
+     "expr": "literal",
+     "value": "%al%"
     }
    }
   },
-  "gen_sql": "SELECT contestants.contestant_name\nFROM contestants\nWHERE contestants.contestant_name LIKE \"%al%\"",
+  "gen_sql": "SELECT contestants.contestant_name\nFROM contestants\nWHERE contestants.contestant_name LIKE '%al%'",
   "exec_note": "rows=4/4"
  },
  {
@@ -48046,13 +47919,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Republic",
-     "quoted": true
+     "expr": "literal",
+     "value": "Republic"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.GovernmentForm = \"Republic\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.GovernmentForm = 'Republic'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48098,13 +47970,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Republic",
-     "quoted": true
+     "expr": "literal",
+     "value": "Republic"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.GovernmentForm = \"Republic\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.GovernmentForm = 'Republic'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48152,13 +48023,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Caribbean",
-     "quoted": true
+     "expr": "literal",
+     "value": "Caribbean"
     }
    }
   },
-  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE country.Region = \"Caribbean\"",
+  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE country.Region = 'Caribbean'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48206,13 +48076,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Caribbean",
-     "quoted": true
+     "expr": "literal",
+     "value": "Caribbean"
     }
    }
   },
-  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE country.Region = \"Caribbean\"",
+  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE country.Region = 'Caribbean'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48254,13 +48123,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Anguilla",
-     "quoted": true
+     "expr": "literal",
+     "value": "Anguilla"
     }
    }
   },
-  "gen_sql": "SELECT country.Continent\nFROM country\nWHERE country.Name = \"Anguilla\"",
+  "gen_sql": "SELECT country.Continent\nFROM country\nWHERE country.Name = 'Anguilla'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48302,13 +48170,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Anguilla",
-     "quoted": true
+     "expr": "literal",
+     "value": "Anguilla"
     }
    }
   },
-  "gen_sql": "SELECT country.Continent\nFROM country\nWHERE country.Name = \"Anguilla\"",
+  "gen_sql": "SELECT country.Continent\nFROM country\nWHERE country.Name = 'Anguilla'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48374,13 +48241,12 @@
      "table": "city"
     },
     "right": {
-     "expr": "column",
-     "name": "Kabul",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kabul"
     }
    }
   },
-  "gen_sql": "SELECT T1.Region\nFROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Name = \"Kabul\"",
+  "gen_sql": "SELECT T1.Region\nFROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Name = 'Kabul'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48446,13 +48312,12 @@
      "table": "city"
     },
     "right": {
-     "expr": "column",
-     "name": "Kabul",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kabul"
     }
    }
   },
-  "gen_sql": "SELECT T1.Region\nFROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Name = \"Kabul\"",
+  "gen_sql": "SELECT T1.Region\nFROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Name = 'Kabul'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48518,9 +48383,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Aruba",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aruba"
     }
    },
    "order_by": [
@@ -48535,7 +48399,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = \"Aruba\"\nORDER BY T2.Percentage DESC\nLIMIT 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = 'Aruba'\nORDER BY T2.Percentage DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -48601,9 +48465,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Aruba",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aruba"
     }
    },
    "order_by": [
@@ -48618,7 +48481,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = \"Aruba\"\nORDER BY T2.Percentage DESC\nLIMIT 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = 'Aruba'\nORDER BY T2.Percentage DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -48667,13 +48530,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Brazil",
-     "quoted": true
+     "expr": "literal",
+     "value": "Brazil"
     }
    }
   },
-  "gen_sql": "SELECT country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Name = \"Brazil\"",
+  "gen_sql": "SELECT country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Name = 'Brazil'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48722,13 +48584,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Brazil",
-     "quoted": true
+     "expr": "literal",
+     "value": "Brazil"
     }
    }
   },
-  "gen_sql": "SELECT country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Name = \"Brazil\"",
+  "gen_sql": "SELECT country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Name = 'Brazil'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48777,13 +48638,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Angola",
-     "quoted": true
+     "expr": "literal",
+     "value": "Angola"
     }
    }
   },
-  "gen_sql": "SELECT country.Population, country.Region\nFROM country\nWHERE country.Name = \"Angola\"",
+  "gen_sql": "SELECT country.Population, country.Region\nFROM country\nWHERE country.Name = 'Angola'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48832,13 +48692,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Angola",
-     "quoted": true
+     "expr": "literal",
+     "value": "Angola"
     }
    }
   },
-  "gen_sql": "SELECT country.Population, country.Region\nFROM country\nWHERE country.Name = \"Angola\"",
+  "gen_sql": "SELECT country.Population, country.Region\nFROM country\nWHERE country.Name = 'Angola'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48886,13 +48745,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Central Africa",
-     "quoted": true
+     "expr": "literal",
+     "value": "Central Africa"
     }
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Region = \"Central Africa\"",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Region = 'Central Africa'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48940,13 +48798,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Central Africa",
-     "quoted": true
+     "expr": "literal",
+     "value": "Central Africa"
     }
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Region = \"Central Africa\"",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Region = 'Central Africa'",
   "exec_note": "rows=1/1"
  },
  {
@@ -48988,9 +48845,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "order_by": [
@@ -49005,7 +48861,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.Continent = \"Asia\"\nORDER BY country.LifeExpectancy ASC\nLIMIT 1",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.Continent = 'Asia'\nORDER BY country.LifeExpectancy ASC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -49047,9 +48903,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "order_by": [
@@ -49064,7 +48919,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.Continent = \"Asia\"\nORDER BY country.LifeExpectancy ASC\nLIMIT 1",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.Continent = 'Asia'\nORDER BY country.LifeExpectancy ASC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -49125,13 +48980,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    }
   },
-  "gen_sql": "SELECT SUM(country.Population), MAX(country.GNP)\nFROM country\nWHERE country.Continent = \"Asia\"",
+  "gen_sql": "SELECT SUM(country.Population), MAX(country.GNP)\nFROM country\nWHERE country.Continent = 'Asia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49192,13 +49046,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    }
   },
-  "gen_sql": "SELECT SUM(country.Population), MAX(country.GNP)\nFROM country\nWHERE country.Continent = \"Asia\"",
+  "gen_sql": "SELECT SUM(country.Population), MAX(country.GNP)\nFROM country\nWHERE country.Continent = 'Asia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49249,9 +49102,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Africa",
-       "quoted": true
+       "expr": "literal",
+       "value": "Africa"
       }
      },
      {
@@ -49263,15 +49115,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Republic",
-       "quoted": true
+       "expr": "literal",
+       "value": "Republic"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE (country.Continent = \"Africa\" AND country.GovernmentForm = \"Republic\")",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE (country.Continent = 'Africa' AND country.GovernmentForm = 'Republic')",
   "exec_note": "rows=1/1"
  },
  {
@@ -49322,9 +49173,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Africa",
-       "quoted": true
+       "expr": "literal",
+       "value": "Africa"
       }
      },
      {
@@ -49336,15 +49186,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Republic",
-       "quoted": true
+       "expr": "literal",
+       "value": "Republic"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE (country.Continent = \"Africa\" AND country.GovernmentForm = \"Republic\")",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE (country.Continent = 'Africa' AND country.GovernmentForm = 'Republic')",
   "exec_note": "rows=1/1"
  },
  {
@@ -49395,9 +49244,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "Asia"
       }
      },
      {
@@ -49409,15 +49257,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Europe",
-       "quoted": true
+       "expr": "literal",
+       "value": "Europe"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE (country.Continent = \"Asia\" OR country.Continent = \"Europe\")",
+  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE (country.Continent = 'Asia' OR country.Continent = 'Europe')",
   "exec_note": "rows=1/1"
  },
  {
@@ -49468,9 +49315,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "Asia"
       }
      },
      {
@@ -49482,15 +49328,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Europe",
-       "quoted": true
+       "expr": "literal",
+       "value": "Europe"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE (country.Continent = \"Asia\" OR country.Continent = \"Europe\")",
+  "gen_sql": "SELECT SUM(country.SurfaceArea)\nFROM country\nWHERE (country.Continent = 'Asia' OR country.Continent = 'Europe')",
   "exec_note": "rows=1/1"
  },
  {
@@ -49538,13 +49383,12 @@
      "table": "city"
     },
     "right": {
-     "expr": "column",
-     "name": "Gelderland",
-     "quoted": true
+     "expr": "literal",
+     "value": "Gelderland"
     }
    }
   },
-  "gen_sql": "SELECT SUM(city.Population)\nFROM city\nWHERE city.District = \"Gelderland\"",
+  "gen_sql": "SELECT SUM(city.Population)\nFROM city\nWHERE city.District = 'Gelderland'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49592,13 +49436,12 @@
      "table": "city"
     },
     "right": {
-     "expr": "column",
-     "name": "Gelderland",
-     "quoted": true
+     "expr": "literal",
+     "value": "Gelderland"
     }
    }
   },
-  "gen_sql": "SELECT SUM(city.Population)\nFROM city\nWHERE city.District = \"Gelderland\"",
+  "gen_sql": "SELECT SUM(city.Population)\nFROM city\nWHERE city.District = 'Gelderland'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49659,13 +49502,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "US Territory",
-     "quoted": true
+     "expr": "literal",
+     "value": "US Territory"
     }
    }
   },
-  "gen_sql": "SELECT AVG(country.GNP), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = \"US Territory\"",
+  "gen_sql": "SELECT AVG(country.GNP), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = 'US Territory'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49726,13 +49568,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "US Territory",
-     "quoted": true
+     "expr": "literal",
+     "value": "US Territory"
     }
    }
   },
-  "gen_sql": "SELECT AVG(country.GNP), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = \"US Territory\"",
+  "gen_sql": "SELECT AVG(country.GNP), SUM(country.population)\nFROM country\nWHERE country.GovernmentForm = 'US Territory'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49863,13 +49704,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Africa",
-     "quoted": true
+     "expr": "literal",
+     "value": "Africa"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT country.GovernmentForm)\nFROM country\nWHERE country.Continent = \"Africa\"",
+  "gen_sql": "SELECT COUNT(DISTINCT country.GovernmentForm)\nFROM country\nWHERE country.Continent = 'Africa'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49918,13 +49758,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Africa",
-     "quoted": true
+     "expr": "literal",
+     "value": "Africa"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT country.GovernmentForm)\nFROM country\nWHERE country.Continent = \"Africa\"",
+  "gen_sql": "SELECT COUNT(DISTINCT country.GovernmentForm)\nFROM country\nWHERE country.Continent = 'Africa'",
   "exec_note": "rows=1/1"
  },
  {
@@ -49996,13 +49835,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Aruba",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aruba"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = \"Aruba\"",
+  "gen_sql": "SELECT COUNT(T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = 'Aruba'",
   "exec_note": "rows=1/1"
  },
  {
@@ -50074,13 +49912,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Aruba",
-     "quoted": true
+     "expr": "literal",
+     "value": "Aruba"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = \"Aruba\"",
+  "gen_sql": "SELECT COUNT(T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Name = 'Aruba'",
   "exec_note": "rows=1/1"
  },
  {
@@ -50153,9 +49990,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Afghanistan",
-       "quoted": true
+       "expr": "literal",
+       "value": "Afghanistan"
       }
      },
      {
@@ -50167,15 +50003,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.Name = \"Afghanistan\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.Name = 'Afghanistan' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=1/1"
  },
  {
@@ -50248,9 +50083,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Afghanistan",
-       "quoted": true
+       "expr": "literal",
+       "value": "Afghanistan"
       }
      },
      {
@@ -50262,15 +50096,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.Name = \"Afghanistan\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.Name = 'Afghanistan' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=1/1"
  },
  {
@@ -50678,9 +50511,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "English",
-          "quoted": true
+          "expr": "literal",
+          "value": "English"
          }
         }
        },
@@ -50732,9 +50564,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "Dutch",
-          "quoted": true
+          "expr": "literal",
+          "value": "Dutch"
          }
         }
        }
@@ -50743,7 +50574,7 @@
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM (\n  SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = \"English\" INTERSECT SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = \"Dutch\"\n)",
+  "gen_sql": "SELECT COUNT(*)\nFROM (\n  SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = 'English' INTERSECT SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = 'Dutch'\n)",
   "exec_note": "rows=1/1"
  },
  {
@@ -50831,9 +50662,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "English",
-          "quoted": true
+          "expr": "literal",
+          "value": "English"
          }
         }
        },
@@ -50885,9 +50715,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "Dutch",
-          "quoted": true
+          "expr": "literal",
+          "value": "Dutch"
          }
         }
        }
@@ -50896,7 +50725,7 @@
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM (\n  SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = \"English\" INTERSECT SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = \"Dutch\"\n)",
+  "gen_sql": "SELECT COUNT(*)\nFROM (\n  SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = 'English' INTERSECT SELECT T1.Name\n  FROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\n  WHERE T2.Language = 'Dutch'\n)",
   "exec_note": "rows=1/1"
  },
  {
@@ -50967,9 +50796,8 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      },
@@ -51021,16 +50849,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "French",
-        "quoted": true
+        "expr": "literal",
+        "value": "French"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"English\" INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"French\"",
+  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'English' INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'French'",
   "exec_note": "rows=6/6"
  },
  {
@@ -51101,9 +50928,8 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      },
@@ -51155,16 +50981,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "French",
-        "quoted": true
+        "expr": "literal",
+        "value": "French"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"English\" INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"French\"",
+  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'English' INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'French'",
   "exec_note": "rows=6/6"
  },
  {
@@ -51238,9 +51063,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "English",
-          "quoted": true
+          "expr": "literal",
+          "value": "English"
          }
         },
         {
@@ -51252,9 +51076,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -51311,9 +51134,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "French",
-          "quoted": true
+          "expr": "literal",
+          "value": "French"
          }
         },
         {
@@ -51325,9 +51147,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -51336,7 +51157,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\") INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"French\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' AND T2.IsOfficial = 'T') INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'French' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=3/3"
  },
  {
@@ -51410,9 +51231,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "English",
-          "quoted": true
+          "expr": "literal",
+          "value": "English"
          }
         },
         {
@@ -51424,9 +51244,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -51483,9 +51302,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "French",
-          "quoted": true
+          "expr": "literal",
+          "value": "French"
          }
         },
         {
@@ -51497,9 +51315,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -51508,7 +51325,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\") INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"French\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' AND T2.IsOfficial = 'T') INTERSECT SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'French' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=3/3"
  },
  {
@@ -51581,13 +51398,12 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Chinese",
-     "quoted": true
+     "expr": "literal",
+     "value": "Chinese"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT T1.Continent)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"Chinese\"",
+  "gen_sql": "SELECT COUNT(DISTINCT T1.Continent)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'Chinese'",
   "exec_note": "rows=1/1"
  },
  {
@@ -51660,13 +51476,12 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Chinese",
-     "quoted": true
+     "expr": "literal",
+     "value": "Chinese"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT T1.Continent)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"Chinese\"",
+  "gen_sql": "SELECT COUNT(DISTINCT T1.Continent)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'Chinese'",
   "exec_note": "rows=1/1"
  },
  {
@@ -51736,9 +51551,8 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "English",
-       "quoted": true
+       "expr": "literal",
+       "value": "English"
       }
      },
      {
@@ -51750,15 +51564,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "Dutch",
-       "quoted": true
+       "expr": "literal",
+       "value": "Dutch"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT DISTINCT T1.Region\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" OR T2.Language = \"Dutch\")",
+  "gen_sql": "SELECT DISTINCT T1.Region\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' OR T2.Language = 'Dutch')",
   "exec_note": "rows=20/20"
  },
  {
@@ -51828,9 +51641,8 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "English",
-       "quoted": true
+       "expr": "literal",
+       "value": "English"
       }
      },
      {
@@ -51842,15 +51654,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "Dutch",
-       "quoted": true
+       "expr": "literal",
+       "value": "Dutch"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT DISTINCT T1.Region\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" OR T2.Language = \"Dutch\")",
+  "gen_sql": "SELECT DISTINCT T1.Region\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' OR T2.Language = 'Dutch')",
   "exec_note": "rows=20/20"
  },
  {
@@ -51924,9 +51735,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "english",
-          "quoted": true
+          "expr": "literal",
+          "value": "english"
          }
         },
         {
@@ -51938,9 +51748,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "t",
-          "quoted": true
+          "expr": "literal",
+          "value": "t"
          }
         }
        ]
@@ -51997,9 +51806,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "dutch",
-          "quoted": true
+          "expr": "literal",
+          "value": "dutch"
          }
         },
         {
@@ -52011,9 +51819,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "t",
-          "quoted": true
+          "expr": "literal",
+          "value": "t"
          }
         }
        ]
@@ -52022,7 +51829,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT t1.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode\nWHERE (t2.language = \"english\" AND t2.isofficial = \"t\") UNION SELECT t1.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode\nWHERE (t2.language = \"dutch\" AND t2.isofficial = \"t\")",
+  "gen_sql": "SELECT t1.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode\nWHERE (t2.language = 'english' AND t2.isofficial = 't') UNION SELECT t1.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode\nWHERE (t2.language = 'dutch' AND t2.isofficial = 't')",
   "exec_note": "rows=0/0"
  },
  {
@@ -52094,9 +51901,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "English",
-          "quoted": true
+          "expr": "literal",
+          "value": "English"
          }
         },
         {
@@ -52108,9 +51914,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -52165,9 +51970,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "Dutch",
-          "quoted": true
+          "expr": "literal",
+          "value": "Dutch"
          }
         },
         {
@@ -52179,9 +51983,8 @@
           "table": "countrylanguage"
          },
          "right": {
-          "expr": "column",
-          "name": "T",
-          "quoted": true
+          "expr": "literal",
+          "value": "T"
          }
         }
        ]
@@ -52190,7 +51993,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT *\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\") UNION SELECT *\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"Dutch\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT *\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' AND T2.IsOfficial = 'T') UNION SELECT *\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'Dutch' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=48/48"
  },
  {
@@ -52256,9 +52059,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "group_by": [
@@ -52284,7 +52086,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Continent = \"Asia\"\nGROUP BY T2.Language\nORDER BY COUNT(*) DESC\nLIMIT 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Continent = 'Asia'\nGROUP BY T2.Language\nORDER BY COUNT(*) DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52350,9 +52152,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "group_by": [
@@ -52378,7 +52179,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Continent = \"Asia\"\nGROUP BY T2.Language\nORDER BY COUNT(*) DESC\nLIMIT 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.Continent = 'Asia'\nGROUP BY T2.Language\nORDER BY COUNT(*) DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52444,9 +52245,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Republic",
-     "quoted": true
+     "expr": "literal",
+     "value": "Republic"
     }
    },
    "group_by": [
@@ -52474,7 +52274,7 @@
     }
    }
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.GovernmentForm = \"Republic\"\nGROUP BY T2.Language\nHAVING COUNT(*) = 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.GovernmentForm = 'Republic'\nGROUP BY T2.Language\nHAVING COUNT(*) = 1",
   "exec_note": "rows=258/258"
  },
  {
@@ -52540,9 +52340,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Republic",
-     "quoted": true
+     "expr": "literal",
+     "value": "Republic"
     }
    },
    "group_by": [
@@ -52570,7 +52369,7 @@
     }
    }
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.GovernmentForm = \"Republic\"\nGROUP BY T2.Language\nHAVING COUNT(*) = 1",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T1.GovernmentForm = 'Republic'\nGROUP BY T2.Language\nHAVING COUNT(*) = 1",
   "exec_note": "rows=258/258"
  },
  {
@@ -52643,9 +52442,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    },
    "order_by": [
@@ -52660,7 +52458,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T1.Name, T1.Population\nFROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode\nWHERE T2.Language = \"English\"\nORDER BY T1.Population DESC\nLIMIT 1",
+  "gen_sql": "SELECT T1.Name, T1.Population\nFROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode\nWHERE T2.Language = 'English'\nORDER BY T1.Population DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52733,9 +52531,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    },
    "order_by": [
@@ -52750,7 +52547,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT T1.Name, T1.Population\nFROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode\nWHERE T2.Language = \"English\"\nORDER BY T1.Population DESC\nLIMIT 1",
+  "gen_sql": "SELECT T1.Name, T1.Population\nFROM city AS T1 INNER JOIN countrylanguage AS T2 ON T1.CountryCode = T2.CountryCode\nWHERE T2.Language = 'English'\nORDER BY T1.Population DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52806,9 +52603,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "order_by": [
@@ -52823,7 +52619,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT country.Name, country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Continent = \"Asia\"\nORDER BY country.SurfaceArea DESC\nLIMIT 1",
+  "gen_sql": "SELECT country.Name, country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Continent = 'Asia'\nORDER BY country.SurfaceArea DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52879,9 +52675,8 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    },
    "order_by": [
@@ -52896,7 +52691,7 @@
    ],
    "limit": 1
   },
-  "gen_sql": "SELECT country.Name, country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Continent = \"Asia\"\nORDER BY country.SurfaceArea DESC\nLIMIT 1",
+  "gen_sql": "SELECT country.Name, country.Population, country.LifeExpectancy\nFROM country\nWHERE country.Continent = 'Asia'\nORDER BY country.SurfaceArea DESC\nLIMIT 1",
   "exec_note": "rows=1/1"
  },
  {
@@ -52993,9 +52788,8 @@
          "table": "countrylanguage"
         },
         "right": {
-         "expr": "column",
-         "name": "English",
-         "quoted": true
+         "expr": "literal",
+         "value": "English"
         }
        },
        {
@@ -53007,9 +52801,8 @@
          "table": "countrylanguage"
         },
         "right": {
-         "expr": "column",
-         "name": "T",
-         "quoted": true
+         "expr": "literal",
+         "value": "T"
         }
        }
       ]
@@ -53018,7 +52811,7 @@
     "negated": true
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\"))",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' AND T2.IsOfficial = 'T'))",
   "exec_note": "rows=1/1"
  },
  {
@@ -53115,9 +52908,8 @@
          "table": "countrylanguage"
         },
         "right": {
-         "expr": "column",
-         "name": "English",
-         "quoted": true
+         "expr": "literal",
+         "value": "English"
         }
        },
        {
@@ -53129,9 +52921,8 @@
          "table": "countrylanguage"
         },
         "right": {
-         "expr": "column",
-         "name": "T",
-         "quoted": true
+         "expr": "literal",
+         "value": "T"
         }
        }
       ]
@@ -53140,7 +52931,7 @@
     "negated": true
    }
   },
-  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = \"English\" AND T2.IsOfficial = \"T\"))",
+  "gen_sql": "SELECT AVG(country.LifeExpectancy)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T2.Language = 'English' AND T2.IsOfficial = 'T'))",
   "exec_note": "rows=1/1"
  },
  {
@@ -53234,16 +53025,15 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "English",
-       "quoted": true
+       "expr": "literal",
+       "value": "English"
       }
      }
     },
     "negated": true
    }
   },
-  "gen_sql": "SELECT SUM(country.Population)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"English\")",
+  "gen_sql": "SELECT SUM(country.Population)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'English')",
   "exec_note": "rows=1/1"
  },
  {
@@ -53337,16 +53127,15 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "English",
-       "quoted": true
+       "expr": "literal",
+       "value": "English"
       }
      }
     },
     "negated": true
    }
   },
-  "gen_sql": "SELECT SUM(country.Population)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = \"English\")",
+  "gen_sql": "SELECT SUM(country.Population)\nFROM country\nWHERE country.Name NOT IN (SELECT T1.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE T2.Language = 'English')",
   "exec_note": "rows=1/1"
  },
  {
@@ -53415,9 +53204,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Beatrix",
-       "quoted": true
+       "expr": "literal",
+       "value": "Beatrix"
       }
      },
      {
@@ -53429,15 +53217,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.HeadOfState = \"Beatrix\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.HeadOfState = 'Beatrix' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=4/4"
  },
  {
@@ -53506,9 +53293,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Beatrix",
-       "quoted": true
+       "expr": "literal",
+       "value": "Beatrix"
       }
      },
      {
@@ -53520,15 +53306,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.HeadOfState = \"Beatrix\" AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT T2.Language\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.HeadOfState = 'Beatrix' AND T2.IsOfficial = 'T')",
   "exec_note": "rows=4/4"
  },
  {
@@ -53617,15 +53402,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.IndepYear < 1930 AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT COUNT(DISTINCT T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.IndepYear < 1930 AND T2.IsOfficial = 'T')",
   "exec_note": "rows=1/1"
  },
  {
@@ -53714,15 +53498,14 @@
        "table": "countrylanguage"
       },
       "right": {
-       "expr": "column",
-       "name": "T",
-       "quoted": true
+       "expr": "literal",
+       "value": "T"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(DISTINCT T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.IndepYear < 1930 AND T2.IsOfficial = \"T\")",
+  "gen_sql": "SELECT COUNT(DISTINCT T2.Language)\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nWHERE (T1.IndepYear < 1930 AND T2.IsOfficial = 'T')",
   "exec_note": "rows=1/1"
  },
  {
@@ -53795,16 +53578,15 @@
         "table": "country"
        },
        "right": {
-        "expr": "column",
-        "name": "Europe",
-        "quoted": true
+        "expr": "literal",
+        "value": "Europe"
        }
       }
      }
     }
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.SurfaceArea > (SELECT MIN(country.SurfaceArea)\nFROM country\nWHERE country.Continent = \"Europe\")",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.SurfaceArea > (SELECT MIN(country.SurfaceArea)\nFROM country\nWHERE country.Continent = 'Europe')",
   "exec_note": "rows=238/238"
  },
  {
@@ -53877,16 +53659,15 @@
         "table": "country"
        },
        "right": {
-        "expr": "column",
-        "name": "Europe",
-        "quoted": true
+        "expr": "literal",
+        "value": "Europe"
        }
       }
      }
     }
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.SurfaceArea > (SELECT MIN(country.SurfaceArea)\nFROM country\nWHERE country.Continent = \"Europe\")",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE country.SurfaceArea > (SELECT MIN(country.SurfaceArea)\nFROM country\nWHERE country.Continent = 'Europe')",
   "exec_note": "rows=238/238"
  },
  {
@@ -53931,9 +53712,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Africa",
-       "quoted": true
+       "expr": "literal",
+       "value": "Africa"
       }
      },
      {
@@ -53976,9 +53756,8 @@
           "table": "country"
          },
          "right": {
-          "expr": "column",
-          "name": "Asia",
-          "quoted": true
+          "expr": "literal",
+          "value": "Asia"
          }
         }
        }
@@ -53987,7 +53766,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = \"Africa\" AND country.population < (SELECT MAX(country.population)\nFROM country\nWHERE country.Continent = \"Asia\"))",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = 'Africa' AND country.population < (SELECT MAX(country.population)\nFROM country\nWHERE country.Continent = 'Asia'))",
   "exec_note": "rows=58/58"
  },
  {
@@ -54032,9 +53811,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Africa",
-       "quoted": true
+       "expr": "literal",
+       "value": "Africa"
       }
      },
      {
@@ -54077,9 +53855,8 @@
           "table": "country"
          },
          "right": {
-          "expr": "column",
-          "name": "Asia",
-          "quoted": true
+          "expr": "literal",
+          "value": "Asia"
          }
         }
        }
@@ -54088,7 +53865,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = \"Africa\" AND country.population < (SELECT MIN(country.population)\nFROM country\nWHERE country.Continent = \"Asia\"))",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = 'Africa' AND country.population < (SELECT MIN(country.population)\nFROM country\nWHERE country.Continent = 'Asia'))",
   "exec_note": "rows=5/5"
  },
  {
@@ -54133,9 +53910,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "Asia"
       }
      },
      {
@@ -54178,9 +53954,8 @@
           "table": "country"
          },
          "right": {
-          "expr": "column",
-          "name": "Africa",
-          "quoted": true
+          "expr": "literal",
+          "value": "Africa"
          }
         }
        }
@@ -54189,7 +53964,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = \"Asia\" AND country.population > (SELECT MAX(country.population)\nFROM country\nWHERE country.Continent = \"Africa\"))",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = 'Asia' AND country.population > (SELECT MAX(country.population)\nFROM country\nWHERE country.Continent = 'Africa'))",
   "exec_note": "rows=6/6"
  },
  {
@@ -54234,9 +54009,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "Asia"
       }
      },
      {
@@ -54279,9 +54053,8 @@
           "table": "country"
          },
          "right": {
-          "expr": "column",
-          "name": "Africa",
-          "quoted": true
+          "expr": "literal",
+          "value": "Africa"
          }
         }
        }
@@ -54290,7 +54063,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = \"Asia\" AND country.population > (SELECT MIN(country.population)\nFROM country\nWHERE country.Continent = \"Africa\"))",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.Continent = 'Asia' AND country.population > (SELECT MIN(country.population)\nFROM country\nWHERE country.Continent = 'Africa'))",
   "exec_note": "rows=51/51"
  },
  {
@@ -54353,16 +54126,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT countrylanguage.CountryCode\nFROM countrylanguage EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT countrylanguage.CountryCode\nFROM countrylanguage EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'English'",
   "exec_note": "rows=173/173"
  },
  {
@@ -54425,16 +54197,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT countrylanguage.CountryCode\nFROM countrylanguage EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT countrylanguage.CountryCode\nFROM countrylanguage EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'English'",
   "exec_note": "rows=173/173"
  },
  {
@@ -54477,13 +54248,12 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    }
   },
-  "gen_sql": "SELECT DISTINCT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE != \"English\"",
+  "gen_sql": "SELECT DISTINCT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE != 'English'",
   "exec_note": "rows=223/223"
  },
  {
@@ -54526,13 +54296,12 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "English",
-     "quoted": true
+     "expr": "literal",
+     "value": "English"
     }
    }
   },
-  "gen_sql": "SELECT DISTINCT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE != \"English\"",
+  "gen_sql": "SELECT DISTINCT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE != 'English'",
   "exec_note": "rows=223/223"
  },
  {
@@ -54579,9 +54348,8 @@
         "table": "country"
        },
        "right": {
-        "expr": "column",
-        "name": "Republic",
-        "quoted": true
+        "expr": "literal",
+        "value": "Republic"
        }
       }
      },
@@ -54609,16 +54377,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT country.Code\nFROM country\nWHERE country.GovernmentForm != \"Republic\" EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT country.Code\nFROM country\nWHERE country.GovernmentForm != 'Republic' EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'English'",
   "exec_note": "rows=69/69"
  },
  {
@@ -54665,9 +54432,8 @@
         "table": "country"
        },
        "right": {
-        "expr": "column",
-        "name": "Republic",
-        "quoted": true
+        "expr": "literal",
+        "value": "Republic"
        }
       }
      },
@@ -54695,16 +54461,15 @@
         "table": "countrylanguage"
        },
        "right": {
-        "expr": "column",
-        "name": "English",
-        "quoted": true
+        "expr": "literal",
+        "value": "English"
        }
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT country.Code\nFROM country\nWHERE country.GovernmentForm != \"Republic\" EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"English\"",
+  "gen_sql": "SELECT country.Code\nFROM country\nWHERE country.GovernmentForm != 'Republic' EXCEPT SELECT countrylanguage.CountryCode\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'English'",
   "exec_note": "rows=69/69"
  },
  {
@@ -55137,15 +54902,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "asia"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT DISTINCT t3.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode INNER JOIN city AS t3 ON t1.code = t3.countrycode\nWHERE (t2.isofficial = 't' AND t2.language = 'chinese' AND t1.continent = \"asia\")",
+  "gen_sql": "SELECT DISTINCT t3.name\nFROM country AS t1 INNER JOIN countrylanguage AS t2 ON t1.code = t2.countrycode INNER JOIN city AS t3 ON t1.code = t3.countrycode\nWHERE (t2.isofficial = 't' AND t2.language = 'chinese' AND t1.continent = 'asia')",
   "exec_note": "rows=0/0"
  },
  {
@@ -55264,15 +55028,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Asia",
-       "quoted": true
+       "expr": "literal",
+       "value": "Asia"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT DISTINCT T3.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode INNER JOIN city AS T3 ON T1.Code = T3.CountryCode\nWHERE (T2.IsOfficial = 'T' AND T2.Language = 'Chinese' AND T1.Continent = \"Asia\")",
+  "gen_sql": "SELECT DISTINCT T3.Name\nFROM country AS T1 INNER JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode INNER JOIN city AS T3 ON T1.Code = T3.CountryCode\nWHERE (T2.IsOfficial = 'T' AND T2.Language = 'Chinese' AND T1.Continent = 'Asia')",
   "exec_note": "rows=359/359"
  },
  {
@@ -56518,13 +56281,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.continent = \"Asia\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.continent = 'Asia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -56570,13 +56332,12 @@
      "table": "country"
     },
     "right": {
-     "expr": "column",
-     "name": "Asia",
-     "quoted": true
+     "expr": "literal",
+     "value": "Asia"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.continent = \"Asia\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM country\nWHERE country.continent = 'Asia'",
   "exec_note": "rows=1/1"
  },
  {
@@ -56621,9 +56382,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Europe",
-       "quoted": true
+       "expr": "literal",
+       "value": "Europe"
       }
      },
      {
@@ -56635,15 +56395,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "80000",
-       "quoted": true
+       "expr": "literal",
+       "value": "80000"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.continent = \"Europe\" AND country.Population = \"80000\")",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.continent = 'Europe' AND country.Population = '80000')",
   "exec_note": "rows=0/0"
  },
  {
@@ -56688,9 +56447,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "Europe",
-       "quoted": true
+       "expr": "literal",
+       "value": "Europe"
       }
      },
      {
@@ -56702,15 +56460,14 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "80000",
-       "quoted": true
+       "expr": "literal",
+       "value": "80000"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.continent = \"Europe\" AND country.Population = \"80000\")",
+  "gen_sql": "SELECT country.Name\nFROM country\nWHERE (country.continent = 'Europe' AND country.Population = '80000')",
   "exec_note": "rows=0/0"
  },
  {
@@ -56774,9 +56531,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "north america",
-       "quoted": true
+       "expr": "literal",
+       "value": "north america"
       }
      },
      {
@@ -56795,7 +56551,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT SUM(country.population), AVG(country.surfacearea)\nFROM country\nWHERE (country.continent = \"north america\" AND country.surfacearea > 3000)",
+  "gen_sql": "SELECT SUM(country.population), AVG(country.surfacearea)\nFROM country\nWHERE (country.continent = 'north america' AND country.surfacearea > 3000)",
   "exec_note": "rows=1/1"
  },
  {
@@ -56859,9 +56615,8 @@
        "table": "country"
       },
       "right": {
-       "expr": "column",
-       "name": "north america",
-       "quoted": true
+       "expr": "literal",
+       "value": "north america"
       }
      },
      {
@@ -56880,7 +56635,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT SUM(country.population), AVG(country.surfacearea)\nFROM country\nWHERE (country.continent = \"north america\" AND country.surfacearea > 3000)",
+  "gen_sql": "SELECT SUM(country.population), AVG(country.surfacearea)\nFROM country\nWHERE (country.continent = 'north america' AND country.surfacearea > 3000)",
   "exec_note": "rows=1/1"
  },
  {
@@ -57273,9 +57028,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Spanish",
-     "quoted": true
+     "expr": "literal",
+     "value": "Spanish"
     }
    },
    "group_by": [
@@ -57286,7 +57040,7 @@
     }
    ]
   },
-  "gen_sql": "SELECT COUNT(*), MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"Spanish\"\nGROUP BY countrylanguage.CountryCode",
+  "gen_sql": "SELECT COUNT(*), MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'Spanish'\nGROUP BY countrylanguage.CountryCode",
   "exec_note": "rows=28/28"
  },
  {
@@ -57345,9 +57099,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Spanish",
-     "quoted": true
+     "expr": "literal",
+     "value": "Spanish"
     }
    },
    "group_by": [
@@ -57358,7 +57111,7 @@
     }
    ]
   },
-  "gen_sql": "SELECT COUNT(*), MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"Spanish\"\nGROUP BY countrylanguage.CountryCode",
+  "gen_sql": "SELECT COUNT(*), MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'Spanish'\nGROUP BY countrylanguage.CountryCode",
   "exec_note": "rows=28/28"
  },
  {
@@ -57413,9 +57166,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Spanish",
-     "quoted": true
+     "expr": "literal",
+     "value": "Spanish"
     }
    },
    "group_by": [
@@ -57426,7 +57178,7 @@
     }
    ]
   },
-  "gen_sql": "SELECT countrylanguage.CountryCode, MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"Spanish\"\nGROUP BY countrylanguage.CountryCode",
+  "gen_sql": "SELECT countrylanguage.CountryCode, MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'Spanish'\nGROUP BY countrylanguage.CountryCode",
   "exec_note": "rows=28/28"
  },
  {
@@ -57481,9 +57233,8 @@
      "table": "countrylanguage"
     },
     "right": {
-     "expr": "column",
-     "name": "Spanish",
-     "quoted": true
+     "expr": "literal",
+     "value": "Spanish"
     }
    },
    "group_by": [
@@ -57494,7 +57245,7 @@
     }
    ]
   },
-  "gen_sql": "SELECT countrylanguage.CountryCode, MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = \"Spanish\"\nGROUP BY countrylanguage.CountryCode",
+  "gen_sql": "SELECT countrylanguage.CountryCode, MAX(countrylanguage.Percentage)\nFROM countrylanguage\nWHERE countrylanguage.LANGUAGE = 'Spanish'\nGROUP BY countrylanguage.CountryCode",
   "exec_note": "rows=28/28"
  },
  {
@@ -57981,13 +57732,12 @@
      "table": "performance"
     },
     "right": {
-     "expr": "column",
-     "name": "Live final",
-     "quoted": true
+     "expr": "literal",
+     "value": "Live final"
     }
    }
   },
-  "gen_sql": "SELECT MAX(performance.SHARE), MIN(performance.SHARE)\nFROM performance\nWHERE performance.TYPE != \"Live final\"",
+  "gen_sql": "SELECT MAX(performance.SHARE), MIN(performance.SHARE)\nFROM performance\nWHERE performance.TYPE != 'Live final'",
   "exec_note": "rows=1/1"
  },
  {
@@ -58048,13 +57798,12 @@
      "table": "performance"
     },
     "right": {
-     "expr": "column",
-     "name": "Live final",
-     "quoted": true
+     "expr": "literal",
+     "value": "Live final"
     }
    }
   },
-  "gen_sql": "SELECT MAX(performance.SHARE), MIN(performance.SHARE)\nFROM performance\nWHERE performance.TYPE != \"Live final\"",
+  "gen_sql": "SELECT MAX(performance.SHARE), MIN(performance.SHARE)\nFROM performance\nWHERE performance.TYPE != 'Live final'",
   "exec_note": "rows=1/1"
  },
  {
@@ -59571,9 +59320,8 @@
        "table": "orchestra"
       },
       "right": {
-       "expr": "column",
-       "name": "CD",
-       "quoted": true
+       "expr": "literal",
+       "value": "CD"
       }
      },
      {
@@ -59585,15 +59333,14 @@
        "table": "orchestra"
       },
       "right": {
-       "expr": "column",
-       "name": "DVD",
-       "quoted": true
+       "expr": "literal",
+       "value": "DVD"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM orchestra\nWHERE (orchestra.Major_Record_Format = \"CD\" OR orchestra.Major_Record_Format = \"DVD\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM orchestra\nWHERE (orchestra.Major_Record_Format = 'CD' OR orchestra.Major_Record_Format = 'DVD')",
   "exec_note": "rows=1/1"
  },
  {
@@ -59642,9 +59389,8 @@
        "table": "orchestra"
       },
       "right": {
-       "expr": "column",
-       "name": "CD",
-       "quoted": true
+       "expr": "literal",
+       "value": "CD"
       }
      },
      {
@@ -59656,15 +59402,14 @@
        "table": "orchestra"
       },
       "right": {
-       "expr": "column",
-       "name": "DVD",
-       "quoted": true
+       "expr": "literal",
+       "value": "DVD"
       }
      }
     ]
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM orchestra\nWHERE (orchestra.Major_Record_Format = \"CD\" OR orchestra.Major_Record_Format = \"DVD\")",
+  "gen_sql": "SELECT COUNT(*)\nFROM orchestra\nWHERE (orchestra.Major_Record_Format = 'CD' OR orchestra.Major_Record_Format = 'DVD')",
   "exec_note": "rows=1/1"
  },
  {
@@ -60096,13 +59841,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT Highschooler.grade\nFROM Highschooler\nWHERE Highschooler.name = \"Kyle\"",
+  "gen_sql": "SELECT Highschooler.grade\nFROM Highschooler\nWHERE Highschooler.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -60144,13 +59888,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT Highschooler.grade\nFROM Highschooler\nWHERE Highschooler.name = \"Kyle\"",
+  "gen_sql": "SELECT Highschooler.grade\nFROM Highschooler\nWHERE Highschooler.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -60286,13 +60029,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT Highschooler.ID\nFROM Highschooler\nWHERE Highschooler.name = \"Kyle\"",
+  "gen_sql": "SELECT Highschooler.ID\nFROM Highschooler\nWHERE Highschooler.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -60334,13 +60076,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT Highschooler.ID\nFROM Highschooler\nWHERE Highschooler.name = \"Kyle\"",
+  "gen_sql": "SELECT Highschooler.ID\nFROM Highschooler\nWHERE Highschooler.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -61481,13 +61222,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT T3.name\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id INNER JOIN Highschooler AS T3 ON T1.friend_id = T3.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT T3.name\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id INNER JOIN Highschooler AS T3 ON T1.friend_id = T3.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -61578,13 +61318,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT T3.name\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id INNER JOIN Highschooler AS T3 ON T1.friend_id = T3.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT T3.name\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id INNER JOIN Highschooler AS T3 ON T1.friend_id = T3.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -61654,13 +61393,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -61730,13 +61468,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Friend AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -63184,13 +62921,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Likes AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Likes AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -63260,13 +62996,12 @@
      "table": "Highschooler"
     },
     "right": {
-     "expr": "column",
-     "name": "Kyle",
-     "quoted": true
+     "expr": "literal",
+     "value": "Kyle"
     }
    }
   },
-  "gen_sql": "SELECT COUNT(*)\nFROM Likes AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = \"Kyle\"",
+  "gen_sql": "SELECT COUNT(*)\nFROM Likes AS T1 INNER JOIN Highschooler AS T2 ON T1.student_id = T2.id\nWHERE T2.name = 'Kyle'",
   "exec_note": "rows=1/1"
  },
  {
@@ -69796,13 +69531,12 @@
      "table": "singer"
     },
     "right": {
-     "expr": "column",
-     "name": "France",
-     "quoted": true
+     "expr": "literal",
+     "value": "France"
     }
    }
   },
-  "gen_sql": "SELECT singer.Name\nFROM singer\nWHERE singer.Citizenship != \"France\"",
+  "gen_sql": "SELECT singer.Name\nFROM singer\nWHERE singer.Citizenship != 'France'",
   "exec_note": "rows=7/7"
  },
  {
@@ -69844,13 +69578,12 @@
      "table": "singer"
     },
     "right": {
-     "expr": "column",
-     "name": "France",
-     "quoted": true
+     "expr": "literal",
+     "value": "France"
     }
    }
   },
-  "gen_sql": "SELECT singer.Name\nFROM singer\nWHERE singer.Citizenship != \"France\"",
+  "gen_sql": "SELECT singer.Name\nFROM singer\nWHERE singer.Citizenship != 'France'",
   "exec_note": "rows=7/7"
  },
  {
@@ -71378,13 +71111,12 @@
      "table": "Other_Available_Features"
     },
     "right": {
-     "expr": "column",
-     "name": "AirCon",
-     "quoted": true
+     "expr": "literal",
+     "value": "AirCon"
     }
    }
   },
-  "gen_sql": "SELECT T2.feature_type_name\nFROM Other_Available_Features AS T1 INNER JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code = T2.feature_type_code\nWHERE T1.feature_name = \"AirCon\"",
+  "gen_sql": "SELECT T2.feature_type_name\nFROM Other_Available_Features AS T1 INNER JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code = T2.feature_type_code\nWHERE T1.feature_name = 'AirCon'",
   "exec_note": "rows=1/1"
  },
  {
@@ -71496,9 +71228,8 @@
         "table": "Properties"
        },
        "right": {
-        "expr": "column",
-        "name": "House",
-        "quoted": true
+        "expr": "literal",
+        "value": "House"
        }
       }
      },
@@ -71529,9 +71260,8 @@
           "table": "Properties"
          },
          "right": {
-          "expr": "column",
-          "name": "Apartment",
-          "quoted": true
+          "expr": "literal",
+          "value": "Apartment"
          }
         },
         {
@@ -71553,7 +71283,7 @@
     ]
    }
   },
-  "gen_sql": "SELECT Properties.property_name\nFROM Properties\nWHERE Properties.property_type_code = \"House\" UNION SELECT Properties.property_name\nFROM Properties\nWHERE (Properties.property_type_code = \"Apartment\" AND Properties.room_count > 1)",
+  "gen_sql": "SELECT Properties.property_name\nFROM Properties\nWHERE Properties.property_type_code = 'House' UNION SELECT Properties.property_name\nFROM Properties\nWHERE (Properties.property_type_code = 'Apartment' AND Properties.room_count > 1)",
   "exec_note": "rows=8/8"
  }
 ]

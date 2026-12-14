@@ -1,15 +1,16 @@
 {
- "name": "D_irl4con_s2024",
+ "name": "D_irl4con_v7_s2024",
  "n_total": 1534,
  "n_scored": 1532,
  "n_gold_broken": 2,
- "ex": 0.46736292428198434,
+ "ex": 0.4614882506527415,
  "categories": {
-  "ok": 716,
-  "result_mismatch": 714,
-  "col_not_exist": 2,
-  "col_wrong_table": 86,
+  "ok": 707,
+  "result_mismatch": 725,
+  "col_wrong_table": 80,
+  "exec_error": 7,
   "static_invalid": 11,
-  "exec_error": 3
+  "noncanonical": 1,
+  "col_not_exist": 1
  }
 }
