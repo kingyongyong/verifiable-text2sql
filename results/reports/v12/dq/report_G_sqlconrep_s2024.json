@@ -1,0 +1,16 @@
+{
+ "name": "G_sqlconrep_s2024",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.48890339425587465,
+ "categories": {
+  "ok": 749,
+  "result_mismatch": 695,
+  "col_wrong_table": 63,
+  "static_invalid": 15,
+  "col_not_exist": 3,
+  "exec_error": 5,
+  "parse_error": 2
+ }
+}

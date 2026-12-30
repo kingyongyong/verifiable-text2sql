@@ -6,7 +6,7 @@
 #   Spider C/D/E = supp_queue.sh 的 sp_c / sp_ir
 # 唯一的变化是训练数据：$DATA/sft_l4_v7（与 sft_l4 样本、划分、提示逐条相同，只改了 IR 目标）。
 # 每个种子：训练 → BIRD C/D/E → Spider C/D/E；单步失败只记录，不中断后续步骤。
-# 评分两种口径都算：原口径与 --sqlite-dq（论文主口径）。
+# 评分两种口径都算：原口径与 --sqlite-dq（静态检查按 SQLite 双引号语义）。
 source /root/autodl-tmp/env.sh
 cd $PROJ
 V=$OUT/v7; mkdir -p $V/dq

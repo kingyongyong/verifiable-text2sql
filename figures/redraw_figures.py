@@ -1,14 +1,17 @@
-"""生成论文图 1、图 2、图 5（示意图）的投稿级 SVG 与高清 PNG，并提供全部 6 张图共用的视觉规范。
+"""生成论文图 1、图 2、图 5（示意图）的 SVG 与 PNG，并提供全部 6 张图共用的视觉规范。
 
-v10 起按《计算机科学》官网“常用资料下载”中的《图形规范要求》与《体例格式》统一
-（plot_data_figures.py 的图 3、图 4、图 6 也从这里取值）：
-1. 黑白印刷：不用彩色。类别靠灰度深浅、纹理（45°/135° 斜线、点、交叉线）或形状（实心圆/空心方块）区分。
-   图框一律白底，只有带特殊含义的对象加灰底：浅灰 = IR（本文的核心对象）与方言改写，中灰 = 失败 / 泄漏。
+每张图写出 SVG（图形定义）与 PNG。稿件使用由 SVG 转成的矢量图；PNG 只作预览和幻灯片用，
+因为 Word 导出 PDF 时会把位图统一降到 200 dpi，6.5 磅的字会发虚。
+
+视觉规范按《计算机科学》官网《图形规范要求》与《体例格式》（plot_data_figures.py 也从这里取值）：
+1. 黑白印刷：不用彩色。类别靠灰度深浅、线条纹理（斜线、横线、交叉线）或形状（实心圆/空心方块）区分。
+   图框一律白底，只有带特殊含义的对象加灰底：浅灰 = IR 与方言改写，中灰 = 拒绝 / 泄漏。
 2. 文字：汉字用仿宋（规范要求仿宋_GB2312，本机未预装，用字形相同的 Windows 仿宋 simfang.ttf），
    西文用 Times New Roman，数学变量斜体（文本中以 $…$ 标记，$ 内字母取斜体，_x 或 _{xy} 为下标）。
    字号一律 6.5 磅（小六），框标题加粗；不自动缩小，放不下即告警，由调整版面解决。
 3. 线条：0.5 磅黑色（图框、连线、坐标轴、误差线）；网格、条形描边、纹理 0.3 磅。
    箭头只有一种：最小号实心三角（对应 Visio 的 04 号箭头）；虚线只表示回路。
+   纹理由逐条线段画成（Canvas.hatch）：Visio 内置填充图案导出后会变成 32×32 的低清位图。
 4. 印刷尺寸：画布宽 1800 单位，在 Word 中占 14 cm（通栏，规范允许 13～14 cm），故 1 磅 = PT 单位（约 4.54）。
 
 文字宽度用 Pillow 加载 Edge 渲染时实际使用的同一批字体逐字符度量。
@@ -16,6 +19,7 @@ v10 起按《计算机科学》官网“常用资料下载”中的《图形规�
 
 from __future__ import annotations
 
+import math
 import os
 import subprocess
 from dataclasses import dataclass, field
@@ -79,7 +83,7 @@ class Run:
 def parse(text: str) -> list[Run]:
     """把 $…$ 数学标记拆成若干段：$ 内的拉丁字母为斜体，_x / _{xy} 为下标。"""
     runs: list[Run] = []
-    math, i = False, 0
+    math_mode, i = False, 0
 
     def push(ch: str, italic: bool, sub: bool) -> None:
         if runs and runs[-1].italic == italic and runs[-1].sub == sub:
@@ -90,10 +94,10 @@ def parse(text: str) -> list[Run]:
     while i < len(text):
         ch = text[i]
         if ch == "$":
-            math = not math
+            math_mode = not math_mode
             i += 1
             continue
-        if math and ch == "_" and i + 1 < len(text):
+        if math_mode and ch == "_" and i + 1 < len(text):
             if text[i + 1] == "{":
                 j = text.index("}", i)
                 sub, i = text[i + 2:j], j + 1
@@ -102,7 +106,7 @@ def parse(text: str) -> list[Run]:
             for c in sub:
                 push(c, c.isascii() and c.isalpha(), True)
             continue
-        push(ch, math and ch.isascii() and ch.isalpha(), False)
+        push(ch, math_mode and ch.isascii() and ch.isalpha(), False)
         i += 1
     return runs
 
@@ -145,35 +149,25 @@ SW = 0.5 * PT                         # 图框、连线、坐标轴、误差线
 SW_THIN = 0.3 * PT                    # 网格、条形描边、纹理
 RX = 1.5 * PT                         # 图框圆角
 LINE_HEIGHT = 1.42
-MARGIN = 60                           # 画布左右留白
+LH = FS * LINE_HEIGHT                 # 行距（单位）
+MARGIN = 4                            # 画布左右留白：只留出描边的半个线宽，图形占满 14 cm
 
 INK = LINE = "#000000"
 GRID = "#BFBFBF"
 WHITE = "#FFFFFF"
-GRAY_LIGHT = "#E0E0E0"                # 浅灰：IR、方言改写、条形图的“结果不符”以外的强调
-GRAY_MID = "#B3B3B3"                  # 中灰：失败 / 泄漏 / 结果不符
+GRAY_LIGHT = "#E0E0E0"                # 浅灰：IR、方言改写
+GRAY_MID = "#B3B3B3"                  # 中灰：拒绝 / 泄漏 / 结果不符
 GRAY_DARK = "#4D4D4D"                 # 深灰：条形图中的列名幻觉、泄漏（其上文字用白色）
 
-# 条形图的类别纹理（图 3、图 6 共用）：45° 斜线、135° 斜线、点、交叉线，均为黑色
-PATTERNS = (
-    f'<pattern id="p-hatch45" width="11" height="11" patternUnits="userSpaceOnUse" '
-    f'patternTransform="rotate(45)"><rect width="11" height="11" fill="{WHITE}"/>'
-    f'<rect width="{SW * 0.8:.2f}" height="11" fill="{INK}"/></pattern>'
-    f'<pattern id="p-hatch135" width="11" height="11" patternUnits="userSpaceOnUse" '
-    f'patternTransform="rotate(135)"><rect width="11" height="11" fill="{WHITE}"/>'
-    f'<rect width="{SW * 0.8:.2f}" height="11" fill="{INK}"/></pattern>'
-    f'<pattern id="p-dots" width="11" height="11" patternUnits="userSpaceOnUse">'
-    f'<rect width="11" height="11" fill="{WHITE}"/><circle cx="5.5" cy="5.5" r="1.8" fill="{INK}"/></pattern>'
-    f'<pattern id="p-cross" width="13" height="13" patternUnits="userSpaceOnUse">'
-    f'<rect width="13" height="13" fill="{WHITE}"/>'
-    f'<path d="M0,0 L13,13 M13,0 L0,13" stroke="{INK}" stroke-width="{SW_THIN:.2f}"/></pattern>'
-)
+# 条形图的类别纹理（图 4、图 6 共用）：名称 → 线条方向；白底，0.3 磅黑线
+HATCHES = {"hatch45": ("/",), "hatch135": ("\\",), "horizontal": ("-",), "cross": ("/", "\\")}
+HATCH_STEP = 2.3 * PT                 # 相邻线条的垂直间距
 
 # 图框样式：(填充, 描边)
 STYLE = {
     "plain": (WHITE, LINE),
     "key": (GRAY_LIGHT, LINE),        # IR：本文的核心对象
-    "fail": (GRAY_MID, LINE),         # 失败 / 泄漏 / 拒绝
+    "fail": (GRAY_MID, LINE),         # 拒绝 / 泄漏
 }
 
 
@@ -212,6 +206,17 @@ def N(text: str, **kw) -> Line:
     return Line(text, "note", **kw)
 
 
+class _Group:
+    def __init__(self, canvas: "Canvas"):
+        self.c = canvas
+
+    def __enter__(self) -> None:
+        self.c.items.append("<g>")
+
+    def __exit__(self, *exc) -> None:
+        self.c.items.append("</g>")
+
+
 @dataclass
 class Canvas:
     width: int
@@ -232,7 +237,7 @@ class Canvas:
         self.items += [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.width}" '
             f'height="{self.height}" viewBox="0 0 {self.width} {self.height}">',
-            f"<defs>{marker}{PATTERNS}</defs>",
+            f"<defs>{marker}</defs>",
             '<rect width="100%" height="100%" fill="white"/>',
         ]
 
@@ -261,7 +266,51 @@ class Canvas:
         )
 
     def arrow(self, x1, y1, x2, y2, **kw):
-        self.path(f"M {x1} {y1} L {x2} {y2}", **kw)
+        self.path(f"M {x1:.1f} {y1:.1f} L {x2:.1f} {y2:.1f}", **kw)
+
+    def hatch(self, x, y, w, h, kind: str, *, sw=SW_THIN, step=HATCH_STEP) -> None:
+        """在矩形内画线条纹理：逐条求出线段与矩形的交点，得到真正的矢量线。
+        相位按全局坐标对齐，相邻的同类矩形纹理连续。"""
+        segs: list[tuple[float, float, float, float]] = []
+        for d in HATCHES[kind]:
+            if d == "-":
+                k = math.ceil((y + 0.5) / step)
+                while k * step < y + h - 0.5:
+                    segs.append((x, k * step, x + w, k * step))
+                    k += 1
+                continue
+            s = step * math.sqrt(2)              # 斜线在横轴方向的间距
+            if d == "/":                         # X + Y = c
+                k = math.ceil((x + y) / s)
+                while k * s < x + w + y + h:
+                    c = k * s
+                    xa, xb = max(x, c - (y + h)), min(x + w, c - y)
+                    if xb - xa > 0.5:
+                        segs.append((xa, c - xa, xb, c - xb))
+                    k += 1
+            else:                                # X − Y = c
+                k = math.ceil((x - y - h) / s)
+                while k * s < x + w - y:
+                    c = k * s
+                    xa, xb = max(x, c + y), min(x + w, c + y + h)
+                    if xb - xa > 0.5:
+                        segs.append((xa, xa - c, xb, xb - c))
+                    k += 1
+        if segs:
+            d = " ".join(f"M {a:.1f} {b:.1f} L {c:.1f} {e:.1f}" for a, b, c, e in segs)
+            self.path(d, sw=sw, arrow=False)
+
+    def group(self) -> "_Group":
+        """with c.group(): 其中的图元在 SVG 中归入一个 <g>，导出 Visio 时成为一个组合。"""
+        return _Group(self)
+
+    def filled(self, x, y, w, h, fill, *, sw=SW_THIN) -> None:
+        """条形段或图例色块：fill 为颜色，或 HATCHES 中的纹理名（白底加线条）。"""
+        if fill in HATCHES:
+            self.rect(x, y, w, h, fill=WHITE, stroke=LINE, sw=sw, rx=0)
+            self.hatch(x, y, w, h, fill, sw=sw)
+        else:
+            self.rect(x, y, w, h, fill=fill, stroke=LINE, sw=sw, rx=0)
 
     def text(self, x, y, text, size=FS, *, color=INK, weight=400, anchor="start"):
         # xml:space="preserve" 保住 SQL 的行首缩进，否则 SVG 会折叠前导空白
@@ -298,7 +347,7 @@ class Canvas:
                 hx = x + w / 2 - lw / 2 if align == "center" else x
                 lead = len(line.text) - len(line.text.lstrip(" "))
                 skip = measure(" " * lead, line.size) if align != "center" else 0
-                self.rect(hx + skip - 4, baseline - line.size * 0.86, lw - skip + 8, line.size * 1.16,
+                self.rect(hx + skip - 5, baseline - line.size * 0.90, lw - skip + 10, line.size * 1.22,
                           fill=GRAY_LIGHT, stroke=GRAY_LIGHT, sw=0, rx=0)
             if align == "center":
                 self.text(x + w / 2, baseline, line.text, line.size, color=line.fill,
@@ -307,12 +356,13 @@ class Canvas:
                 self.text(x, baseline, line.text, line.size, color=line.fill,
                           weight=line.bold, anchor="start")
 
-    def box(self, x, y, w, h, lines: list[Line], *, style="plain", pad_x=22, pad_y=14,
+    def box(self, x, y, w, h, lines: list[Line], *, style="plain", pad_x=16, pad_y=10,
             align="center", name=None, dash=None) -> None:
         fill, stroke = STYLE[style]
         self.rect(x, y, w, h, fill=fill, stroke=stroke, dash=dash)
-        self.block(lines, x + pad_x, y + pad_y, w - 2 * pad_x, h - 2 * pad_y,
-                   align=align, where=name or lines[0].text)
+        if lines:
+            self.block(lines, x + pad_x, y + pad_y, w - 2 * pad_x, h - 2 * pad_y,
+                       align=align, where=name or lines[0].text)
         if name:
             self.panels.append((name, x, y, w, h))
 
@@ -321,29 +371,22 @@ class Canvas:
         fill, stroke = STYLE[style]
         self.rect(x, y, w, h, fill=fill, stroke=stroke)
         if title:
-            self.label(x + 4, y - 14, T(title), limit=w, where=f"面板标题 {title}")
+            self.label(x + 2, y - 13, T(title), limit=w, where=f"面板标题 {title}")
         self.panels.append((name or title or "panel", x, y, w, h))
-
-    def badge(self, cx, cy, text, *, style="plain"):
-        w = measure(text, FS) + 2 * 22
-        h = FS * 1.9
-        fill, stroke = STYLE[style]
-        self.rect(cx - w / 2, cy - h / 2, w, h, fill=fill, stroke=stroke, rx=h / 2)
-        self.text(cx, cy + FS * 0.35, text, FS, anchor="middle")
-        return w
 
     def line_label(self, cx, cy, text):
         """画在连线上的标注：白底遮住线条。"""
-        w = measure(text, FS) + 2 * 14
-        h = FS * 1.6
+        w = measure(text, FS) + 2 * 12
+        h = FS * 1.5
         self.rect(cx - w / 2, cy - h / 2, w, h, fill=WHITE, stroke=WHITE, sw=0, rx=0)
         self.text(cx, cy + FS * 0.35, text, FS, anchor="middle")
         return w
 
     def legend_swatch(self, x, y, fill, text) -> float:
-        """图例项：10×7 磅图样 + 说明；返回占用宽度。"""
-        sw_w, sw_h = 10 * PT, 7 * PT
-        self.rect(x, y - sw_h / 2, sw_w, sw_h, fill=fill, stroke=LINE, sw=SW_THIN, rx=0)
+        """图例项：11×7 磅图样 + 说明；返回占用宽度。"""
+        sw_w, sw_h = 11 * PT, 7 * PT
+        with self.group():
+            self.filled(x, y - sw_h / 2, sw_w, sw_h, fill)
         self.text(x + sw_w + 12, y + FS * 0.35, text, FS)
         return sw_w + 12 + measure(text, FS)
 
@@ -387,110 +430,104 @@ def _render_png(svg: Path, png: Path, png_width: int, w: int, h: int) -> None:
     )
 
 
+DASH = f"{3 * PT:.0f},{2 * PT:.0f}"
+
+
 # ---------------------------------------------------------------- 图 1：总体架构
 
 def figure1() -> None:
-    c = Canvas(CANVAS_W, 1150, "fig1_architecture")
+    """中间一行为主流程；上方为按数据库、按策略给定的外部输入；下方为诊断与修复回路。
+    诊断在编译之后（含严格编译与试执行），与正文 3.5 节及 repair_loop.py 一致。"""
+    top_h, gap1, main_h, gap2, diag_h = 150, 62, 200, 84, 112
+    y_top = MARGIN
+    y_main = y_top + top_h + gap1
+    y_diag = y_main + main_h + gap2
+    c = Canvas(CANVAS_W, int(y_diag + diag_h + MARGIN), "fig1_architecture")
 
-    # 约束语法按库编译，自上方汇入生成阶段
-    c.box(620, 40, 600, 170, [
-        T("约束语法（JSON Schema）"),
-        B("77 个闭集终结符"),
-        B("按数据库编译 L1 → L2 → L3 → L4"),
+    # 主流程：6 个图框等间距排成一行
+    widths = [226, 280, 256, 278, 268, 262]
+    gap = (CANVAS_W - 2 * MARGIN - sum(widths)) / 5
+    xs = [MARGIN + sum(widths[:i]) + gap * i for i in range(6)]
+    specs = [
+        ("A 输入", "plain", [T("自然语言问题"), T("数据库模式"), B("拼接为提示")]),
+        ("B 模型", "plain", [T("大语言模型"), B("Qwen2.5-Coder-7B"), B("LoRA 微调"), B("约束解码")]),
+        ("C IR", "key", [T("JSON-IR"), B("词表封闭"), B("编码唯一"), B("保留真实标识符")]),
+        ("D 治理", "plain", [T("治理算子（可选）"), B("改写 IR 树"), B("或拒绝查询")]),
+        ("E 编译", "plain", [T("确定性编译器"), B("输出唯一"), B("无等价写法时报错")]),
+        ("F 输出", "plain", [T("目标方言 SQL"), B("SQLite，MySQL"), B("PostgreSQL"), B("SQL Server")]),
+    ]
+    for (name, style, lines), x, w in zip(specs, xs, widths):
+        c.box(x, y_main, w, main_h, lines, style=style, name=name)
+    mid = y_main + main_h / 2
+    for i in range(5):
+        c.arrow(xs[i] + widths[i], mid, xs[i + 1], mid)
+    cx = [x + w / 2 for x, w in zip(xs, widths)]
+
+    # 上方：约束语法 → 模型；访问策略 → 治理算子
+    gw = 610
+    c.box(cx[1] - 0.44 * gw, y_top, gw, top_h, [
+        T("按数据库生成的约束语法"),
+        B("L1 JSON 结构；L2 终结符闭集；"),
+        B("L3 表名与列名；L4 列—表绑定"),
     ], name="G 约束语法")
-    c.arrow(920, 210, 920, 270)
+    c.arrow(cx[1], y_top + top_h, cx[1], y_main)
+    pw = 424
+    px = cx[3] - 0.5 * pw
+    c.box(px, y_top, pw, top_h, [
+        T("访问策略"),
+        B("改写型：行级过滤、列脱敏"),
+        B("拒绝型：表白名单、列黑名单"),
+    ], name="P 策略")
+    c.arrow(cx[3], y_top + top_h, cx[3], y_main)
 
-    # 第一行：输入 → 受约束生成 → 规范 IR
-    row1, h1 = 270, 260
-    c.box(MARGIN, row1, 440, h1, [
-        T("自然语言问题 $q$"),
-        T("数据库模式 $S$"),
-        N("拼接为提示模板"),
-    ], name="A 输入")
-    c.box(620, row1, 600, h1, [
-        T("Qwen2.5-Coder-7B"),
-        B("LoRA 微调 · 温度 0"),
-        B("xgrammar 约束解码"),
-        N("L1 结构 → L2 闭集 →"),
-        N("L3 模式项 → L4 列—表绑定"),
-    ], name="B 生成")
-    c.box(1340, row1, 400, h1, [
-        T("规范 JSON-IR"),
-        B("真实表名 / 列名"),
-        B("方言无关"),
-        N("编码唯一"),
-        N("零 SQL 原文透传"),
-    ], style="key", name="C 中间表示")
-    c.arrow(500, row1 + h1 / 2, 620, row1 + h1 / 2)
-    c.arrow(1220, row1 + h1 / 2, 1340, row1 + h1 / 2)
+    # 拒绝分支：由治理算子引出，不进入编译器
+    rx0 = px + pw + 72
+    rw = CANVAS_W - MARGIN - rx0
+    c.box(rx0, y_top, rw, top_h, [T("拒绝"), B("引用被禁对象时终止，"), B("不生成 SQL")], style="fail", name="拒绝")
+    bend, out_x = y_top + top_h + gap1 / 2, xs[3] + widths[3] - 34
+    c.path(f"M {out_x:.1f} {y_main:.1f} L {out_x:.1f} {bend:.1f} L {rx0 + rw / 2:.1f} {bend:.1f} "
+           f"L {rx0 + rw / 2:.1f} {y_top + top_h:.1f}")
 
-    # 第二行：保证网关 → 确定性编译 → 目标方言输出
-    row2, h2 = 690, 260
-    # IR 下行进入保证网关：折线绕开两行图框，不与修复回路相交
-    c.path(f"M 1540 {row1 + h1} L 1540 {row2 - 40} L 370 {row2 - 40} L 370 {row2}")
-    c.line_label(955, row2 - 40, "IR 进入编译前保证网关")
-    # 修复回路：从网关折返生成阶段，走更靠上的通道（虚线）
-    c.path(f"M 150 {row2} L 150 {row1 + h1 + 50} L 700 {row1 + h1 + 50} L 700 {row1 + h1}",
-           dash=f"{3 * PT:.0f},{2 * PT:.0f}")
-    c.line_label(425, row1 + h1 + 50, "失败诊断回填（≤ 2 轮）")
-
-    c.panel(MARGIN, row2, 660, h2, name="D 保证网关")
-    c.block([T("编译前保证网关")], MARGIN, row2 + 8, 660, 50, where="D 标题")
-    c.box(90, row2 + 74, 290, 160, [
-        T("静态校验"), B("规范形 / 作用域"), B("聚合与分组覆盖"),
-    ], pad_x=14, pad_y=12)
-    c.box(430, row2 + 74, 260, 160, [
-        T("治理算子"), B("行过滤 / 脱敏"), B("白名单 / 黑名单"),
-    ], pad_x=14, pad_y=12)
-    c.arrow(380, row2 + 154, 430, row2 + 154)
-
-    c.box(780, row2, 420, h2, [
-        T("确定性多方言编译器"),
-        B("递归下降 · 输出唯一"),
-        B("无等价写法则显式报错"),
-    ], name="E 编译器")
-    c.box(1270, row2, 470, h2, [
-        T("目标方言 SQL"),
-        B("SQLite · MySQL"),
-        B("PostgreSQL · SQL Server"),
-        N("目标方言后移"),
-    ], name="F 输出")
-    c.arrow(720, row2 + h2 / 2, 780, row2 + h2 / 2)
-    c.arrow(1200, row2 + h2 / 2, 1270, row2 + h2 / 2)
-
-    # 拒绝分支：编译前终止
-    c.arrow(390, row2 + h2, 390, row2 + h2 + 60)
-    c.box(MARGIN, row2 + h2 + 60, 720, 120, [
-        T("拒绝型策略 / 校验失败"),
-        B("fail closed：编译前终止，不产出 SQL"),
-    ], style="fail", name="拒绝分支")
+    # 下方：诊断与修复回路
+    dx = xs[2]
+    c.box(dx, y_diag, CANVAS_W - MARGIN - dx, diag_h, [
+        T("诊断"),
+        B("解析、规范形与严格编译 → 表与列的存在性及归属 → GROUP BY 覆盖 → 试执行"),
+    ], name="H 诊断")
+    c.arrow(cx[5], y_main + main_h, cx[5], y_diag)
+    dy = y_diag + diag_h / 2
+    c.path(f"M {dx:.1f} {dy:.1f} L {cx[1]:.1f} {dy:.1f} L {cx[1]:.1f} {y_main + main_h:.1f}", dash=DASH)
+    c.block([B("未通过诊断时，"), B("附失败原因重新生成"), B("（至多两轮）")],
+            MARGIN, y_diag - 18, cx[1] - MARGIN - 20, diag_h + 18, where="回路说明")
     c.save()
 
 
 # ---------------------------------------------------------------- 图 2：同一查询的四种表示
 
 def figure2() -> None:
-    c = Canvas(CANVAS_W, 1540, "fig2_ir_example")
+    title = 44                                   # 面板标题占用的高度
+    y1, h1 = MARGIN + title, 7 * LH + 26
+    y2, h2 = y1 + h1 + 64 + title, 22 + 56 + 48 + 4 * LH + 30 + 22
+    y3, h3 = y2 + h2 + 64 + title, 5 * LH + 26
+    c = Canvas(CANVAS_W, int(y3 + h3 + MARGIN), "fig2_ir_example")
+    left, right = MARGIN, CANVAS_W - MARGIN
 
     # (a) 自然语言与模式：示例取自 BIRD 开发集第 46 题（california_schools）
-    ax, ay, aw, ah = MARGIN, 90, 780, 440
-    c.panel(ax, ay, aw, ah, "(a) 自然语言问题与数据库模式")
+    aw = 850
+    c.panel(left, y1, aw, h1, "(a) 自然语言问题与数据库模式")
     c.block([
-        T("1～12 年级在读人数最多的"),
-        T("州立特殊学校是哪所？"),
-        N("外部知识：州立特殊学校指 DOC = 31"),
-    ], ax + 30, ay + 18, aw - 60, 150, align="left", where="(a) 问题")
-    c.label(ax + 30, ay + 214, N("相关数据库模式"))
-    c.box(ax + 30, ay + 236, 300, 176, [
-        T("schools"), B("School · DOC"), B("CDSCode"),
-    ], pad_x=14)
-    c.box(ax + 370, ay + 236, 380, 176, [
-        T("frpm"), B("CDSCode"), B("Enrollment (K-12)"),
-    ], pad_x=14)
+        T("问题：1～12 年级在读人数最多的州立特殊学校是哪所？"),
+        B("外部知识：州立特殊学校指 DOC = 31"),
+        B("相关模式："),
+        B("    schools (CDSCode, School, DOC, …)"),
+        B("    frpm (CDSCode, Enrollment (K-12), …)"),
+        B("    外键：frpm.CDSCode → schools.CDSCode"),
+    ], left + 24, y1 + 13, aw - 48, h1 - 26, align="left", where="(a)")
 
-    # (b) gold SQL
-    bx, bw = 920, 820
-    c.panel(bx, ay, bw, ah, "(b) gold SQL（SQLite）")
+    # (b) 标注 SQL
+    bx = left + aw + 60
+    bw = right - bx
+    c.panel(bx, y1, bw, h1, "(b) 标注 SQL（SQLite）")
     c.block([
         B("SELECT T2.School"),
         B("FROM frpm AS T1"),
@@ -499,169 +536,136 @@ def figure2() -> None:
         B("WHERE T2.DOC = 31"),
         B("ORDER BY T1.`Enrollment (K-12)` DESC"),
         B("LIMIT 1"),
-    ], bx + 36, ay + 20, bw - 72, 330, align="left", where="(b) SQL")
-    c.label(bx + 36, ay + ah - 34, N("SQL 同时承载查询语义与目标方言形式，二者未解耦"),
-            limit=bw - 72)
-    c.arrow(ax + aw, ay + ah / 2, bx, ay + ah / 2)
+    ], bx + 24, y1 + 13, bw - 48, h1 - 26, align="left", where="(b)")
 
-    # (b) → (c)：折线避开两个面板标题
-    cy0 = 700
-    c.path(f"M 1330 {ay + ah} L 1330 {ay + ah + 50} L 800 {ay + ah + 50} L 800 {cy0}")
-    c.line_label(1065, ay + ah + 50, "SQL → 规范 IR")
+    # (c) JSON-IR 树：节点与 sql_to_ir.py 对该查询的实际输出一一对应
+    c.panel(left, y2, right - left, h2, "(c) JSON-IR（以树形展示）")
+    inner_l, inner_r = left + 24, right - 24
+    root_w, root_h, ry = 260, 56, y2 + 22
+    rc = (left + right) / 2
+    c.box(rc - root_w / 2, ry, root_w, root_h, [T("query")], style="key", pad_y=4)
+    kids = [
+        (330, [T("select"), B("column: schools.School")]),
+        (530, [T("from: join (inner)"), B("left: frpm AS T1"), B("right: schools AS T2"),
+               B("on: frpm.CDSCode = schools.CDSCode")]),
+        (330, [T("where: compare (=)"), B("column: schools.DOC"), B("literal: 31")]),
+        (440, [T("order_by, limit"), B("column: frpm.Enrollment (K-12)"), B("dir: desc"), B("limit: 1")]),
+    ]
+    kgap = (inner_r - inner_l - sum(w for w, _ in kids)) / 3
+    bus, ky = ry + root_h + 24, ry + root_h + 48
+    kh = y2 + h2 - 22 - ky
+    x, centers = inner_l, []
+    for w, lines in kids:
+        c.box(x, ky, w, kh, [])
+        c.block(lines, x + 18, ky + 15, w - 36, len(lines) * LH, align="left", where="(c) 节点")   # 顶端对齐
+        centers.append(x + w / 2)
+        x += w + kgap
+    c.path(f"M {rc:.1f} {ry + root_h:.1f} L {rc:.1f} {bus:.1f}", arrow=False)
+    c.path(f"M {centers[0]:.1f} {bus:.1f} L {centers[-1]:.1f} {bus:.1f}", arrow=False)
+    for x in centers:
+        c.path(f"M {x:.1f} {bus:.1f} L {x:.1f} {ky:.1f}", arrow=False)
 
-    # (c) 规范 IR 树
-    cx, cw, ch = MARGIN, 1040, 670
-    c.panel(cx, cy0, cw, ch, "(c) 规范 JSON-IR（树视图）")
-    root_x, root_w = cx + 380, 300
-    c.box(root_x, cy0 + 30, root_w, 76, [T("type: query")], style="key", pad_y=8)
-    rx_mid = root_x + root_w / 2
-    lx_mid, rxx_mid = cx + 250, cx + 790
-    r1, r1h, r2, r2h = cy0 + 166, 250, cy0 + 466, 176
-    bus1, bus2 = cy0 + 136, cy0 + 441
-    for d in (f"M {rx_mid} {cy0 + 106} L {rx_mid} {bus1} L {lx_mid} {bus1} L {lx_mid} {r1}",
-              f"M {rx_mid} {bus1} L {rxx_mid} {bus1} L {rxx_mid} {r1}",
-              f"M {rx_mid} {bus1} L {rx_mid} {bus2} L {lx_mid} {bus2} L {lx_mid} {r2}",
-              f"M {rx_mid} {bus2} L {rxx_mid} {bus2} L {rxx_mid} {r2}"):
-        c.path(d, arrow=False)
-    node = dict(pad_x=20, pad_y=14, align="left")
-    nw = 470
-    c.box(lx_mid - nw / 2, r1, nw, r1h, [
-        T("select"), B("column: schools.School"),
-    ], **node)
-    c.box(rxx_mid - nw / 2, r1, nw, r1h, [
-        T("from: join (inner)"),
-        B("left: frpm AS T1"),
-        B("right: schools AS T2"),
-        B("on: frpm.CDSCode"),
-        B("    = schools.CDSCode"),
-    ], **node)
-    c.box(lx_mid - nw / 2, r2, nw, r2h, [
-        T("where: compare (=)"), B("schools.DOC = 31"),
-    ], **node)
-    c.box(rxx_mid - nw / 2, r2, nw, r2h, [
-        T("order_by · limit"),
-        B('frpm."Enrollment (K-12)"'),
-        B("desc · limit: 1"),
-    ], **node)
+    # (a) → (c) 模型生成；(b) → (c) 转换器；标注位于面板标题右侧的空白处
+    for x, text in ((left + aw * 0.72, "模型生成"), (bx + bw * 0.5, "转换器（构造训练目标）")):
+        c.arrow(x, y1 + h1, x, y2)
+        c.label(x + 14, y1 + h1 + 46, B(text))
 
-    # (d) 编译结果：compiler.py 对该 IR 的实际输出（SQL Server），灰底加粗行为方言改写
-    dx, dw = 1180, 560
-    c.panel(dx, cy0, dw, ch, "(d) 确定性编译到 SQL Server")
-    hl = dict(weight=700, highlight=True)
+    # (d) 编译结果：compiler.py 对该 IR 的实际输出（SQL Server，换行也与输出一致），灰底为方言改写
+    c.panel(left, y3, right - left, h3, "(d) 编译到 SQL Server 的结果")
+    sql = ["SELECT T2.School",
+           "FROM frpm AS T1 INNER JOIN schools AS T2 ON T1.CDSCode = T2.CDSCode",
+           "WHERE T2.DOC = 31",
+           "ORDER BY T1.[Enrollment (K-12)] DESC",
+           "OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY"]
+    marks = {3: "[Enrollment (K-12)]", 4: sql[4]}
+    tx, ty = left + 24, y3 + (h3 - len(sql) * LH) / 2
+    for i, text in enumerate(sql):
+        base = ty + (i + 1) * LH - 0.30 * LH
+        if i in marks:
+            pre = text[:text.index(marks[i])]
+            c.rect(tx + measure(pre, FS) - 4, base - FS * 0.88, measure(marks[i], FS) + 8, FS * 1.18,
+                   fill=GRAY_LIGHT, stroke=GRAY_LIGHT, sw=0, rx=0)
+        c.text(tx, base, text, FS)
     c.block([
-        B("SELECT T2.School"),
-        B("FROM frpm AS T1"),
-        B("INNER JOIN schools AS T2"),
-        B("    ON T1.CDSCode"),
-        B("        = T2.CDSCode"),
-        B("WHERE T2.DOC = 31"),
-        B("ORDER BY"),
-        B("    T1.[Enrollment (K-12)]", **hl),
-        B("    DESC"),
-        B("OFFSET 0 ROWS", **hl),
-        B("FETCH NEXT 1 ROWS ONLY", **hl),
-    ], dx + 30, cy0 + 20, dw - 60, 490, align="left", where="(d) SQL")
-    c.block([
-        N("灰底加粗为编译器所做的方言改写："),
-        N("含空格的标识符加方括号，"),
-        N("LIMIT 改写为 OFFSET…FETCH。"),
-    ], dx + 30, cy0 + 520, dw - 60, 130, align="left", where="(d) 注")
-    c.arrow(cx + cw, cy0 + ch / 2, dx, cy0 + ch / 2)
-
-    # 底部：IR 的设计原则
-    labels = ["闭集终结符（77）", "编码唯一", "保留真实标识符", "零 SQL 原文透传"]
-    widths = [measure(t, FS) + 44 for t in labels]
-    gap = (CANVAS_W - 2 * MARGIN - sum(widths)) / (len(widths) - 1)
-    cursor = MARGIN
-    for text, w in zip(labels, widths):
-        c.badge(cursor + w / 2, 1440, text)
-        cursor += w + gap
-    c.label(MARGIN, 1516,
-            N("语义对齐：投影 → select；连接 → from；筛选条件 → where；排序与截断 → order_by、limit。"),
-            limit=CANVAS_W - 2 * MARGIN)
+        B("灰底为编译器按目标方言改写之处："),
+        B("含空格的标识符改用方括号，"),
+        B("LIMIT 改写为 OFFSET…FETCH。"),
+    ], 1230, y3 + 13, right - 24 - 1230, h3 - 26, align="left", where="(d) 注")
+    x = (left + right) / 2
+    c.arrow(x, y2 + h2, x, y3)
+    c.label(x + 14, y2 + h2 + 46, B("编译器"))
     c.save()
 
 
-# ---------------------------------------------------------------- 图 5：治理原语的可执行判据
+# ---------------------------------------------------------------- 图 5：治理策略的可执行判据
 
 def figure5() -> None:
-    c = Canvas(CANVAS_W, 1500, "fig5_governance_oracle")
+    left, right = MARGIN, CANVAS_W - MARGIN
+    y_a = MARGIN + 44
+    bh, vgap, vh, hb = 148, 36, 106, 148
+    yv = y_a + 2 * bh + vgap + 60
+    yn = yv + vh + 42
+    yb = yn + 80
+    c = Canvas(CANVAS_W, int(yb + hb + MARGIN), "fig5_governance_oracle")
 
-    # (a) 改写型策略
-    c.label(MARGIN, 52, T("(a) 改写型策略：以受限视图语义构造与实施路线无关的执行式判据"),
-            limit=CANVAS_W - 2 * MARGIN)
-    c.box(MARGIN, 250, 340, 200, [T("原查询 $Q$"), T("原数据库 $D$"), T("治理策略 $P$")],
+    # (a) 改写型策略：参考路径与被测路径
+    c.label(left + 2, y_a - 13, T("(a) 改写型策略（行级过滤、列脱敏）"))
+    y1, y2 = y_a, y_a + bh + vgap
+    c.box(left, y1 + (2 * bh + vgap - 150) / 2, 236, 150, [T("原查询 $Q$"), T("原数据库 $D$"), T("访问策略 $P$")],
           name="输入")
-
-    c.label(470, 112, N("参考路径"))
-    c.box(470, 128, 520, 180, [
-        T("构造受限数据库 $D_P$"), B("以同名临时视图遮蔽原表"), B("行级过滤 / 列脱敏写入视图"),
+    x1, w1, x2, w2 = 330, 560, 962, 380
+    c.box(x1, y1, w1, bh, [
+        T("参考路径：构造受限数据库 $D_P$"), B("以同名临时视图遮蔽原表，"), B("把策略 $P$ 写入视图定义"),
     ], name="R1")
-    c.box(1060, 128, 380, 180, [
-        T("执行原查询"), B("$R = Q(D_P)$"), B("参考多重集"),
-    ], name="R2")
-
-    c.label(470, 372, N("被测路径"))
-    c.box(470, 388, 520, 220, [
-        T("实施路线 R1～R3"),
-        B("R1 正则 · R1S 保守失败"),
-        B("R2 SQL AST · R3 IR（本文）"),
-        B("按策略 $P$ 改写：$Q$ → $Q$′"),
+    c.box(x2, y1, w2, bh, [T("执行原查询"), B("$R$ = Exec($Q$, $D_P$)")], name="R2")
+    c.box(x1, y2, w1, bh, [
+        T("被测路径：按策略 $P$ 改写查询"), B("R0 恒等；R1 正则；R1S 保守正则；"), B("R2 语法树；R3 IR 变换"),
     ], name="T1")
-    c.box(1060, 388, 380, 220, [
-        T("在原数据库执行"), B("$G = Q$′$(D)$"), B("被测多重集"),
-    ], name="T2")
+    c.box(x2, y2, w2, bh, [T("执行改写后的查询 $Q$′"), B("$G$ = Exec($Q$′, $D$)")], name="T2")
+    m1, m2 = y1 + bh / 2, y2 + bh / 2
+    fork = (left + 236 + x1) / 2
+    cy = (m1 + m2) / 2
+    c.path(f"M {left + 236} {cy:.1f} L {fork:.1f} {cy:.1f} L {fork:.1f} {m1:.1f} L {x1} {m1:.1f}")
+    c.path(f"M {fork:.1f} {cy:.1f} L {fork:.1f} {m2:.1f} L {x1} {m2:.1f}")
+    c.arrow(x1 + w1, m1, x2, m1)
+    c.arrow(x1 + w1, m2, x2, m2)
 
-    c.path("M 400 350 L 435 350 L 435 218 L 470 218")
-    c.path("M 435 350 L 435 498 L 470 498")
-    c.arrow(990, 218, 1060, 218)
-    c.arrow(990, 498, 1060, 498)
+    # 判定：比较 G 与 R 两个多重集
+    xj, wj = 1436, right - 1436
+    c.box(xj, y1, wj, 2 * bh + vgap, [T("比较多重集"), T("$G$ 与 $R$")], name="判定")
+    c.arrow(x2 + w2, m1, xj, m1)
+    c.arrow(x2 + w2, m2, xj, m2)
 
-    # 两条路径汇入判定块，纵向通道位于所有图框右侧
-    top_j = 680
-    c.path(f"M 1440 218 L 1530 218 L 1530 {top_j}")
-    c.path(f"M 1440 498 L 1640 498 L 1640 {top_j}")
-    c.label(1546, 262, B("$R$"))
-    c.label(1656, 542, B("$G$"))
-
-    c.panel(MARGIN, top_j, 1680, 290, name="判定块")
-    c.block([T("多重集差判定（与实施路线无关）")], MARGIN, top_j + 10, 1680, 50, where="判定标题")
-    vy, vw, vh = top_j + 76, 505, 130
-    c.box(105, vy, vw, vh, [B("$G − R ≠$ ∅"), B("泄漏：返回策略不允许的行")], style="fail")
-    c.box(650, vy, vw, vh, [B("$G − R =$ ∅，$R − G ≠$ ∅"), B("过度限制：可用性问题")])
-    c.box(1195, vy, vw, vh, [B("$G = R$"), B("正确：与受限视图语义一致")])
-    c.label(105, top_j + 252,
-            N("泄漏与过度限制不对称，前者是安全事故；比较对象为多重集，含 ORDER BY 的查询另比较行序。"),
-            limit=1590)
-
-    # 有效样本对筛选
-    fy = top_j + 320
-    c.panel(MARGIN, fy, 1680, 140, name="筛选带")
-    c.label(105, fy + 56, T("有效样本对筛选"))
-    c.label(105, fy + 104, N("先计算无策略基线 $U = Q(D)$；仅当 $R ≠ U$ 时该样本对才进入主表统计。"),
-            limit=980)
-    c.badge(1250, fy + 70, "$R ≠ U$：纳入")
-    c.badge(1560, fy + 70, "$R = U$：剔除")
+    # 三种结论
+    vg = 34
+    vw = (right - left - 2 * vg) / 3
+    outcomes = [([B("$G − R ≠$ ∅"), T("泄漏：返回了策略不允许的行")], "fail"),
+                ([B("$G − R =$ ∅ 且 $R − G ≠$ ∅"), T("过度限制：缺少应当返回的行")], "plain"),
+                ([B("$G = R$"), T("正确")], "plain")]
+    bus = y2 + bh + 30
+    xc = xj + wj / 2
+    centers = [left + k * (vw + vg) + vw / 2 for k in range(3)]
+    c.path(f"M {xc:.1f} {y2 + bh:.1f} L {xc:.1f} {bus:.1f} L {centers[0]:.1f} {bus:.1f} L {centers[0]:.1f} {yv:.1f}")
+    for x in centers[1:]:
+        c.arrow(x, bus, x, yv)
+    for k, (lines, style) in enumerate(outcomes):
+        c.box(left + k * (vw + vg), yv, vw, vh, lines, style=style, name=f"结论{k}")
+    c.label(left + 2, yn, B("有效样本对：仅统计施加策略后结果发生变化的样本对，即 $R ≠$ Exec($Q$, $D$)。"),
+            limit=right - left)
 
     # (b) 拒绝型策略
-    by = fy + 230
-    c.label(MARGIN, by - 28, T("(b) 拒绝型策略：以空模式克隆上的名字解析作为可执行判据"),
-            limit=CANVAS_W - 2 * MARGIN)
-    c.box(MARGIN, by, 420, 180, [T("构造空模式克隆"), B("按策略删除被禁的表与列")], name="B1")
-    c.box(530, by, 380, 180, [
-        T("对原查询 $Q$ 预编译"), B("不执行、不返回数据"), B("由 SQLite 完成名字解析"),
-    ], name="B2", pad_x=16)
-    c.box(960, by, 780, 80, [B("预编译失败 ＝ 引用了被禁对象 ＝ 正确拒绝")], name="B3")
-    c.box(960, by + 100, 780, 80, [B("预编译成功 ＝ 未引用被禁对象 ＝ 正确放行")], name="B4")
-    c.arrow(480, by + 90, 530, by + 90)
-    c.path(f"M 910 {by + 90} L 935 {by + 90}", arrow=False)
-    c.path(f"M 935 {by + 40} L 935 {by + 140}", arrow=False)
-    c.arrow(935, by + 40, 960, by + 40)
-    c.arrow(935, by + 140, 960, by + 140)
-
-    c.label(MARGIN, by + 236,
-            N("该判据可捕获别名限定的引用、IN (SELECT …) 内部的引用，以及 WHERE 1=0 死分支中的引用。"),
-            limit=CANVAS_W - 2 * MARGIN)
+    c.label(left + 2, yb - 13, T("(b) 拒绝型策略（表白名单、列黑名单）"))
+    c.box(left, yb, 430, hb, [T("构造空模式副本"), B("只保留表结构，"), B("并删去被禁的表与列")], name="B1")
+    c.box(506, yb, 470, hb, [T("在副本上预编译 $Q$"), B("由 SQLite 解析名字，"), B("不执行，不读取数据")], name="B2")
+    xb = 1066
+    hh = (hb - 18) / 2
+    c.box(xb, yb, right - xb, hh, [B("报错：引用了被禁对象，应当拒绝")], name="B3", pad_y=4)
+    c.box(xb, yb + hh + 18, right - xb, hh, [B("通过：未引用被禁对象，应当放行")], name="B4", pad_y=4)
+    m = yb + hb / 2
+    c.arrow(left + 430, m, 506, m)
+    f2 = (976 + xb) / 2
+    c.path(f"M 976 {m:.1f} L {f2:.1f} {m:.1f} L {f2:.1f} {yb + hh / 2:.1f} L {xb} {yb + hh / 2:.1f}")
+    c.path(f"M {f2:.1f} {m:.1f} L {f2:.1f} {yb + hb - hh / 2:.1f} L {xb} {yb + hb - hh / 2:.1f}")
     c.save()
 
 

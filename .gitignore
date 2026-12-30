@@ -5,3 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+# 绘图脚本的输出
+figures/*.svg
+figures/*.png
+figures/plot_data.json

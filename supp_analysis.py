@@ -9,34 +9,62 @@ gold_broken 的行；逐种子 McNemar（精确二项），跨种子配对 t 检
 标签：BIRD  A_sqlsft_s42 … F_sqlcon_s42（SQL-C）
       Spider 种子 42 沿用旧名 SP_A_sqlsft；其余 SP_A_sqlsft_s1337、SP_F_sqlcon_s42 …
 
-用法: python supp_analysis.py --base ../out --supp ../out/supp
+v12 起：--v12 目录优先（G 组 = SQL + 语法约束 + 修复；Spider B 组按 SQLite 双引号
+语义诊断重跑），并在主口径上追加两项统计：
+  Holm 校正   对同一数据集上的 4 组路线比较（E−G、E−B、D−F、C−A）的跨种子 p 值校正
+  按题 bootstrap  每题先取 3 个种子的平均差值，再对题目重抽样，得 95% 百分位区间
+
+用法: python supp_analysis.py --base ../out --supp ../out/supp [--v12 ../out/v12]
 """
 import argparse
 import json
 import math
+import random
 from collections import Counter
 from pathlib import Path
 
 SEEDS = [42, 1337, 2024]
 NAMES = {"A": "A_sqlsft", "B": "B_sqlrep", "C": "C_irraw", "D": "D_irl4con",
-         "E": "E_irl4rep", "F": "F_sqlcon"}
+         "E": "E_irl4rep", "F": "F_sqlcon", "G": "G_sqlconrep"}
 LABEL = {"A": "SQL", "B": "SQL+修复", "C": "IR 无约束", "D": "IR+L4",
-         "E": "IR+L4+修复", "F": "SQL+语法约束"}
+         "E": "IR+L4+修复", "F": "SQL+语法约束",
+         "G": "SQL+约束+修复"}
+ROUTE = [("E", "G"), ("E", "B"), ("D", "F"), ("C", "A")]   # Holm 校正族
+BOOT_N, BOOT_SEED = 10000, 20261216
 
 
 def tag(ds, g, s):
     t = NAMES[g]
     if ds == "spider":
-        return f"SP_{t}" if (s == 42 and g != "F") else f"SP_{t}_s{s}"
-    return f"{t}_s{s}"
+        return [f"SP_{t}_s{s}"] + ([f"SP_{t}"] if s == 42 else [])
+    return [f"{t}_s{s}"]
 
 
-def find(dirs, t):
+def find(dirs, tags):
     for d in dirs:
-        p = Path(d) / f"report_{t}.detail.json"
-        if p.exists():
-            return json.loads(p.read_text(encoding="utf-8"))
+        for t in tags:
+            p = Path(d) / f"report_{t}.detail.json"
+            if p.exists():
+                return json.loads(p.read_text(encoding="utf-8"))
     return None
+
+
+def holm(ps):
+    """Holm 逐步校正，返回与输入同序的校正后 p 值。"""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    out, run_max = [0.0] * len(ps), 0.0
+    for k, i in enumerate(order):
+        run_max = max(run_max, min(1.0, (len(ps) - k) * ps[i]))
+        out[i] = run_max
+    return out
+
+
+def boot_ci(per_q):
+    """按题重抽样的 95% 百分位区间（百分点）。per_q：每题 3 种子平均差值。"""
+    rng = random.Random(BOOT_SEED)
+    n = len(per_q)
+    ms = sorted(sum(rng.choices(per_q, k=n)) / n * 100 for _ in range(BOOT_N))
+    return ms[int(0.025 * BOOT_N)], ms[int(0.975 * BOOT_N) - 1]
 
 
 def mcnemar(b, c):
@@ -61,8 +89,8 @@ def t_df2(ds):
     return m, t, 1 - abs(t) / math.sqrt(t * t + 2)
 
 
-def run(ds, dirs, title):
-    groups = "ABCDEF"
+def run(ds, dirs, title, extra=False):
+    groups = "ABCDEFG"
     data = {(g, s): find(dirs, tag(ds, g, s)) for g in groups for s in SEEDS}
     broken = {i for r in data.values() if r for i, x in enumerate(r)
               if x["category"] == "gold_broken"}
@@ -96,8 +124,10 @@ def run(ds, dirs, title):
               f"{pct('parse_error'):6.2f}  {pct('static_invalid'):6.2f}  "
               f"{pct('exec_error'):6.2f}")
     print("\n  比较 X−Y：逐种子 diff（b/c, McNemar p）｜跨种子 t 检验")
+    pv = {}
     for x, y in [("E", "B"), ("D", "A"), ("B", "A"), ("E", "D"), ("C", "A"),
-                 ("D", "C"), ("F", "A"), ("D", "F"), ("C", "F")]:
+                 ("D", "C"), ("F", "A"), ("D", "F"), ("C", "F"),
+                 ("E", "G"), ("G", "F"), ("G", "B")]:
         if x not in acc or y not in acc:
             continue
         diffs, cells = [], []
@@ -115,8 +145,23 @@ def run(ds, dirs, title):
         tt = ""
         if len(diffs) == 3:
             m, t, p = t_df2(diffs)
+            pv[(x, y)] = p
             tt = f"｜均值 {m:+.2f}  t={t:+.2f}  p={p:.3f}"
         print(f"  {x}−{y}: " + "  ".join(cells) + tt)
+    if extra and all(c in pv for c in ROUTE):
+        adj = holm([pv[c] for c in ROUTE])
+        print("\n  Holm 校正（4 组路线比较）：" + "  ".join(
+            f"{x}−{y} p={pv[(x, y)]:.3f}→{a:.3f}" for (x, y), a in zip(ROUTE, adj)))
+    if extra:
+        print("  按题 bootstrap 95% 区间：")
+        for x, y in pv:
+            X = [keep(data[(x, s)]) for s in SEEDS]
+            Y = [keep(data[(y, s)]) for s in SEEDS]
+            per_q = [sum((a["category"] == "ok") - (b["category"] == "ok")
+                         for a, b in zip(qa, qb)) / 3
+                     for qa, qb in zip(zip(*X), zip(*Y))]
+            lo, hi = boot_ci(per_q)
+            print(f"    {x}−{y}: {sum(per_q) / len(per_q) * 100:+.2f} [{lo:+.2f}, {hi:+.2f}]")
     return data
 
 
@@ -126,11 +171,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True, help="原始报告目录（代码/out）")
     ap.add_argument("--supp", required=True, help="补充实验报告目录（代码/out/supp）")
+    ap.add_argument("--v12", help="v12 补充报告目录（代码/out/v12，只有 dq 口径）")
     a = ap.parse_args()
     B, S = Path(a.base), Path(a.supp)
     for ds, name in [("bird", "BIRD dev"), ("spider", "Spider dev")]:
         run(ds, [S, B], f"{name}｜原口径（论文旧报告）")
-        run(ds, [S / "dq", B / "dq"], f"{name}｜SQLite 双引号语义（新主口径）")
+        new = ([Path(a.v12) / "dq"] if a.v12 else []) + [S / "dq", B / "dq"]
+        run(ds, new, f"{name}｜严格口径 EX-S（静态校验 + 执行）", extra=True)
+        if a.v12:      # v12 起的主口径：标准执行准确率（exec_only.py 产出）
+            run(ds, [Path(a.v12) / "ex"], f"{name}｜标准执行准确率 EX（主口径）", extra=True)
 
 
 if __name__ == "__main__":

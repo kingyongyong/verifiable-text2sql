@@ -4,11 +4,11 @@
 
 **为什么单独抽出来**
 
-C 组要证明的是"IR 作为生成目标"的价值。如果 C 组带修复而 B 组不带，
+E 组(IR + L4 + 修复)要与带修复的 SQL 组对照。如果 IR 侧带修复而 SQL 侧不带，
 提升就分不清是 IR 的功劳还是修复层的功劳 —— 审稿人一定会问
 "SQL 也能用 sqlglot 解析后做同样的校验，为什么需要 IR"。
 
-所以 B/C 必须共用**同一套修复逻辑**:同样的诊断项、同样的轮数上限、
+所以 B/G(SQL 侧)与 E(IR 侧)必须共用**同一套修复逻辑**:同样的诊断项、同样的轮数上限、
 同样的反馈模板、同样的解码参数。本文件把骨架和钩子分开:
 
     骨架(共用)     : 诊断 → 若失败则把错误回灌 → 重新生成 → 再诊断
@@ -30,6 +30,14 @@ C 组要证明的是"IR 作为生成目标"的价值。如果 C 组带修复而 
   | 可执行          | sqlite3               | 同左                     |
   | 非空结果        | 行数 > 0              | 同左                     |
 
+修复时的约束(--grammar-dir/--grammar-level)须与首轮一致:
+  B = SQL 无约束；G = SQL + 按库 SQL 语法(level=sql)；E = IR + L4。
+
+--sqlite-dq(v12):表/列存在性诊断按 SQLite 双引号回退语义处理，与
+eval_harness.py --sqlite-dq 的评分口径一致。不加时 Spider 风格的
+`= "France"` 会被误诊为"引用了不存在的列"(Spider 上每个种子 120～170 条
+SQL 预测受影响，IR 侧为 0 条)，SQL 侧得到错误反馈，两侧诊断不再对等。
+
 用法:
   python repair_loop.py --model $MODEL --lora $OUT/lora_sql --fmt sql \\
       --pred $OUT/preds_a.jsonl --db-root $DATA/bird/dev_databases \\
@@ -48,6 +56,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import sqlglot                                                    # noqa: E402
 from compiler import compile_json, SQLCompileError                # noqa: E402
+import eval_harness                                               # noqa: E402
 from eval_harness import (load_schemas, check_schema_refs,        # noqa: E402
                           check_groupby_coverage, _strip_fence)
 try:
@@ -178,7 +187,7 @@ def main():
     ap.add_argument("--db-root", required=True)
     ap.add_argument("--tables", action="append", required=True)
     ap.add_argument("--out", required=True)
-    # ---- 受控变量：B/C 必须一致 ----
+    # ---- 受控变量：B/G/E 必须一致 ----
     ap.add_argument("--max-rounds", type=int, default=2)
     ap.add_argument("--check-empty", action="store_true",
                     help="把空结果也当作需要修复（空结果守卫）")
@@ -186,17 +195,21 @@ def main():
     ap.add_argument("--max-new", type=int, default=1024)
     # ---- 非受控 ----
     ap.add_argument("--grammar-dir", default=None,
-                    help="约束解码:修复时同样受语法约束。不加的话 D 组修复"
+                    help="约束解码:修复时同样受语法约束。不加的话修复"
                          "后可能重新引入 parse_error，四项归零保不住")
     ap.add_argument("--grammar-loose", action="store_true")
-    ap.add_argument("--grammar-level", choices=["auto", "l3", "l4"],
-                    default="auto")
+    ap.add_argument("--grammar-level", choices=["auto", "l3", "l4", "sql"],
+                    default="auto",
+                    help="sql=G 组:修复时沿用 F 组的按库 SQL 语法")
+    ap.add_argument("--sqlite-dq", action="store_true",
+                    help="诊断按 SQLite 双引号回退语义处理(与评分口径一致)")
     ap.add_argument("--backend", choices=["vllm", "hf"], default="hf")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-len", type=int, default=8192)
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
+    eval_harness.SQLITE_DQ = args.sqlite_dq
     schemas = load_schemas(args.tables)
     recs = [json.loads(l) for l in Path(args.pred).open(encoding="utf-8")
             if l.strip()]
@@ -208,7 +221,8 @@ def main():
     print(f"{bar}\n自我修正回路  fmt={args.fmt}  最多 {args.max_rounds} 轮\n{bar}")
     print(f"输入 {len(recs)} 条 | 空结果守卫 {'开' if args.check_empty else '关'}"
           + (f" | 约束解码 {'宽松档' if args.grammar_loose else '严格档'}"
-             if args.grammar_dir else " | 无约束"))
+             if args.grammar_dir else " | 无约束")
+          + (" | 诊断按 SQLite 双引号语义" if args.sqlite_dq else ""))
 
     # 每条记录携带自己的 prompt。run_inference 没存 prompt，这里重建，
     # 保证与首轮完全一致。
@@ -356,7 +370,8 @@ def _make_generator(args):
     if args.grammar_dir:
         from run_inference import GrammarPool
         pool = GrammarPool(args.grammar_dir, tok, args.grammar_loose,
-                           level=args.grammar_level)
+                           level=args.grammar_level,
+                           full_vocab_size=int(m.config.vocab_size))
 
     def gen(ps, dbs=None):
         texts = to_chat(ps)

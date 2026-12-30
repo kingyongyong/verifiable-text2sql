@@ -1,10 +1,10 @@
 #!/bin/bash
-# 补充实验队列（论文 5.3、5.4 节）：
+# 补充实验队列（论文第 5 节）：
 #   ① Spider 开发集种子 1337/2024 的 A、B、D、E 与 C 组（种子 42 见 queue_spider.sh、queue_sp_c.sh）
 #   ② SQL 约束基线 F 组：BIRD 与 Spider 开发集 × 种子 42/1337/2024
 # 推理参数与 queue_infer.sh、queue_spider.sh 逐项一致。每份预测按两种口径评分：
 #   results/reports/report_X.json      旧口径（--static-check）
-#   results/reports/dq/report_X.json   论文口径（--static-check --sqlite-dq）
+#   results/reports/dq/report_X.json   静态检查按 SQLite 双引号语义（--static-check --sqlite-dq）
 # 路径约定同 setup_autodl.sh：$PROJ、$DATA、$OUT、$MODEL；权重目录 $W 默认为 $OUT/weights。
 # 单步失败只记录不中断。语法先生成：
 #   make_grammar.py ... --l4 --out $OUT/grammars_spider_l4（见 queue_spider.sh）

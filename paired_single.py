@@ -4,10 +4,10 @@
 
 复现论文中不属于三种子网格的数字:
   · C−A、D−C 等单次运行之间的配对比较(精确 McNemar + 配对 bootstrap 95% 区间)
-  · 表 6 的输出 token 中位数与 P50/P95 延迟
+  · 表 7 的输出 token 中位数与 P50/P95 延迟
 
 分母口径与 agg_seeds.py 一致:任一参与比较的报告判 gold_broken 的样本一律剔除;
---common 指定的报告(如表 3 的 12 次运行)也参与剔除,保证与表 3 同分母。
+--common 指定的报告(如 BIRD 三种子的 12 次运行)也参与剔除,保证与汇总表同分母。
 差值记为 Y−X;b 为仅 X 正确的样本数,c 为仅 Y 正确的样本数(论文对比较 Y−X 的记法)。
 
 用法:
@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--pair", nargs=2, action="append", default=[], metavar=("X", "Y"),
                     help="比较 Y−X,可重复")
     ap.add_argument("--grid", action="store_true",
-                    help="把表 3 的 12 次运行也纳入 gold_broken 剔除(BIRD 比较时使用)")
+                    help="把 BIRD 三种子的 12 次运行也纳入 gold_broken 剔除(BIRD 比较时使用)")
     ap.add_argument("--cost", nargs="*", default=[], help="打印这些报告的长度与延迟")
     args = ap.parse_args()
     for x, y in args.pair:

@@ -44,14 +44,15 @@ A/B/C/D/F 五组实验的对比成立,前提是评测口径**完全一致**。
   # 多组对比
   python eval_harness.py --compare report_a0.json report_a.json report_b.json report_c.json
 
-**--sqlite-dq(论文口径,2026-12 起)**
+**--sqlite-dq(论文采用)**
 
 SQLite 中，双引号包裹、且解析不到任何列的标记是字符串字面量(Spider gold 约 20%
 依赖这一回退)。sqlglot 不看模式，一律当作列引用，静态检查于是在执行前把
 `WHERE country = "France"` 判为 col_not_exist。开启 --sqlite-dq 后，不带表限定、
 以双引号出现、且不是库中任何列名的引用不再计为缺失，交给执行比对判定；规则与
-govern_bench_rw.repair_quoted_literals(论文 6.2 节对 R2 的修正)相同。
-不开时行为与此前逐字一致(旧报告可复现；repair_loop 的诊断也仍用旧逻辑)。
+govern_bench_rw.repair_quoted_literals(论文 6.1 节对 R2 的修正)相同。
+不开时行为与此前逐字一致(旧报告可复现)。repair_loop.py 有同名开关，须与评分保持一致。
+论文主指标为标准执行准确率：本脚本评分后，再用 exec_only.py 对静态检查判错的样本补做执行比对。
 """
 import argparse
 import json
@@ -518,7 +519,7 @@ def aggregate(results, name=""):
             continue
         c = cats.get(cat, 0)
         flag = ("  ←★ L3 约束目标" if cat == "col_not_exist" else
-                "  ← L4 未实现" if cat == "col_wrong_table" else "")
+                "  ← L4 约束目标" if cat == "col_wrong_table" else "")
         print(f"  {cat:<16}{c:>6}  ({c/max(n,1)*100:5.2f}%)  {desc}{flag}")
 
     # 分组
@@ -603,7 +604,7 @@ def main():
                     help="从 gold_sql 派生 gold IR,计算 IR 级细粒度指标")
     ap.add_argument("--timeout", type=float, default=30.0)
     ap.add_argument("--sqlite-dq", action="store_true",
-                    help="按 SQLite 双引号回退语义做静态检查(论文口径，见文件头)")
+                    help="按 SQLite 双引号回退语义做静态检查(论文采用，见文件头)")
     ap.add_argument("--name", default="")
     ap.add_argument("--out", default="eval_report.json")
     ap.add_argument("--compare", nargs="+", help="对比多个 report.json")

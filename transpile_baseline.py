@@ -5,7 +5,7 @@ SQL 转译基线 (transpile_baseline.py)
 回应"为什么不直接生成 SQLite SQL、再用现成转译器换方言"这一质疑。
 在全部 gold 查询上并列比较两条方言路线:
 
-  IR 路线 : gold IR --compiler.py--> 目标方言 SQL        (论文表 7 的做法)
+  IR 路线 : gold IR --compiler.py--> 目标方言 SQL        (论文表 2)
   转译路线: gold SQLite SQL --sqlglot.transpile--> 目标方言 SQL
 
 度量分三层:

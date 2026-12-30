@@ -9,12 +9,16 @@
 (SQLite 内置函数 200+，列名任意)，无法用有限语法覆盖。
 而本 IR 只有 77 个 token，加上按库注入的标识符即可完全封闭。
 
-四个约束级别(逐级收紧，先做到 L3 即可写论文):
+四个约束级别(逐级收紧，论文 3.3 节；实验用 L4，命令行加 --l4):
 
   L1  JSON 结构合法                → 格式错误 = 0
   L2  + 节点 tag / 函数名 / 运算符  → 非法 tag、编造函数 = 0
   L3  + 当前库的表名列名           → **列幻觉 = 0**
-  L4  + 列必须属于 FROM 里的表     → 跨引用错误 = 0（需解码时维护状态，未实现）
+  L4  + 列—表绑定                  → 列名只能出现在声明了其所属表的列节点中
+                                     （_l4_column_branches，每张表一个分支）
+
+L4 不检查"该表是否出现在 FROM 里"(列作用域约束)，那需要解码时维护状态，未实现，
+论文列为后续工作。
 
 同时产出两种格式，覆盖不同推理栈:
   .gbnf         llama.cpp / vLLM guided decoding
@@ -435,8 +439,8 @@ def build_json_schema(vocab, idents=None, allow_derived=False,
     # column.table 字段装的是**别名**(T1/T2/s/sch...)而不是真实表名。
     # 把它约束成表名 enum 会让所有带别名的 gold IR 通不过 —— 实测 11 条里
     # 有 1 条因此失败。别名是模型自己起的，无法预先枚举，只能放开。
-    # 代价: 列的"归属"检查做不到语法层(那是 L4，需解码时维护状态)，
-    # 但"列名存在性"仍然是封闭的 —— 幻觉的主体已被消除。
+    # 代价: L3 档不约束列的归属，只保证"列名存在性"封闭。
+    # 归属由 L4 档处理(见下方 _l4_column_branches，此时 table 存真实表名)。
     tabref = {"type": "string"}
 
     def obj(tag_field, tag_val, props, required=None):
@@ -584,7 +588,7 @@ def build_json_schema(vocab, idents=None, allow_derived=False,
     }
     return {"$schema": "https://json-schema.org/draft/2020-12/schema",
             "$comment": f"IR 约束解码 schema，级别 "
-                        f"{'L3(含库标识符)' if idents else 'L2(通用)'}",
+                        f"{('L4(列—表绑定)' if l4 else 'L3(含库标识符)') if idents else 'L2(通用)'}",
             "$ref": "#/$defs/query", "$defs": defs}
 
 

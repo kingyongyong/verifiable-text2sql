@@ -1,0 +1,16 @@
+{
+ "name": "G_sqlconrep_s1337",
+ "n_total": 1534,
+ "n_scored": 1532,
+ "n_gold_broken": 2,
+ "ex": 0.47845953002610964,
+ "categories": {
+  "ok": 733,
+  "result_mismatch": 711,
+  "static_invalid": 19,
+  "parse_error": 3,
+  "col_wrong_table": 58,
+  "col_not_exist": 4,
+  "exec_error": 4
+ }
+}

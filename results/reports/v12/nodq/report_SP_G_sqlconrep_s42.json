@@ -1,0 +1,15 @@
+{
+ "name": "SP_G_sqlconrep_s42",
+ "n_total": 1034,
+ "n_scored": 1034,
+ "n_gold_broken": 0,
+ "ex": 0.6431334622823984,
+ "categories": {
+  "ok": 665,
+  "col_not_exist": 126,
+  "result_mismatch": 158,
+  "static_invalid": 69,
+  "col_wrong_table": 14,
+  "order_mismatch": 2
+ }
+}

@@ -118,7 +118,7 @@ def main():
     print("  %-12s %8s %8s %8s | %8s %8s" %
           ("group", "s42", "s1337", "s2024", "mean", "sd"))
     # 公共分母：任一报告判 gold_broken 的行一律剔除。个别 gold 在部分运行中
-    # 偶发执行成功（A 组 s42/s2024 为 1533 条），若各用自身分母，表 3 的
+    # 偶发执行成功（A 组 s42/s2024 为 1533 条），若各用自身分母，汇总表的
     # 均值会与配对检验（天然只用双方都计分的行）差出 0.03 个百分点。
     broken = {i for r in data.values() if r
               for i, x in enumerate(r) if x["category"] == "gold_broken"}
